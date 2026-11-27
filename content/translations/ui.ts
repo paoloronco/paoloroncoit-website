@@ -111,11 +111,7 @@ export const ui = {
 
     // home
     'home.intro':
-      `Sono un Cybersecurity Analyst presso Deloitte, dove lavoro su progetti di cybersecurity in contesti enterprise, dalle Security Operations e dalle piattaforme SIEM fino agli assessment e alla valutazione dei controlli di sicurezza.
-
-Parallelamente all'attività professionale sviluppo e gestisco progetti personali in ambito cloud computing, Linux, networking, virtualizzazione, sviluppo software e automazione. Queste attività mi permettono di sperimentare tecnologie differenti, approfondirne il funzionamento e applicarle a problemi concreti.
-
-Seguo con particolare interesse l'evoluzione della cybersecurity, le metodologie DevSecOps e l'intelligenza artificiale, soprattutto nelle loro applicazioni pratiche e nell'integrazione con sistemi e servizi esistenti.`,
+      `Lavoro come Cybersecurity Analyst in Deloitte, occupandomi di Security Operations, piattaforme SIEM e valutazione dei controlli di sicurezza in contesti enterprise. Nel tempo libero sviluppo progetti in ambito cloud, Linux, networking e automazione, con un interesse particolare per DevSecOps e per l'integrazione dell'intelligenza artificiale in sistemi e servizi reali.`,
     'home.ctaWork': 'Esplora i progetti →',
     'home.ctaWriting': 'Leggi gli articoli',
     'home.status': 'Disponibile per collaborazioni',
