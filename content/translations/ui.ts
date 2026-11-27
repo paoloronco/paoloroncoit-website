@@ -222,7 +222,6 @@ Dedico particolare attenzione all'evoluzione della cybersecurity, alle metodolog
     'chat.tagline': 'Assistente AI · contenuti del sito',
     'chat.greeting': 'Ciao 👋 Sono l\'assistente AI di Paolo. Chiedimi dei suoi progetti, articoli o competenze.',
     'chat.searching': 'Sto cercando…',
-    'chat.found': 'Ecco cosa ho trovato:',
     'chat.empty': 'Non ho trovato risultati per questa richiesta.',
     'chat.error': 'Ops, qualcosa è andato storto. Riprova tra poco.',
 
@@ -478,7 +477,6 @@ I'm particularly interested in the evolution of cybersecurity, DevSecOps practic
     'chat.tagline': 'AI Assistant · site content',
     'chat.greeting': "Hi 👋 I'm Paolo's AI assistant. Ask me about his projects, articles or skills.",
     'chat.searching': 'Searching…',
-    'chat.found': "Here's what I found:",
     'chat.empty': 'I found no results for this query.',
     'chat.error': 'Oops, something went wrong. Please try again shortly.',
 

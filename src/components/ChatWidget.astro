@@ -4,7 +4,6 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const i18n = {
   searching: t('chat.searching'),
-  found: t('chat.found'),
   empty: t('chat.empty'),
   error: t('chat.error'),
 };
@@ -223,10 +222,6 @@ const i18n = {
     const renderResults = (data) => {
       const wrap = document.createElement('div');
       wrap.className = 'space-y-2';
-      const intro = document.createElement('p');
-      intro.className = 'text-xs text-muted';
-      intro.textContent = i18n.found;
-      wrap.appendChild(intro);
       (data.results || []).forEach((r) => {
         const hasUrl = r && r.url && r.url !== '#';
         const el = document.createElement(hasUrl ? 'a' : 'div');
