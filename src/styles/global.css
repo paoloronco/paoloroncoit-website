@@ -2,6 +2,7 @@
 
 /* Font locali (no CDN esterni — privacy/performance) */
 @import "@fontsource-variable/space-grotesk"; /* display */
+@import "@fontsource-variable/manrope"; /* firma tipografica */
 @import "@fontsource-variable/hanken-grotesk"; /* body */
 @import "@fontsource-variable/jetbrains-mono"; /* dati/codice */
 

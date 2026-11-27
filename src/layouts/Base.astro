@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import bodyFont from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import wordmarkFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import { ClientRouter } from 'astro:transitions';
 import SiteHeader from '@/components/SiteHeader.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
@@ -104,9 +105,11 @@ const personLd = {
     {includeAlternates && <link rel="alternate" hreflang="en" href={altEn} />}
     {includeAlternates && <link rel="alternate" hreflang="x-default" href={altIt} />}
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=wordmark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=wordmark" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={wordmarkFont} as="font" type="font/woff2" crossorigin />
     <ClientRouter />
 
     <!-- Open Graph -->
