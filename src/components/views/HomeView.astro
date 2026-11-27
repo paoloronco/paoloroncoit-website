@@ -7,7 +7,7 @@ import CaseFileCard from '@/components/CaseFileCard.astro';
 import Terminal from '@/components/Terminal.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
-import StackGraph from '@/components/StackGraph.astro';
+import TechStack from '@/components/TechStack.astro';
 import { site } from '@content/site/profile';
 import { getLangFromUrl, useTranslations, localizePath, entryLang, entrySlug } from '@/i18n/utils';
 
@@ -30,7 +30,6 @@ const icons: Record<string, string> = {
 };
 
 const marquee = ['Proxmox', 'Docker', 'Kali Linux', 'Wazuh', 'Splunk', 'n8n', 'Cloudflare', 'Google Cloud', 'AWS', 'Azure', 'Oracle Cloud (OCI)', 'Linux', 'Bash', 'Ollama', 'vLLM', 'OpenAI', 'GitHub', 'Vercel', 'Wiz', 'RAG', 'Zero Trust', 'MCP'];
-const stack = ['Proxmox', 'Docker', 'Kali Linux', 'Wazuh', 'Splunk', 'n8n', 'Cloudflare', 'Google Cloud', 'Linux', 'Bash', 'Ollama', 'OpenAI', 'GitHub'];
 
 const projects = (await getCollection('work', (e) => !e.data.draft && e.data.featured && entryLang(e.id) === lang))
   .sort((a, b) => a.data.order - b.data.order);
@@ -133,17 +132,11 @@ const fmt = (d: Date) =>
   </section>
 
   <!-- ============ STACK ============ -->
-  <section class="section-glow border-y border-ink-600/60 py-24">
+  <section id="stack" class="section-glow border-y border-ink-600/60 py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
       <SectionHead eyebrow={t('home.stackEyebrow')} title={t('home.stackTitle')} accent={t('home.stackAccent')} sub={t('home.stackSub')} />
-      <!-- desktop: costellazione animata · mobile: chip leggibili -->
-      <div class="mt-10 hidden md:block" data-reveal>
-        <StackGraph />
-      </div>
-      <div class="mt-12 flex flex-wrap justify-center gap-2.5 md:hidden" data-reveal>
-        {stack.map((s) => (
-          <span class="stack-chip rounded-lg px-3.5 py-2 font-mono text-sm text-text-dim">{s}</span>
-        ))}
+      <div class="mt-10 sm:mt-12" data-reveal>
+        <TechStack />
       </div>
     </div>
   </section>

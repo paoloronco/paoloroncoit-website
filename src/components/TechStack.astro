@@ -1,0 +1,94 @@
+---
+import { getLangFromUrl } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const groups = [
+  {
+    id: 'security',
+    title: { it: 'Sicurezza & laboratorio', en: 'Security & labs' },
+    tools: ['Hack The Box (HTB)', 'Kali Linux', 'PatchMon', 'Splunk', 'TryHackMe', 'Wazuh'],
+  },
+  {
+    id: 'ai',
+    title: { it: 'AI & modelli', en: 'AI & models' },
+    tools: ['Hermes AI', 'Ollama', 'OpenAI', 'PolyStrata', 'Qwen'],
+  },
+  {
+    id: 'infrastructure',
+    title: { it: 'Cloud & infrastruttura', en: 'Cloud & infrastructure' },
+    tools: ['Cloudflare', 'Docker', 'Google Cloud', 'Linux', 'NVIDIA', 'Proxmox', 'UniFi (Ubiquiti)'],
+  },
+  {
+    id: 'automation',
+    title: { it: 'Automazione', en: 'Automation' },
+    tools: ['Ansible', 'n8n', 'Terraform', 'Zapier'],
+  },
+  {
+    id: 'development',
+    title: { it: 'Sviluppo & 3D', en: 'Development & 3D' },
+    tools: ['3D Modeling', 'Bash', 'GitHub'],
+  },
+] as const;
+---
+
+<ul class="stack-catalog">
+  {groups.map((group) => (
+    <li class="stack-group">
+      <h3 id={`stack-${group.id}`}>{group.title[lang]}</h3>
+      <ul class="stack-tools" aria-labelledby={`stack-${group.id}`}>
+        {group.tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .stack-catalog {
+    border-top: 1px solid var(--color-ink-600);
+  }
+
+  .stack-group {
+    display: grid;
+    gap: 0.875rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-ink-600);
+  }
+
+  .stack-group h3 {
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .stack-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .stack-tools li {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-ink-600);
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--color-ink-800) 55%, transparent);
+    color: var(--color-text-dim);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 640px) {
+    .stack-group {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: 2rem;
+      padding-block: 1.75rem;
+    }
+
+    .stack-group h3 {
+      padding-top: 0.5rem;
+    }
+  }
+</style>
