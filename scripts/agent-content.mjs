@@ -39,15 +39,29 @@ function* htmlFiles(dir) {
   }
 }
 
-export default function agentContent() {
+export default function agentContent({ target = 'vercel' } = {}) {
   const pages = [];
+  let clientDirectory;
   const configFile = new URL('../.vercel/output/config.json', import.meta.url);
   const has = [{ type: 'header', key: 'accept', value: markdownAccept }];
   const headers = { 'Content-Type': 'text/markdown; charset=utf-8', Vary: 'Accept' };
   return {
     name: 'agent-content',
     hooks: {
+      'astro:config:done': ({ config }) => {
+        if (target !== 'cloudflare') return;
+        const routing = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+        routing.redirects.push(...Object.entries(config.redirects).map(([source, destination]) => ({
+          source: source.replace(/\[\.\.\.\w+\]/g, ':path*'),
+          destination: (typeof destination === 'string' ? destination : destination.destination).replace(/\[\.\.\.\w+\]/g, ':path*'),
+          status: typeof destination === 'string' ? 301 : destination.status ?? 301,
+        })));
+        const generatedDirectory = new URL('../.astro/', import.meta.url);
+        mkdirSync(generatedDirectory, { recursive: true });
+        writeFileSync(new URL('cloudflare-routing.json', generatedDirectory), `${JSON.stringify(routing)}\n`);
+      },
       'astro:build:generated': ({ dir, logger }) => {
+        clientDirectory = dir;
         pages.length = 0;
         for (const file of htmlFiles(fileURLToPath(dir))) {
           const page = pageMarkdown(readFileSync(file, 'utf8'));
@@ -60,6 +74,15 @@ export default function agentContent() {
         logger.info(`Generated ${pages.length} Markdown pages`);
       },
       'astro:build:done': () => {
+        if (target === 'cloudflare') {
+          const routing = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+          const headersFile = routing.headers.map(({ source, headers }) => [
+            source.replaceAll('(.*)', '*'),
+            ...headers.map(({ key, value }) => `  ${key}: ${value}`),
+          ].join('\n')).join('\n\n');
+          writeFileSync(new URL('_headers', clientDirectory), `${headersFile}\n`);
+          return;
+        }
         const config = JSON.parse(readFileSync(configFile, 'utf8'));
         const filesystem = config.routes.findIndex((route) => route.handle === 'filesystem');
         if (filesystem === -1) throw new Error('Missing Vercel filesystem route');

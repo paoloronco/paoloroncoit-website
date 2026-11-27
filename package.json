@@ -8,15 +8,20 @@
     "generate:cv": "node scripts/build-cv.mjs",
     "prebuild": "npm run generate:cv",
     "build": "astro build",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
+    "preview:cloudflare": "wrangler dev",
     "preview": "astro preview",
     "check": "astro check",
     "test:social": "node --experimental-strip-types --test scripts/social-image.test.ts",
     "test:agents": "node --test scripts/agent-content.test.mjs",
+    "test:cloudflare": "node --test scripts/cloudflare-routing.test.mjs",
     "test:seo": "node --test scripts/seo-audit.test.mjs",
     "agents:audit": "node scripts/agent-audit.mjs",
     "seo:audit": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "12.6.13",
     "@astrojs/mdx": "^4.2.0",
     "@astrojs/rss": "^4.0.11",
     "@astrojs/sitemap": "^3.3.0",
@@ -35,6 +40,7 @@
     "@astrojs/check": "^0.9.4",
     "turndown": "^7.2.4",
     "turndown-plugin-gfm": "^1.0.2",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "wrangler": "4.169.0"
   }
 }

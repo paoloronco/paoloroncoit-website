@@ -1,8 +1,8 @@
-// Proxy server-side per l'assistente AI (Astro endpoint, on-demand su Vercel).
+// Proxy server-side per l'assistente AI (Astro endpoint, on-demand).
 // Custodisce le credenziali del webhook n8n (env) e inoltra la richiesta.
 // Il sito resta statico: solo questa route gira lato server (prerender = false).
 //
-// Env (Vercel → Settings → Environment Variables):
+// Env: variabili server di Vercel o binding/segreti runtime di Cloudflare.
 //   N8N_WEBHOOK_URL         es. https://n8n.prhomelab.com/webhook/paoloroncoit-chatbot
 //   N8N_AUTH_HEADER_NAME    es. Authorization        (opzionale, default Authorization)
 //   N8N_AUTH_HEADER_VALUE   es. Bearer <token>
@@ -11,7 +11,10 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
-const env = (k: string) => process.env[k] || '';
+const env = (locals: App.Locals, k: string) => {
+  const bindings = (locals as { runtime?: { env?: Record<string, string> } }).runtime?.env;
+  return bindings?.[k] || process.env[k] || '';
+};
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -21,19 +24,19 @@ const json = (data: unknown, status = 200) =>
 
 // Health-check minimale: conferma che la funzione è attiva e le env presenti.
 // Non espone alcun dato sensibile.
-export const GET: APIRoute = async () =>
+export const GET: APIRoute = async ({ locals }) =>
   json({
     ok: true,
-    configured: Boolean(env('N8N_WEBHOOK_URL')) && Boolean(env('N8N_AUTH_HEADER_VALUE')),
+    configured: Boolean(env(locals, 'N8N_WEBHOOK_URL')) && Boolean(env(locals, 'N8N_AUTH_HEADER_VALUE')),
   });
 
-export const POST: APIRoute = async ({ request }) => {
-  const url = env('N8N_WEBHOOK_URL');
+export const POST: APIRoute = async ({ request, locals }) => {
+  const url = env(locals, 'N8N_WEBHOOK_URL');
   if (!url) return json({ error: 'not_configured' }, 500);
 
-  const headerName = env('N8N_AUTH_HEADER_NAME') || 'Authorization';
-  const headerValue = env('N8N_AUTH_HEADER_VALUE');
-  const siteUrl = env('SITE_HOME_URL') || 'https://paoloronco.it/';
+  const headerName = env(locals, 'N8N_AUTH_HEADER_NAME') || 'Authorization';
+  const headerValue = env(locals, 'N8N_AUTH_HEADER_VALUE');
+  const siteUrl = env(locals, 'SITE_HOME_URL') || 'https://paoloronco.it/';
 
   let body: any = {};
   try { body = await request.json(); } catch { body = {}; }

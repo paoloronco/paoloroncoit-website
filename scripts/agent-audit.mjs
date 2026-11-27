@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve('.vercel/output/static');
-const config = JSON.parse(readFileSync('.vercel/output/config.json', 'utf8'));
+const isCloudflare = process.argv.includes('--cloudflare');
+const root = path.resolve(isCloudflare ? 'dist' : '.vercel/output/static');
+const config = isCloudflare ? null : JSON.parse(readFileSync('.vercel/output/config.json', 'utf8'));
 const sitemap = readFileSync(path.join(root, 'sitemap-0.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]));
 const articlePaths = (lang) => urls.filter((url) => url.pathname.startsWith(lang === 'en' ? '/en/writing/' : '/writing/')).map((url) => url.pathname);
-const markdownRoutes = config.routes.filter((route) => route.has?.some((condition) => condition.key === 'accept') && route.status !== 404);
+const markdownRoutes = config?.routes.filter((route) => route.has?.some((condition) => condition.key === 'accept') && route.status !== 404);
 
 for (const url of urls) {
   const filename = url.pathname === '/' ? 'index.md' : `${url.pathname.slice(1)}.md`;
@@ -16,12 +17,15 @@ for (const url of urls) {
   assert.ok(markdown.includes(`language: "${url.pathname.startsWith('/en') ? 'en' : 'it'}"`), filename);
   const prose = markdown.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[\t ]*$/gm, '');
   assert.doesNotMatch(prose, /<script\b|<style\b|<svg\b/i, filename);
-  const route = markdownRoutes.find((route) => new RegExp(route.src).test(url.pathname));
-  assert.equal(route?.dest, `/${filename}`, filename);
-  assert.equal(config.overrides[filename].contentType, 'text/markdown; charset=utf-8');
+  if (!isCloudflare) {
+    const route = markdownRoutes.find((route) => new RegExp(route.src).test(url.pathname));
+    assert.equal(route?.dest, `/${filename}`, filename);
+    assert.equal(config.overrides[filename].contentType, 'text/markdown; charset=utf-8');
+  }
 }
 assert.ok(!existsSync(path.join(root, 'api/terminal/writings.json')), 'Articles API must not be prerendered');
-assert.ok(config.routes.some((route) => !route.has && new RegExp(route.src ?? '(?!)').test('/api/terminal/writings.json') && route.dest?.includes('_render')), 'Articles API must reach the server function');
+if (isCloudflare) assert.ok(existsSync(path.join(root, '_worker.js/index.js')), 'Cloudflare server entry must be built');
+else assert.ok(config.routes.some((route) => !route.has && new RegExp(route.src ?? '(?!)').test('/api/terminal/writings.json') && route.dest?.includes('_render')), 'Articles API must reach the server function');
 const spec = JSON.parse(readFileSync(path.join(root, 'openapi.json'), 'utf8'));
 assert.deepEqual(Object.keys(spec.paths), ['/api/terminal/writings.json']);
 assert.equal(spec.paths['/api/terminal/writings.json'].get.operationId, 'listPublishedArticles');
@@ -30,7 +34,7 @@ assert.equal(catalog.linkset[0]['service-desc'][0].href, 'https://paoloronco.it/
 assert.match(readFileSync(path.join(root, 'robots.txt'), 'utf8'), /Content-Signal: search=yes, ai-input=yes, ai-train=no/);
 console.log(`Build audit passed: ${urls.length} canonical Markdown pages, discovery documents and dynamic articles API.`);
 
-const origin = process.argv[2];
+const origin = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
 if (origin) {
   async function get(pathname, accept = 'text/html', status = 200) {
     const response = await fetch(new URL(pathname, origin), { headers: { Accept: accept }, signal: AbortSignal.timeout(30000) });

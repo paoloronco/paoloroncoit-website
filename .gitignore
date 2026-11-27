@@ -23,6 +23,10 @@ avvia-sito.bat
 # vercel
 .vercel
 
+# cloudflare
+.wrangler/
+.dev.vars*
+
 # internal docs
 docs/superpowers/
 

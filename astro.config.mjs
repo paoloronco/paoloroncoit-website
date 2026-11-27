@@ -8,6 +8,14 @@ import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import agentContent from './scripts/agent-content.mjs';
 
+const isCloudflare = process.env.DEPLOY_TARGET === 'cloudflare' || process.env.WORKERS_CI === '1';
+const adapter = isCloudflare
+  ? (await import('@astrojs/cloudflare')).default({
+      imageService: 'compile',
+      workerEntryPoint: { path: './scripts/cloudflare-entry.mjs' },
+    })
+  : vercel({ maxDuration: 60 });
+
 // Cambia con il dominio definitivo prima del deploy.
 const SITE = 'https://paoloronco.it';
 const CONTENT_ENTRY_EXTENSIONS = new Set(['.md', '.mdx']);
@@ -120,7 +128,7 @@ function isCanonicalSitemapPage(page) {
 export default defineConfig({
   site: SITE,
   // Mantiene sitemap, canonical, hreflang e link interni sulla stessa variante.
-  // Vercel applica il relativo redirect permanente tramite vercel.json.
+  // Ogni piattaforma applica il relativo redirect permanente.
   trailingSlash: 'never',
   redirects: {
     ...getLegacyRedirects(),
@@ -133,8 +141,8 @@ export default defineConfig({
     '/sitemap.xml': '/sitemap-index.xml',
   },
   // Le pagine restano statiche (prerender di default). Solo le route con
-  // `export const prerender = false` (es. /api/ask) girano on-demand su Vercel.
-  adapter: vercel({ maxDuration: 60 }),
+  // `export const prerender = false` (es. /api/ask) girano on-demand.
+  adapter,
   i18n: {
     locales: ['it', 'en'],
     defaultLocale: 'it',
@@ -144,7 +152,7 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    agentContent(),
+    agentContent({ target: isCloudflare ? 'cloudflare' : 'vercel' }),
     sitemap({
       filter: isCanonicalSitemapPage,
       i18n: {

@@ -28,7 +28,7 @@ Ogni area contiene un README con i file da aprire, i campi disponibili e le istr
 | Framework | [Astro 5](https://astro.build) — static-first, 0 JS by default |
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) — design tokens in `src/styles/global.css` |
 | Content | Astro Content Collections (Markdown/MDX) — articles and projects in Git |
-| Deployment | [Vercel](https://vercel.com) — edge-deployed, static output with on-demand API routes |
+| Deployment | [Vercel](https://vercel.com) and [Cloudflare Workers](https://workers.cloudflare.com) — static pages with on-demand API routes |
 | i18n | Built-in Astro i18n — Italian (default) + English, explicit language selector + hreflang |
 | Analytics | Google Analytics + Microsoft Clarity (optional, loaded after analytics consent via Termly) |
 
@@ -92,6 +92,37 @@ N8N_WEBHOOK_URL=https://your-n8n-instance/webhook/ask
 ```
 
 Termly loads first in the page head from `src/components/Analytics.astro`, with Auto Blocker enabled. Google Analytics and Clarity load only after analytics consent; withdrawal disables them and reloads the page. The footer opens the consent preferences. Banner settings are managed in Termly (the current free plan supports English only).
+
+---
+
+## Cloudflare Workers
+
+Workers Builds selects the Cloudflare adapter automatically through `WORKERS_CI=1`. Other builds retain the Vercel adapter. Astro 5 uses `@astrojs/cloudflare` 12; the adapter and Wrangler versions are pinned in the lockfile.
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Production domain | `test.paoloronco.it` |
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` |
+| Preview builds | Enabled for non-production branches |
+
+`wrangler.jsonc` enables unique deployment URLs under `*-paoloroncoit-website.paolo-ronco2000.workers.dev`. Branch previews also receive a stable branch URL. Production deployments update `test.paoloronco.it`; preview deployments have their own URLs. Canonical links continue to point to `paoloronco.it`, and the Cloudflare handler marks alternate hosts `noindex`.
+
+Set `N8N_WEBHOOK_URL` and `N8N_AUTH_HEADER_VALUE` as runtime secrets under **Settings → Runtime variables and secrets**, for both **Production** and **Previews Base**. Configure the public analytics IDs as build variables when needed. Build variables and runtime secrets have separate scopes. `N8N_AUTH_HEADER_NAME` and `SITE_HOME_URL` are supplied in the Wrangler configuration.
+
+For local checks:
+
+```bash
+npm run build:cloudflare
+npm run preview:cloudflare
+npm run test:cloudflare
+npm run agents:audit -- --cloudflare http://localhost:8787
+```
+
+Local runtime secrets belong in the ignored `.dev.vars` file. The Cloudflare entry point preserves the existing redirects, discovery/cache headers, HTML/Markdown negotiation, custom 404, and dynamic API endpoints. Shared redirect/header rules remain in `vercel.json`; Cloudflare also generates `_headers` for files served directly as assets.
 
 ---
 
