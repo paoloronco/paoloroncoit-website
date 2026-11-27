@@ -14,7 +14,7 @@ const navLabel = (href: string) => t(`nav.${href.replace(/\//g, '')}` as any);
 <header class="sticky top-0 z-30 border-b border-ink-600/70 bg-ink-900/80 backdrop-blur-md">
   <div class="mx-auto flex h-14 max-w-5xl items-center gap-5 px-5">
     <a href={localizePath('/', lang)} class="site-logo" aria-label={`${site.name} home`}>
-      {site.name.toLowerCase()}
+      {site.name}
     </a>
 
     <nav class="hidden items-center gap-5 text-sm md:flex" aria-label="Principale">
@@ -136,12 +136,13 @@ const navLabel = (href: string) => t(`nav.${href.replace(/\//g, '')}` as any);
     flex-shrink: 0;
     min-height: 2.75rem;
     color: var(--color-text);
-    font-family: 'Manrope Variable', var(--font-sans);
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: 1.625rem;
+    font-weight: 500;
+    font-optical-sizing: auto;
     line-height: 1;
-    letter-spacing: -0.055em;
-    word-spacing: 0.06em;
+    letter-spacing: -0.025em;
+    word-spacing: 0.035em;
     white-space: nowrap;
     text-decoration: none;
     transition: color 0.18s ease;
@@ -153,7 +154,7 @@ const navLabel = (href: string) => t(`nav.${href.replace(/\//g, '')}` as any);
 
   @media (max-width: 420px) {
     .site-logo {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
     }
   }
 </style>
