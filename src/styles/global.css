@@ -634,16 +634,6 @@ a.chat-card:hover { border-color: color-mix(in oklab, var(--color-accent) 55%, t
   filter: blur(70px); opacity: 0.55; pointer-events: none;
 }
 
-/* --- Eyebrow centrato // LABEL --- */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-.eyebrow .slashes { opacity: 0.6; margin-right: 0.35rem; }
-
 /* --- Foto hero: cornice con glow --- */
 .photo-frame { position: relative; }
 .photo-frame::before {

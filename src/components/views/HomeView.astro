@@ -99,7 +99,7 @@ const fmt = (d: Date) =>
 
   <!-- ============ AREE ============ -->
   <section class="mx-auto max-w-5xl px-5 py-24">
-    <SectionHead eyebrow={t('home.whatIDo')} title={t('home.areasTitle')} accent={t('home.areasAccent')} sub={t('home.areasSub')} />
+    <SectionHead title={t('home.areasTitle')} accent={t('home.areasAccent')} sub={t('home.areasSub')} />
     <nav class="mt-8 flex flex-wrap justify-center gap-3" aria-label={t('home.areasAccent')}>
       <a href={localizePath('/skills', lang)} class="rounded-md border border-ink-500 px-4 py-2.5 text-sm font-medium text-text-dim transition-all hover:-translate-y-0.5 hover:border-accent hover:text-text">
         {t('nav.skills')}
@@ -134,7 +134,7 @@ const fmt = (d: Date) =>
   <!-- ============ STACK ============ -->
   <section id="stack" class="section-glow border-y border-ink-600/60 py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <SectionHead eyebrow={t('home.stackEyebrow')} title={t('home.stackTitle')} accent={t('home.stackAccent')} sub={t('home.stackSub')} />
+      <SectionHead title={t('home.stackTitle')} accent={t('home.stackAccent')} sub={t('home.stackSub')} />
       <div class="mt-10 sm:mt-12" data-reveal>
         <TechStack />
       </div>
@@ -144,7 +144,7 @@ const fmt = (d: Date) =>
   <!-- ============ PROGETTI ============ -->
   {projects.length > 0 && (
     <section class="mx-auto max-w-5xl px-5 py-24">
-      <SectionHead eyebrow={t('home.featuredEyebrow')} title={t('home.featured')} accent={t('home.featuredAccent')} sub={t('home.featuredSub')} />
+      <SectionHead title={t('home.featured')} accent={t('home.featuredAccent')} sub={t('home.featuredSub')} />
       <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
         {projects.map((p, i) => (
           <div data-reveal style={`--i:${i + 1}`}>
@@ -161,7 +161,7 @@ const fmt = (d: Date) =>
   <!-- ============ ARTICOLI ============ -->
   {posts.length > 0 && (
     <section class="mx-auto max-w-5xl px-5 py-24">
-      <SectionHead eyebrow={t('home.recentEyebrow')} title={t('home.recent')} accent={t('home.recentAccent')} sub={t('home.recentSub')} />
+      <SectionHead title={t('home.recent')} accent={t('home.recentAccent')} sub={t('home.recentSub')} />
       <ul class="mx-auto mt-12 max-w-3xl divide-y divide-ink-600/70 border-y border-ink-600/70">
         {posts.map((p, i) => (
           <li data-reveal style={`--i:${i + 1}`}>
