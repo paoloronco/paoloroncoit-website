@@ -4,6 +4,7 @@ description: "In un mondo sempre più orientato al lavoro remoto e alla collabor
 pubDate: 2023-11-10
 tags: ["cloud","linux","proxmox","server"]
 draft: false
+category: cloud
 ---
 In un mondo sempre più orientato al lavoro remoto e alla collaborazione digitale, ho implementato con successo Kasm Workspace su un container Proxmox. Questo articolo esplorerà cos'è Kasm Workspace, come l'ho installato nel mio ambiente Proxmox, e come questo strumento ha migliorato la mia produttività e accessibilità al lavoro da remoto.
 

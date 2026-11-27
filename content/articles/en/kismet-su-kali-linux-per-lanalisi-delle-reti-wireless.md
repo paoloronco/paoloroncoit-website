@@ -4,6 +4,7 @@ description: "In the vast landscape of wireless networks, understanding and anal
 pubDate: 2023-11-27
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 In the vast landscape of wireless networks, understanding and analyzing the surrounding networks is crucial to ensure security and efficiency. Kismet, a widely used tool for network analysis, provides detailed insights into Wi-Fi networks, allowing you to identify devices, access points, and potential threats.
 

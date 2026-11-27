@@ -4,6 +4,7 @@ description: "My experiments with Ollama, llama.cpp, and PolyStrata: Qwen and Ne
 pubDate: 2026-11-07
 tags: ["ai", "local-ai", "privacy", "ollama", "cybersecurity"]
 draft: false
+category: ai
 ---
 
 *From Qwen and Nemotron models to MoE architectures: what I'm learning by experimenting with local AI.*

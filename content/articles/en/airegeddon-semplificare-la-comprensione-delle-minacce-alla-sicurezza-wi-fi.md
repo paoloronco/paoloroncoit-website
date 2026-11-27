@@ -4,6 +4,7 @@ description: "In today's increasingly connected world, Wi-Fi network security is
 pubDate: 2024-01-31
 tags: ["security"]
 draft: false
+category: security
 ---
 In today's increasingly connected world, Wi-Fi network security is crucial for protecting personal data and ensuring reliable connections. In this article, we will explore a tool known as "Airegeddon," which simplifies the understanding of threats to Wi-Fi network security. We will discuss what Airegeddon is, how easy it is to use, and the importance of information security in protecting against these attacks.
 

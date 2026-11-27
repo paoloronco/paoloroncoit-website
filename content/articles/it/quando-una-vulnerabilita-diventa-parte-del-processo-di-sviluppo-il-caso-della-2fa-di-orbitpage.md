@@ -4,6 +4,7 @@ description: "La gestione responsabile di una vulnerabilità nel flusso 2FA di O
 pubDate: 2026-09-15
 tags: ["security", "OrbitPage", "open source", "2FA", "JWT"]
 draft: false
+category: security
 ---
 
 Sviluppare un prodotto significa anche accettare che la sicurezza non sia mai un’attività conclusa.

@@ -4,6 +4,7 @@ description: "In the world of technology, the solidity of hardware skills is fun
 pubDate: 2023-11-13
 tags: ["hardware"]
 draft: false
+category: hardware
 ---
 In the world of technology, the solidity of hardware skills is fundamental. This article will explore my practical skills in computer hardware, focusing on assembly, repair, operating system installation, and troubleshooting.
 

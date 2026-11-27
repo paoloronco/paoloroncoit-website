@@ -4,6 +4,7 @@ description: "GitHub Pages è una piattaforma di hosting web offerta da GitHub, 
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: development
 ---
 GitHub Pages è una piattaforma di hosting web offerta da GitHub, che consente agli utenti di creare siti web statici direttamente dai propri repository GitHub. Nel mio caso, ho utilizzato questa piattaforma per creare un sito web personale per condividere il mio portfolio, le mie esperienze e altro ancora. Qui di seguito vi fornirò un'anteprima del mio sito GitHub Pages e vi inviterò a esplorarlo ulteriormente.
 

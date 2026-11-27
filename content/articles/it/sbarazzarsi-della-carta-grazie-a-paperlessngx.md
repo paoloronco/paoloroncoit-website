@@ -4,6 +4,7 @@ description: "diventata una priorità per molte organizzazioni e individui. Pape
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: cloud
 ---
 diventata una priorità per molte organizzazioni e individui. Paperless NG è una soluzione open-source che consente di digitalizzare, archiviare e gestire i documenti in modo efficiente. In questo articolo, esploreremo Paperless NG e guideremo passo dopo passo attraverso il processo di deploy su Proxmox, offrendo un modo pratico e sostenibile per gestire i tuoi documenti digitali.
 

@@ -4,6 +4,7 @@ description: "In my latest automation project, I developed an advanced workflow 
 pubDate: 2025-03-01
 tags: []
 draft: false
+category: automation
 ---
 In my latest automation project, I developed an advanced workflow that automatically transforms articles from my WordPress site into audio files, making them available on Google Drive and cataloged in Airtable. This process leverages various APIs and cloud technologies to ensure a smooth and fully automated integration.
 

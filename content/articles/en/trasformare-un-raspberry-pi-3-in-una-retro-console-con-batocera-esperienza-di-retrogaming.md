@@ -4,6 +4,7 @@ description: "Batocera has become one of the preferred operating systems for tur
 pubDate: 2023-11-20
 tags: ["raspberry-pi"]
 draft: false
+category: hardware
 ---
 Batocera has become one of the preferred operating systems for turning a Raspberry Pi 3 into a powerful retro console, allowing you to relive classic arcade and console games on a single device. My experience with Batocera offered an immersion in the world of retrogaming, enabling me to create a dedicated console for classic games using the Raspberry Pi 3.
 

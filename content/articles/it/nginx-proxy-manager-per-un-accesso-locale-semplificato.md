@@ -4,6 +4,7 @@ description: "Nella gestione del mio homelab, ho implementato con successo NGINX
 pubDate: 2023-11-10
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 Nella gestione del mio homelab, ho implementato con successo NGINX Proxy Manager come componente chiave per semplificare l'accesso locale ai servizi e alle applicazioni della mia rete. Questo articolo fornirà una panoramica di come NGINX Proxy Manager migliora l'esperienza di accesso ai servizi web sulla mia rete locale.
 

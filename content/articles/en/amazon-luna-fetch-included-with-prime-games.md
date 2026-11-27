@@ -4,6 +4,7 @@ description: "Auto-Sync “Included with Prime” Games → Google Sheets with D
 pubDate: 2025-11-25
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 ## Auto-Sync “Included with Prime” Games → Google Sheets with Discord Notifications
 

@@ -4,6 +4,7 @@ description: "Phishing is a social engineering technique used to obtain sensitiv
 pubDate: 2023-11-09
 tags: ["kali-linux","security"]
 draft: false
+category: security
 ---
 Phishing is a social engineering technique used to obtain sensitive information from a user, such as login credentials, financial data, or personal information. Phishing attacks can be carried out through emails, SMS, direct messages on social media, or other channels.
 

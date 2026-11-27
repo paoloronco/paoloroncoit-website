@@ -4,6 +4,7 @@ description: "Automatically fetch, store, and extract key information from invoi
 pubDate: 2025-11-25
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 Automatically fetch, store, and extract key information from invoices received via email from your ISP or utility provider (electricity, gas, telecom, water, etc.).The workflow saves the invoices to Google Drive (or optionally to your personal FTP/SFTP server) and logs all invoice details into Google Sheets via AI-powered extraction.
 

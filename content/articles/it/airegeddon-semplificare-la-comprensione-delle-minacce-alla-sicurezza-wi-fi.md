@@ -4,6 +4,7 @@ description: "Nel mondo sempre più connesso di oggi, la sicurezza delle reti Wi
 pubDate: 2024-01-31
 tags: ["security"]
 draft: false
+category: security
 ---
 Nel mondo sempre più connesso di oggi, la sicurezza delle reti Wi-Fi è fondamentale per proteggere i dati personali e garantire connessioni affidabili. In questo articolo, esploreremo uno strumento noto come "Airegeddon", che semplifica la comprensione delle minacce alla sicurezza delle reti Wi-Fi. Discuteremo cos'è Airegeddon, quanto sia semplice da usare e l'importanza della sicurezza informatica per proteggersi da questi attacchi.
 

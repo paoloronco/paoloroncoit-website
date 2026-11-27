@@ -4,6 +4,7 @@ description: "Hydra is a penetration testing tool used to test the security of s
 pubDate: 2024-01-16
 tags: ["kali-linux"]
 draft: false
+category: security
 ---
 Hydra is a penetration testing tool used to test the security of systems and networks. It is designed to conduct brute force attacks and includes password cracking functionalities for various authentication protocols. It is amply employed by cybersecurity experts and ethical hackers to evaluate the robustness of passwords and identify potential vulnerabilities in systems.
 

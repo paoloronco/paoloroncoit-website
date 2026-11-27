@@ -4,6 +4,7 @@ description: "A personal experiment to understand what really happens inside a l
 pubDate: 2026-03-13
 tags: []
 draft: false
+category: ai
 ---
 > A personal experiment to understand what really happens inside a language model.
 

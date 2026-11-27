@@ -4,6 +4,7 @@ description: "How I built a personal Google Cloud inventory with n8n, BigQuery a
 pubDate: 2026-11-07
 tags: ["Google Cloud", "n8n", "Cloud Security", "Automation", "BigQuery", "IAM"]
 draft: false
+category: automation
 ---
 
 My Google Cloud environment isn't particularly large. I mainly use it to experiment: a handful of personal projects, managed services, APIs enabled for testing, and resources I create, change or delete as I try new things. I'm not running hundreds of virtual machines or an enterprise environment spread across dozens of teams.

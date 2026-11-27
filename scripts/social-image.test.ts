@@ -62,6 +62,7 @@ const article = {
   id: 'en/homelab-backup',
   data: {
     title: 'Backups in a self-hosted homelab',
+    category: 'cloud' as const,
     description: 'A practical guide to keeping services and data recoverable.',
     tags: ['Linux', 'backup', 'Proxmox'],
     pubDate: new Date('2026-10-18'),

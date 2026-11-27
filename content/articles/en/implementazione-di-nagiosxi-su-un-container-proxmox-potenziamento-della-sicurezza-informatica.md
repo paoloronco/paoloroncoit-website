@@ -4,6 +4,7 @@ description: "NagiosXI represents a powerful and versatile tool in the realm of 
 pubDate: 2023-11-20
 tags: ["proxmox","security","server"]
 draft: false
+category: cloud
 ---
 NagiosXI represents a powerful and versatile tool in the realm of information security. My experience in implementing NagiosXI on a container Proxmox has demonstrated how this combination can offer an effective monitoring and management solution to improve information security in an IT environment.
 

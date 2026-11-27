@@ -4,6 +4,7 @@ description: "Introduzione Nel mondo della sicurezza informatica, la gestione de
 pubDate: 2023-11-08
 tags: ["security"]
 draft: false
+category: security
 ---
 ## Introduzione
 

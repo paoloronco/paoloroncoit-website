@@ -4,6 +4,7 @@ description: "This article stems from a very concrete problem: knowing for sure 
 pubDate: 2026-01-22
 tags: []
 draft: false
+category: cloud
 ---
 This article stems from a very concrete problem: knowing for sure if backups work without having to manually check scattered logs, opaque cron scripts and unreliable notifications.
 

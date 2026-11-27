@@ -4,6 +4,7 @@ description: "In the vast world of programming, creativity and efficiency are of
 pubDate: 2023-11-08
 tags: []
 draft: false
+category: automation
 ---
 In the vast world of programming, creativity and efficiency are often put to the test. In this article, we will explore a Python script I have created for sending large quantities of emails in just seconds. It is important to note that the script was developed exclusively for educational and demonstrative purposes and should not be used for spamming or in violation of privacy laws.
 

@@ -4,6 +4,7 @@ description: "Nel vasto panorama della gestione dei server virtuali, il mio viag
 pubDate: 2023-11-10
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 Nel vasto panorama della gestione dei server virtuali, il mio viaggio mi ha portato a scoprire e apprezzare le potenzialità di Proxmox. In questo articolo, condividerò la mia esperienza nell'implementazione e nell'uso del mio server Proxmox, esplorando cos'è e come le sue caratteristiche hanno rivoluzionato il modo in cui gestisco i miei progetti e le macchine virtuali.
 

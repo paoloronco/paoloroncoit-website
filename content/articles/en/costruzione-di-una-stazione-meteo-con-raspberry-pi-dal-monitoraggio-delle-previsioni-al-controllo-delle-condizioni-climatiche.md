@@ -4,6 +4,7 @@ description: "The use of the Raspberry Pi as a platform for building weather sta
 pubDate: 2023-11-15
 tags: ["linux","raspberry-pi"]
 draft: false
+category: hardware
 ---
 The use of the Raspberry Pi as a platform for building weather stations has made it accessible to everyone to monitor local weather conditions in a personalized and flexible way. Initially, my weather station was limited to displaying weather forecasts, but as the project evolved, I expanded its features to achieve more detailed climate monitoring.
 

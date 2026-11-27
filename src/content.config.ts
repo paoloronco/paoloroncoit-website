@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { writingCategoryIds } from '../content/site/writing-categories';
 
 // Articoli — Markdown/MDX in Git (Opzione B della proposta).
 const writing = defineCollection({
@@ -10,6 +11,7 @@ const writing = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    category: z.enum(writingCategoryIds),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

@@ -4,6 +4,7 @@ description: "WordPress è una piattaforma CMS (Content Management System) versa
 pubDate: 2023-12-02
 tags: ["cloud","linux","proxmox","web"]
 draft: false
+category: development
 ---
 WordPress è una piattaforma CMS (Content Management System) versatile e ampiamente utilizzata, nata inizialmente per la creazione di blog e successivamente evolutasi in un potente strumento per la gestione di siti web di varie tipologie.
 

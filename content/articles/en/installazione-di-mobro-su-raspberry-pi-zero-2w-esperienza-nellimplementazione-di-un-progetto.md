@@ -4,6 +4,7 @@ description: "In the course of my experiments with embedded technology and open-
 pubDate: 2023-11-27
 tags: ["raspberry-pi"]
 draft: false
+category: hardware
 ---
 In the course of my experiments with embedded technology and open-source computing, I tackled an exciting and fulfilling project: installing MOBRO on a Raspberry Pi Zero 2W. This endeavor was a perfect testbed to deepen my Linux skills and gain a thorough understanding of this software's operation.
 

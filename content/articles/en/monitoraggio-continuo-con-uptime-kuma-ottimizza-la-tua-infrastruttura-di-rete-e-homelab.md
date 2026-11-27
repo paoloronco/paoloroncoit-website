@@ -4,6 +4,7 @@ description: "In the constant effort to optimize my network infrastructure and H
 pubDate: 2023-11-10
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 In the constant effort to optimize my network infrastructure and HomeLab, I recently successfully implemented UpTime Kuma. This GitHub project has proven to be a valuable ally in monitoring the stability and health of my network and HomeLab. This article will provide an overview of its implementation without delving into complex technical details.
 

@@ -4,6 +4,7 @@ description: "Gestire molteplici progetti e siti web è una testimonianza delle 
 pubDate: 2024-07-24
 tags: []
 draft: false
+category: development
 ---
 Gestire molteplici progetti e siti web è una testimonianza delle mie competenze e della mia passione per la tecnologia. Per proteggere e gestire questi siti in modo efficiente, utilizzo Cloudflare Zero Trust, un servizio che offre un'ampia gamma di soluzioni per migliorare la sicurezza e le prestazioni web. Cloudflare Zero Trust protegge i miei siti da attacchi e minacce, consentendomi di esporli su Internet in modo sicuro tramite self-hosting su server Proxmox. Di seguito, una panoramica completa dei miei siti, con dettagli sulla loro funzione e configurazione.
 

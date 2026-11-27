@@ -4,6 +4,7 @@ description: "Negli ultimi anni, la sicurezza e la privacy dei dati sono diventa
 pubDate: 2023-11-15
 tags: ["proxmox","server"]
 draft: false
+category: security
 ---
 Negli ultimi anni, la sicurezza e la privacy dei dati sono diventate priorità assolute per molte organizzazioni. In questo contesto, soluzioni come TwinGate hanno destato grande interesse per la loro capacità di fornire connessioni sicure attraverso reti non sicure, tuttavia, nel corso del tempo, sono emerse alcune limitazioni che hanno portato all'abbandono di questa soluzione a favore di alternative più performanti.
 

@@ -4,6 +4,7 @@ description: "In recent years, data security and privacy have become absolute pr
 pubDate: 2023-11-15
 tags: ["proxmox","server"]
 draft: false
+category: security
 ---
 In recent years, data security and privacy have become absolute priorities for many organizations. In this context, solutions like TwinGate have sparked great interest due to their ability to provide secure connections through insecure networks; however, over time, certain limitations have emerged that led to the abandonment of this solution in favor of more performant alternatives.
 

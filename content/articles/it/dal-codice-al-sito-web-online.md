@@ -4,6 +4,7 @@ description: "Lo sviluppo di un sito web tramite codice richiede competenze nell
 pubDate: 2023-12-02
 tags: ["kali-linux","proxmox","web"]
 draft: false
+category: development
 ---
 Lo sviluppo di un sito web tramite codice richiede competenze nella programmazione web, conoscenze approfondite di linguaggi come HTML, CSS, JavaScript e altri, insieme a familiarità nell'uso di server, FTP e altri strumenti. Questa guida dettagliata illustrerà il processo completo per portare online un sito web sviluppato manualmente, dalla scelta del dominio all'hosting e alla messa online dei file.
 

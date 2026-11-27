@@ -4,6 +4,7 @@ description: "Managing links to your websites and social profiles has become an 
 pubDate: 2024-01-31
 tags: ["web"]
 draft: false
+category: development
 ---
 Managing links to your websites and social profiles has become an essential aspect for many individuals and businesses. LinkTree has become a popular service for sharing all your links in one place. However, now there is an open-source and highly customizable alternative called LinkStack, which offers a similar solution and the flexibility to manage your links better. In this article, we will explore LinkStack and how it was implemented to provide access to all of Paolo Ronco's websites through the link [https://links.paoloronco.it/](https://links.paoloronco.it/).
 

@@ -4,6 +4,7 @@ description: "Un portfolio online è uno strumento essenziale per farsi conoscer
 pubDate: 2023-11-10
 tags: ["linux","proxmox","security","server","web"]
 draft: false
+category: security
 ---
 Un portfolio online è uno strumento essenziale per farsi conoscere da potenziali clienti e collaboratori. Tuttavia, non sempre è facile trovare un modo per esporre le proprie competenze in modo sicuro e accessibile.
 

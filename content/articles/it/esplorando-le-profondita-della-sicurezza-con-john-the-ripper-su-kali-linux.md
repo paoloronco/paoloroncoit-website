@@ -4,6 +4,7 @@ description: "Nel mio costante viaggio attraverso il panorama della sicurezza in
 pubDate: 2023-11-14
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 Nel mio costante viaggio attraverso il panorama della sicurezza informatica, un'arma formidabile che ho impiegato è John the Ripper, un potente strumento di cracking delle password. Integrato nel mio arsenale digitale su Kali Linux, John the Ripper è diventato un alleato cruciale nella valutazione della robustezza delle password e nell'analisi di sicurezza.
 

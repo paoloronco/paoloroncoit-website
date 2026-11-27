@@ -4,6 +4,7 @@ description: "In questo articolo, voglio condividere la mia esperienza con l'uti
 pubDate: 2023-11-15
 tags: ["windows"]
 draft: false
+category: cloud
 ---
 In questo articolo, voglio condividere la mia esperienza con l'utilizzo di Sunshine e Moonlight per lo streaming video in rete locale del mio PC. Questo mi ha permesso di giocare ai miei giochi PC preferiti sul televisore di casa, con una latenza molto bassa.
 

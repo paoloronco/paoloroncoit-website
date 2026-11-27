@@ -10,6 +10,7 @@ tags:
   - Infrastructure as Code
   - Homelab
 draft: false
+category: ai
 ---
 
 Quando ho letto che era possibile eseguire un modello da **2,78 trilioni di parametri** su una singola CPU e con pochi gigabyte di RAM, la mia prima reazione è stata un misto tra curiosità e scetticismo.

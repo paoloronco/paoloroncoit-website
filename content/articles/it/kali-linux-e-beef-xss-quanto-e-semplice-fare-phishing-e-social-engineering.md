@@ -4,6 +4,7 @@ description: "Introduzione La sicurezza informatica è molto più di una discipl
 pubDate: 2023-11-09
 tags: ["kali-linux","security"]
 draft: false
+category: security
 ---
 ## Introduzione
 La sicurezza informatica è molto più di una disciplina tecnica; è una vera passione. Il desiderio di comprendere e sfidare le reti e le vulnerabilità informatiche è ciò che mi ha spinto a esplorare un mondo affascinante e complesso. In questo articolo, condividerò un'esperienza personale con Kali Linux, una distribuzione di Linux specializzata in sicurezza informatica, e BEEF-XSS, uno strumento per il social engineering. Questa è una storia di apprendimento e di scoperta di come gli strumenti del mondo reale possano essere utilizzati per creare in modo sorprendentemente semplice attacchi di ingegneria sociale.

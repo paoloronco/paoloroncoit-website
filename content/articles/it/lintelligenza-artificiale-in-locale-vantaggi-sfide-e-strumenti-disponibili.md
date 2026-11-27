@@ -4,6 +4,7 @@ description: "L’adozione di modelli di Intelligenza Arti ciale (IA) eseguiti l
 pubDate: 2025-01-28
 tags: []
 draft: false
+category: ai
 ---
 L’adozione di modelli di Intelligenza Arti ciale (IA) eseguiti localmente sui propri computer sta diventando sempre più comune, o rendo signi cativi vantaggi in termini di sicurezza e privacy. Eseguire l’IA in locale consente di mantenere i dati sensibili all’interno del proprio ambiente, riducendo i rischi associati alla trasmissione di informazioni su reti esterne. Tuttavia, questa con gurazione presenta anche alcune s de, tra cui la necessità di hardware potente e spazio di archiviazione adeguato.
 

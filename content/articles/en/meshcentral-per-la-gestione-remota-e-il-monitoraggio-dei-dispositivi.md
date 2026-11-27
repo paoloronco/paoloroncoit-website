@@ -4,6 +4,7 @@ description: "Meshcentral offers advanced features for managing connected comput
 pubDate: 2023-11-15
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 Meshcentral offers advanced features for managing connected computers and devices over the Internet. This platform is designed to allow system administrators to remotely control and manage a fleet of devices from anywhere, regardless of the operating system.
 

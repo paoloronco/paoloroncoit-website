@@ -4,6 +4,7 @@ description: "Introduzione In un'era digitale in cui la velocità e la sicurezza
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: cloud
 ---
 #### **Introduzione**
 

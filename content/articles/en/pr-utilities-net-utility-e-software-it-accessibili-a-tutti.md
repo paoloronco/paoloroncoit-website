@@ -4,6 +4,7 @@ description: "Centralization of IT Utilities on Proxmox: Solve Your IT Problems 
 pubDate: 2024-03-12
 tags: ["proxmox","web"]
 draft: false
+category: development
 ---
 ## Centralization of IT Utilities on Proxmox: Solve Your IT Problems with Ease
 In today's digital world, solving IT problems can be a challenge. Often, I have found myself searching the internet for hours in search of the right software to address a specific issue. But what if you had access to a curated collection of utilities and IT software, recommended by an expert and accompanied by detailed guides? With the project of centralizing IT utilities on Proxmox, this is now possible.

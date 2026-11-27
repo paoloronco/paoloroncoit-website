@@ -4,6 +4,7 @@ description: "In the ongoing development of my Proxmox-based technological infra
 pubDate: 2023-11-10
 tags: ["linux","proxmox","server","web"]
 draft: false
+category: security
 ---
 In the ongoing development of my Proxmox-based technological infrastructure, I embarked on a significant project: implementing PiVPN with WireGuard on a Proxmox container running Ubuntu. In this article, we will explore this advanced configuration that offers a secure and flexible solution for remote access to my network from remote locations.
 

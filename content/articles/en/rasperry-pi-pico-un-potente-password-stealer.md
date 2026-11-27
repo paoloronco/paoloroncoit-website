@@ -4,6 +4,7 @@ description: "Introduction In my experience as a cybersecurity student, I had th
 pubDate: 2023-11-09
 tags: ["raspberry-pi"]
 draft: false
+category: security
 ---
 ## Introduction
 In my experience as a cybersecurity student, I had the opportunity to delve into hacking techniques, including password theft. Password theft is a widely used technique for gaining access to sensitive accounts and resources.

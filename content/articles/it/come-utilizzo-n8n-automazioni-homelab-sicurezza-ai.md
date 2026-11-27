@@ -4,6 +4,7 @@ description: "I miei workflow n8n: fatture, alert Splunk, newsletter tecnologich
 pubDate: 2026-11-07
 tags: ["n8n", "automazione", "homelab", "cybersecurity", "AI", "Docker", "Splunk"]
 draft: false
+category: automation
 ---
 
 Ci sono attività che, prese singolarmente, richiedono pochi minuti. Scaricare una fattura, rinominarla, archiviarla nella cartella corretta. Controllare gli ultimi alert di sicurezza. Scorrere le notizie tecnologiche per capire quali meritino davvero attenzione. Il problema è che queste piccole operazioni tornano ogni giorno o ogni mese, spesso distribuite tra servizi che non comunicano tra loro.

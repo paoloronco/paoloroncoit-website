@@ -36,7 +36,7 @@ const SYSTEM = `You are a professional translator. Translate the given Markdown 
 Rules:
 - Output ONLY the translated Markdown file, nothing else (no comments, no fences around it).
 - Keep the YAML frontmatter delimiters (---) and ALL its keys.
-- Translate ONLY the values of "title" and "description". Keep "pubDate", "tags", "draft" EXACTLY as they are.
+- Translate ONLY the values of "title" and "description". Keep "pubDate", "category", "tags", "draft" EXACTLY as they are.
 - Preserve all Markdown structure, code blocks, inline code, URLs, image paths and HTML exactly.
 - Do NOT translate code, commands, file paths, URLs, brand/product names.
 - Natural, fluent technical English.`;

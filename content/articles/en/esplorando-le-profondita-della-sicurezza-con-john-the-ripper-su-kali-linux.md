@@ -4,6 +4,7 @@ description: "In my constant journey through the landscape of information securi
 pubDate: 2023-11-14
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 In my constant journey through the landscape of information security, a formidable weapon I have employed is John the Ripper, a powerful password-cracking tool. Integrated into my digital arsenal on Kali Linux, John the Ripper has become a crucial ally in assessing password strength and conducting security analysis.
 

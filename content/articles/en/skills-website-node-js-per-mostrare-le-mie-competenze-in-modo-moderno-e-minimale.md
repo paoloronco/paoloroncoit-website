@@ -4,6 +4,7 @@ description: "skills.paoloronco.it is a personal website developed to present my
 pubDate: 2025-04-28
 tags: []
 draft: false
+category: development
 ---
 [skills.paoloronco.it](https://skills.paoloronco.it) is a personal website developed to present my professional skills clearly, elegantly, and dynamically.  
 It's a project focused on essentiality: a modern interface, a fully dark design, and an optimized layout for both mobile devices and desktops.

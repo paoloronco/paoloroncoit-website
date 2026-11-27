@@ -4,6 +4,7 @@ description: "Un progetto personale per raccogliere le risorse Google Cloud, con
 pubDate: 2026-11-07
 tags: ["Google Cloud", "n8n", "Cloud Security", "Automation", "BigQuery", "IAM"]
 draft: false
+category: automation
 ---
 
 Il mio ambiente Google Cloud non è particolarmente grande. Lo uso soprattutto per sperimentare: qualche progetto personale, servizi gestiti, API abilitate per fare test e risorse che creo, modifico o elimino quando provo qualcosa di nuovo. Non sto gestendo centinaia di macchine virtuali o un'infrastruttura aziendale distribuita su decine di team.

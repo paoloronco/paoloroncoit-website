@@ -4,6 +4,7 @@ description: "Nel mondo sempre più connesso della tecnologia, la sicurezza dell
 pubDate: 2024-01-31
 tags: ["kali-linux","security"]
 draft: false
+category: security
 ---
 Nel mondo sempre più connesso della tecnologia, la sicurezza delle reti e dei sistemi è di fondamentale importanza. Per garantire la protezione dei tuoi asset digitali, è essenziale comprendere la topologia della tua rete e identificare potenziali vulnerabilità. In questo articolo, esploreremo Nmap, uno strumento di scansione di porte e rilevamento di servizi, che può rivelare i segreti della tua rete e aiutarti a migliorare la sicurezza.
 

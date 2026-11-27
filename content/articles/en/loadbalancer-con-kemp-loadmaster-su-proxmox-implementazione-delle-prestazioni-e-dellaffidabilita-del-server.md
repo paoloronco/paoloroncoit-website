@@ -4,6 +4,7 @@ description: "In my constant effort to improve the efficiency and reliability of
 pubDate: 2023-11-27
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 In my constant effort to improve the efficiency and reliability of my IT infrastructure, I recently completed a significant project that involved implementing a Load Balancer using Kemp LoadMaster on Proxmox, combined with CloudFlare subdomain configuration for simplified and secure access to services.
 

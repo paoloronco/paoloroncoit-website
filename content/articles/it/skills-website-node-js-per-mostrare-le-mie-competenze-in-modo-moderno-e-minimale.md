@@ -4,6 +4,7 @@ description: "skills.paoloronco.it è un sito web personale sviluppato per prese
 pubDate: 2025-04-28
 tags: []
 draft: false
+category: development
 ---
 **[skills.paoloronco.it](https://skills.paoloronco.it)** è un sito web personale sviluppato per presentare in modo chiaro, elegante e dinamico le mie competenze professionali.  
 Si tratta di un progetto focalizzato sull’essenzialità: un’interfaccia moderna, un design completamente scuro e un layout ottimizzato sia per dispositivi mobili che per desktop.

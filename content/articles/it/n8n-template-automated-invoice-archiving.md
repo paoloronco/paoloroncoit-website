@@ -4,6 +4,7 @@ description: "Recupera, archivia ed estrai automaticamente le informazioni princ
 pubDate: 2025-11-25
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 Recupera, archivia ed estrai automaticamente le informazioni principali dalle fatture ricevute via email dal tuo operatore o fornitore di servizi (energia elettrica, gas, telecomunicazioni, acqua ecc.). Il workflow salva le fatture su Google Drive (oppure, facoltativamente, sul tuo server FTP/SFTP personale) e registra tutti i dettagli in Google Sheets tramite un’estrazione basata sull’IA.
 

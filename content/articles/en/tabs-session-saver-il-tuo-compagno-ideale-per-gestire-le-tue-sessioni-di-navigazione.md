@@ -4,6 +4,7 @@ description: "If you end the day with a sea of open tabs in your browser, but ne
 pubDate: 2025-04-12
 tags: []
 draft: false
+category: development
 ---
 If you end the day with a sea of open tabs in your browser, but need to shut down your PC without losing your work, then Tabs Session Saver is the extension for you. Designed with the user at its core, this Chrome extension allows you to save and restore your browsing sessions easily and securely directly on your computer.
 

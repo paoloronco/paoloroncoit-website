@@ -4,6 +4,7 @@ description: "Nel mondo della creazione di siti web, esistono varie metodologie 
 pubDate: 2023-12-02
 tags: ["cloud","linux","proxmox","web"]
 draft: false
+category: development
 ---
 Nel mondo della creazione di siti web, esistono varie metodologie per sviluppare e gestire un sito, tra cui l'utilizzo di piattaforme CMS come WordPress e la programmazione manuale. Queste due approcci hanno vantaggi e svantaggi specifici, e un webmaster con esperienza in entrambe le tecniche può valutare quali siano i pro e i contro di ciascuna.
 

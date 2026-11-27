@@ -4,6 +4,7 @@ description: "WordPress is one of the most popular content management platforms 
 pubDate: 2024-01-31
 tags: ["web"]
 draft: false
+category: security
 ---
 WordPress is one of the most popular content management platforms in the world, but its popularity also makes it an attractive target for potential security threats. To ensure the protection of your WordPress website, it's essential to understand and test its vulnerabilities. In this article, we will explore WPScan, a powerful tool available on Kali Linux designed to identify and address WordPress vulnerabilities.
 

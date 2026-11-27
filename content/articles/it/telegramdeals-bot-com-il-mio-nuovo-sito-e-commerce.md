@@ -4,6 +4,7 @@ description: "TelegramDeals-Bot.com , il mio nuovo sito e-commerce realizzato co
 pubDate: 2024-10-30
 tags: []
 draft: false
+category: development
 ---
 **TelegramDeals-Bot.com**, il mio nuovo sito e-commerce realizzato con WordPress e arricchito dai plugin WooCommerce. Questo progetto rappresenta un passo importante nel mio percorso professionale, non solo come tech-enthusiast, ma anche come imprenditore digitale.
 

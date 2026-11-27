@@ -4,6 +4,7 @@ description: "In a world where device-to-device file sharing has become essentia
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: development
 ---
 In a world where device-to-device file sharing has become essential, LocalSend presents itself as an open source and versatile alternative to proprietary tools like Airdrop. With LocalSend, it's easy and secure to transfer files locally between devices without relying on a specific platform or cloud services.
 

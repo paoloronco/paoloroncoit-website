@@ -4,6 +4,7 @@ description: "GitHub Repository: GamesManager-WebAPP Nel mio sito portfolio, uno
 pubDate: 2024-07-24
 tags: []
 draft: false
+category: development
 ---
 [GitHub Repository: GamesManager-WebAPP](https://github.com/paoloronco/GamesManager-WebApp)
 

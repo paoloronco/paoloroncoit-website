@@ -4,6 +4,7 @@ description: "Il secondo capitolo del progetto Heretic: stessa tecnica, modello 
 pubDate: 2026-05-27
 tags: []
 draft: false
+category: ai
 ---
 Il secondo capitolo del progetto Heretic: stessa tecnica, modello più grande, GPU a noleggio per 2 euro — e qualche lezione inaspettata su come funziona davvero l'allineamento dei modelli AI.
 

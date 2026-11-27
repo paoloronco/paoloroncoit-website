@@ -4,6 +4,7 @@ description: "Introduction: In the world of server management, efficiency, secur
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: cloud
 ---
 **Introduction:** In the world of server management, efficiency, security, and flexibility are essential. Ubuntu Server, one of the most popular Linux distributions, offers a solid foundation for creating and managing powerful servers. In this article, we will explore Ubuntu Server, discover what is pre-installed, its potential, and some interesting projects based on this operating system.
 

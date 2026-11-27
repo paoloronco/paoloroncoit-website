@@ -4,6 +4,7 @@ description: "prevenire potenziali minacce e vulnerabilità. Una delle risorse p
 pubDate: 2023-11-27
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 prevenire potenziali minacce e vulnerabilità. Una delle risorse più preziose per valutare e migliorare la sicurezza di un sistema è Lynis, uno strumento potente e versatile per l'analisi della sicurezza su sistemi operativi Linux come Kali Linux.
 

@@ -4,6 +4,7 @@ description: "Il phishing è una tecnica di ingegneria sociale utilizzata per ot
 pubDate: 2023-11-09
 tags: ["kali-linux","security"]
 draft: false
+category: security
 ---
 Il phishing è una tecnica di ingegneria sociale utilizzata per ottenere informazioni sensibili da un utente, come credenziali di accesso, dati finanziari o informazioni personali. Gli attacchi di phishing possono essere effettuati tramite e-mail, SMS, messaggi diretti sui social media o altri canali.
 

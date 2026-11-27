@@ -4,6 +4,7 @@ description: "Questa guida presenta un sistema completo per la gestione delle ce
 pubDate: 2025-11-25
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 Questa guida presenta un **sistema completo per la gestione delle certificazioni, realizzato con n8n**. Automatizza l'intero ciclo di vita di un certificato digitale: dalla creazione alla generazione del PDF, fino alla verifica tramite API o una pagina HTML intuitiva.
 

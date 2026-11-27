@@ -4,6 +4,7 @@ description: "In the constantly evolving digital world, managing and enjoying mu
 pubDate: 2023-12-08
 tags: ["proxmox"]
 draft: false
+category: cloud
 ---
 In the constantly evolving digital world, managing and enjoying multimedia content requires innovative solutions. Plex, a media management platform, offers a complete ecosystem for organizing, sharing, and accessing multimedia content, making entertainment experiences smoother and more accessible when implemented on a Proxmox environment.
 

@@ -4,6 +4,7 @@ description: "In the constantly evolving world of mobile applications, creating 
 pubDate: 2024-01-31
 tags: ["web"]
 draft: false
+category: development
 ---
 In the constantly evolving world of mobile applications, creating innovative solutions is essential to attract and engage users. In this article, we will present a custom-developed project that showcases our ability in creating a personalized WebView app using Android Studio and integrating Firebase notifications. This project represents a concrete example of our expertise in developing advanced mobile applications.
 

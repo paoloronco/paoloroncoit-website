@@ -4,6 +4,7 @@ description: "Nel mio percorso tecnologico, ho affrontato sfide intriganti che h
 pubDate: 2023-11-13
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 Nel mio percorso tecnologico, ho affrontato sfide intriganti che hanno messo alla prova le mie competenze in sicurezza informatica. Tra gli strumenti più utilizzati, Metasploitable e Kali Linux sono emersi come pilastri fondamentali nel mio arsenale digitale.
 

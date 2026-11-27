@@ -4,6 +4,7 @@ description: "mailCow has emerged as a valuable resource in my arsenal of server
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: cloud
 ---
 mailCow has emerged as a valuable resource in my arsenal of server management tools, offering me a comprehensive and reliable solution for email management on my domains.  
 Implemented on Ubuntu as a VM within my Proxmox environment, mailCow provided an excellent platform to better understand the complex mechanisms of DNS, email protocols, and network configurations.

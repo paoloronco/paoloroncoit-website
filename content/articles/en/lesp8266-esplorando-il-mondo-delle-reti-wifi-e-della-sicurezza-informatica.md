@@ -4,6 +4,7 @@ description: "Introduction In the world of technology, the ESP8266 has captured 
 pubDate: 2023-11-09
 tags: ["hardware","security","web"]
 draft: false
+category: security
 ---
 ## Introduction
 In the world of technology, the ESP8266 has captured the attention of computer enthusiasts and cybersecurity professionals. It is a versatile and powerful module based on SoC (System-on-a-Chip). Known for its compact size, computational power, and WiFi connectivity capabilities, it makes an ideal component for a wide range of projects, from IoT device control to experimentation in WiFi network security.

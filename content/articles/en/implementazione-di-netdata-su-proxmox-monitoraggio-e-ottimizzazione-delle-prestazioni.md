@@ -4,6 +4,7 @@ description: "In the continuous improvement of my homelab, I recently successful
 pubDate: 2023-11-10
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 In the continuous improvement of my homelab, I recently successfully integrated NetData as a performance monitoring tool on Proxmox. This article provides an overview without delving into technical details.
 

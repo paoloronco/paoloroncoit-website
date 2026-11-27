@@ -4,6 +4,7 @@ description: "Nel vasto mondo della programmazione, la creatività e l'efficienz
 pubDate: 2023-11-08
 tags: []
 draft: false
+category: automation
 ---
 Nel vasto mondo della programmazione, la creatività e l'efficienza sono spesso messe alla prova. In questo articolo, esploreremo uno script Python che ho creato per inviare grandi quantità di email in pochi secondi. È importante sottolineare che lo script è stato sviluppato esclusivamente per scopi educativi e dimostrativi, e non dovrebbe essere utilizzato per attività di spam o in violazione delle leggi sulla privacy.
 

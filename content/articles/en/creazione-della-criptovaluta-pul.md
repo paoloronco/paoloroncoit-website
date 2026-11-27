@@ -4,6 +4,7 @@ description: "Introduction The world of cryptocurrencies is constantly evolving,
 pubDate: 2023-11-09
 tags: ["web"]
 draft: false
+category: development
 ---
 ## Introduction
 The world of cryptocurrencies is constantly evolving, with new projects and ideas emerging continuously. In this article, I will share my experience in creating the cryptocurrency PUL, a personal project based on Ethereum. The cryptocurrency PUL is an opportunity to explore the world of blockchain and cryptocurrencies. It can be found on Binance Smart Chain and is visible at this link: [PUL on BSCScan](https://bscscan.com/token/0xa0417f530474cad2e8e9c36f4706438cc22b5688#tokenInfo).

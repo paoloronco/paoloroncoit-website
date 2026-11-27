@@ -4,6 +4,7 @@ description: "Se sei un developer e desideri un metodo rapido ed efficiente per 
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: cloud
 ---
 Se sei un developer e desideri un metodo rapido ed efficiente per distribuire i tuoi progetti GitHub, allora Vercel è la piattaforma che fa per te. Con un'integrazione semplice e veloce con GitHub, Vercel ti consente di deployare i tuoi progetti in pochi minuti, offrendoti un ambiente di hosting affidabile e performante.
 

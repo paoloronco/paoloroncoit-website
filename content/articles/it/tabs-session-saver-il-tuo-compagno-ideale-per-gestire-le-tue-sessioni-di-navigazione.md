@@ -4,6 +4,7 @@ description: "Se sei uno di quelli che finiscono la giornata con un mare di sche
 pubDate: 2025-04-12
 tags: []
 draft: false
+category: development
 ---
 Se sei uno di quelli che finiscono la giornata con un mare di schede aperte sul browser, ma devi spegnere il PC senza perdere il lavoro fatto, allora Tabs Session Saver è l'estensione che fa per te. Progettata con l'utente al centro, questa estensione per Chrome ti permette di salvare e ripristinare le tue sessioni di navigazione con facilità e sicurezza, direttamente sul tuo computer.
 

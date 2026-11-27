@@ -4,6 +4,7 @@ description: "From a simple MVP to a reusable, production-ready workflow It was 
 pubDate: 2025-12-17
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 ## From a simple MVP to a reusable, production-ready workflow
 

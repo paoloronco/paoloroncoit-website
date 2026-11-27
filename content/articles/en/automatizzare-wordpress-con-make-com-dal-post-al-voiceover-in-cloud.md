@@ -4,6 +4,7 @@ description: "? GitHub : paoloronco/makecom-wordpress-ttsvoiceover-notiondb ? Pu
 pubDate: 2025-04-09
 tags: []
 draft: false
+category: automation
 ---
 ? **GitHub**: [paoloronco/makecom-wordpress-ttsvoiceover-notiondb](https://github.com/paoloronco/makecom-wordpress-ttsvoiceover-notiondb)  
 ? **Publication on ReadyTensor**: [GCP TTS on WordPress | WordPress to Voice](https://app.readytensor.ai/publications/gcp-tts-on-wordpress-wordpress-to-voice-J5nH5EoHs9Lx)

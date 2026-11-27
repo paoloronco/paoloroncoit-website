@@ -4,6 +4,7 @@ description: "IT Support Simulator is a practical project I developed to recreat
 pubDate: 2025-04-29
 tags: []
 draft: false
+category: development
 ---
 **IT Support Simulator** is a practical project I developed to recreate real-life dynamics of IT support ticket management, within the context of a simulated corporate helpdesk.  
 A modern web application that combines **technical training**, **problem solving**, and **advanced frontend development**.

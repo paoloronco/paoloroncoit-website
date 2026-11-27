@@ -4,6 +4,7 @@ description: "Sono entusiasta di darti il benvenuto nel mio nuovo sito web, che 
 pubDate: 2023-11-08
 tags: ["proxmox","web"]
 draft: false
+category: development
 ---
 Sono entusiasta di darti il benvenuto nel mio nuovo sito web, che fungerà da portfolio dei miei progetti e delle mie esperienze con vari software, progetti personali, sistemi operativi e molto altro. Questo sito è stato creato utilizzando WordPress, ospitato in un container Proxmox e auto-ospitato tramite CloudFlare. È il mio modo di condividere la mia passione per la tecnologia e il mio lavoro nel campo dell'informatica con te.
 

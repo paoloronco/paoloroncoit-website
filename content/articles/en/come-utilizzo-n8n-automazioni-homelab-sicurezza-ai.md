@@ -4,6 +4,7 @@ description: "A look at my n8n workflows for invoices, Splunk alerts, tech newsl
 pubDate: 2026-11-07
 tags: ["n8n", "automation", "homelab", "cybersecurity", "AI", "Docker", "Splunk"]
 draft: false
+category: automation
 ---
 
 Some tasks take only a few minutes on their own: downloading an invoice, renaming it, saving it in the right folder, checking recent security alerts, or sorting through technology news. The problem is that these small tasks keep coming back, often across services that do not talk to each other.

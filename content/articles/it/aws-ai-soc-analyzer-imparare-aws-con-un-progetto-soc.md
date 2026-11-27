@@ -5,6 +5,7 @@ pubDate: 2026-10-02
 updatedDate: 2026-10-02
 tags: ["AWS", "cybersecurity", "SOC", "AI", "n8n"]
 draft: false
+category: security
 ---
 
 Lavoro nella cybersecurity e nel mio homelab avevo già un flusso in cui **Splunk rileva eventi di sicurezza e n8n gestisce l'instradamento delle notifiche**. Volevo capire se fosse possibile aggiungere, tra la rilevazione e la notifica, un passaggio che trasformasse i campi di un alert in un primo contesto utile per l'analista: che cosa è successo, quali evidenze lo sostengono e che cosa verificare dopo.

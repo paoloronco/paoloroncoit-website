@@ -4,6 +4,7 @@ description: "Introduction Cybersecurity is more than just a technical disciplin
 pubDate: 2023-11-09
 tags: ["kali-linux","security"]
 draft: false
+category: security
 ---
 ## Introduction
 Cybersecurity is more than just a technical discipline; it's a true passion. The desire to understand and challenge networks and cybersecurity vulnerabilities is what drove me into exploring an intriguing and complex world. In this article, I will share a personal experience with Kali Linux, a Linux distribution specialized in cybersecurity, and BEEF-XSS, a tool for social engineering. This is a story of learning and discovery on how real-world tools can be surprisingly simple to use for creating phishing attacks.

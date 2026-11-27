@@ -4,6 +4,7 @@ description: "I have an AI chatbot built into my site, reachable by anyone visit
 pubDate: 2026-03-14
 tags: []
 draft: false
+category: security
 ---
 I have an [AI chatbot built into my site](https://paoloronco.it/en/ask/) reachable by anyone visiting paoloronco.it. It isn't a simple Q&A widget: behind the scenes runs a RAG (Retrieval-Augmented Generation) system orchestrated through n8n, with OpenAI as the language engine, Qdrant Cloud as the vector store, Cohere as the reranker, and a webhook authenticated via Bearer Token as the entry point.
 

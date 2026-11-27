@@ -4,6 +4,7 @@ description: "A personal portfolio is a powerful tool to present one's skills an
 pubDate: 2023-11-08
 tags: ["web"]
 draft: false
+category: development
 ---
 A personal portfolio is a powerful tool to present one's skills and achievements effectively. In this digital era, creating a dedicated mobile application for your portfolio can be an innovative way to do so.
 

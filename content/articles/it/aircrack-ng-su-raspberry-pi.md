@@ -4,6 +4,7 @@ description: "In un mondo sempre più connesso, la sicurezza delle reti wireless
 pubDate: 2024-01-16
 tags: ["raspberry-pi","security"]
 draft: false
+category: security
 ---
 In un mondo sempre più connesso, la sicurezza delle reti wireless riveste un ruolo cruciale. AirCrack-ng è uno strumento potente per testare la sicurezza delle reti wireless, capace di svolgere una serie di analisi e valutazioni. Sfruttando le potenzialità di un Raspberry Pi, ho approfondito il tema della sicurezza wireless utilizzando AirCrack-ng, esplorandone le capacità nell'incrementare la sicurezza delle reti.
 

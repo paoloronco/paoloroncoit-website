@@ -4,6 +4,7 @@ description: "Introduzione In questo articolo, vedremo come creare un WiFi jamme
 pubDate: 2023-11-20
 tags: ["raspberry-pi"]
 draft: false
+category: security
 ---
 ## Introduzione
 

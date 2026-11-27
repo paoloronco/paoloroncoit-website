@@ -4,6 +4,7 @@ description: "AI-RAG-docuquery is an application that combines artificial intell
 pubDate: 2025-08-27
 tags: []
 draft: false
+category: ai
 ---
 **AI-RAG-docuquery** is an application that combines **artificial intelligence and semantic search** to help quickly and naturally consult your own local documents.  
 It is based on the **Retrieval-Augmented Generation (RAG)** paradigm: an approach that combines the retrieval of relevant texts with natural language generation.

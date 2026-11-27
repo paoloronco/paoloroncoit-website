@@ -4,6 +4,7 @@ description: "Introduzione Il mondo delle reti wireless è un'area affascinante 
 pubDate: 2023-11-09
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 ## Introduzione
 Il mondo delle reti wireless è un'area affascinante e in continua evoluzione, ricca di sfide e opportunità. Nel corso del tempo, ho avuto l'opportunità di esplorare questo campo attraverso vari progetti e sperimentazioni, uno dei quali è il WiFi cracking. Prima di procedere, è importante sottolineare che questa attività è stata condotta esclusivamente a scopo etico, su dispositivi di mia proprietà e da me configurati, nel pieno rispetto delle leggi e delle normative vigenti.

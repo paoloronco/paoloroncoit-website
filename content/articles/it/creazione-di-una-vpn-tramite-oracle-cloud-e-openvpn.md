@@ -4,6 +4,7 @@ description: "Introduzione La sicurezza online è una priorità fondamentale, e 
 pubDate: 2023-11-08
 tags: ["cloud","web"]
 draft: false
+category: security
 ---
 ## Introduzione
 La sicurezza online è una priorità fondamentale, e una delle soluzioni più efficaci per proteggere la privacy e i dati sensibili è l'utilizzo di una Virtual Private Network (VPN). In questo articolo, esploreremo il processo di creazione di una VPN utilizzando Oracle Cloud come piattaforma e OpenVPN su una macchina Ubuntu come strumento. Oracle Cloud riveste un'importanza cruciale in questo progetto, fornendo le risorse necessarie per garantire la sicurezza delle connessioni online. Esamineremo anche brevemente cosa sia OpenVPN e come funziona.

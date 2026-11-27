@@ -4,6 +4,7 @@ description: "Introduction The world of wireless networks is an exciting and con
 pubDate: 2023-11-09
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 ## Introduction
 The world of wireless networks is an exciting and constantly evolving area, rich in challenges and opportunities. Over time, I have had the opportunity to explore this field through various projects and experiments, one of which was WiFi cracking. It's important to emphasize that this activity was conducted exclusively for ethical purposes, on devices owned by me and configured by myself, fully respecting applicable laws and regulations.

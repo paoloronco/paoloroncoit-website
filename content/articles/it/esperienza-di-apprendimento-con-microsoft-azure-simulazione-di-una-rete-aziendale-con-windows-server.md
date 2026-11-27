@@ -4,6 +4,7 @@ description: "L'esplorazione delle dinamiche di una rete aziendale e l'utilizzo 
 pubDate: 2023-11-15
 tags: ["cloud","server","windows"]
 draft: false
+category: cloud
 ---
 L'esplorazione delle dinamiche di una rete aziendale e l'utilizzo di Windows Server può essere una parte cruciale per comprendere la gestione dei sistemi informatici in un contesto aziendale. La mia esperienza con Microsoft Azure mi ha permesso di simulare e praticare la configurazione di una rete aziendale basata su Windows Server, con l'obiettivo di comprendere le funzionalità offerte da questo sistema operativo e la gestione di un ambiente di rete complesso.
 

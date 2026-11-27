@@ -4,6 +4,7 @@ description: "Meshcentral offre funzionalità avanzate per la gestione di comput
 pubDate: 2023-11-15
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 Meshcentral offre funzionalità avanzate per la gestione di computer e dispositivi connessi tramite Internet. Questa piattaforma è progettata per consentire agli amministratori di sistema di controllare e gestire in remoto un parco di dispositivi da qualsiasi luogo, indipendentemente dal sistema operativo.
 

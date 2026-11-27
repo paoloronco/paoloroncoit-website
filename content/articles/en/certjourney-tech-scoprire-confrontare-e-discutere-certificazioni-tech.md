@@ -4,6 +4,7 @@ description: "In the era where IT certifications can accelerate a career, I felt
 pubDate: 2025-07-03
 tags: []
 draft: false
+category: development
 ---
 In the era where IT certifications can accelerate a career, I felt the need to create **? [CertJourney.tech](https://certjourney.tech)**, a platform that serves as **an organized and up-to-date database of tech certifications** integrating **real reviews and an active community** where you can discuss and grow.
 

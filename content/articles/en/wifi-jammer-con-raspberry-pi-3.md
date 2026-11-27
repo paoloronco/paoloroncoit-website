@@ -4,6 +4,7 @@ description: "Introduction In this article, we will see how to create a WiFi jam
 pubDate: 2023-11-20
 tags: ["raspberry-pi"]
 draft: false
+category: security
 ---
 ## Introduction
 

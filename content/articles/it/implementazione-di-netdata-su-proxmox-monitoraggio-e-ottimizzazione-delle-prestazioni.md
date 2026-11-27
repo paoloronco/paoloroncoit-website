@@ -4,6 +4,7 @@ description: "Nel costante miglioramento del mio homelab, ho recentemente integr
 pubDate: 2023-11-10
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 Nel costante miglioramento del mio homelab, ho recentemente integrato con successo NetData come strumento di monitoraggio delle prestazioni su Proxmox. Questo articolo fornisce uno sguardo alla configurazione senza entrare nei dettagli tecnici.
 

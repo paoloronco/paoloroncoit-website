@@ -4,6 +4,7 @@ description: "Nel prosieguo dell'esplorazione dei miei progetti tecnologici, tor
 pubDate: 2023-11-10
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 Nel prosieguo dell'esplorazione dei miei progetti tecnologici, torniamo a parlare di WordPress, il cuore del mio sito attuale. In questo articolo, approfondiremo l'implementazione di WordPress su un container Debian con Docker e Portainer, sottolineando l'importanza della sicurezza e della gestione semplificata. Inoltre, esamineremo come il sito è reso disponibile online attraverso CloudFlare Tunnel.
 

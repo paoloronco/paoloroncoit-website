@@ -4,6 +4,7 @@ description: "Throughout my experience managing my Proxmox VE environment, I hav
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: cloud
 ---
 Throughout my experience managing my Proxmox VE environment, I have repeatedly faced the critical task of backing up data. In the past, I used Proxmox Backup Server, but I soon realized that this solution had its drawbacks: it required another dedicated PC and did not always provide the desired reliability and efficiency. While looking for a more integrated and dependable approach, I discovered a method that proved far more effective: creating snapshots directly in Proxmox VE and transferring the backups to a TrueNAS VM.
 

@@ -4,6 +4,7 @@ description: "a subdomain that is no longer in use or incorrectly configured by 
 pubDate: 2023-12-08
 tags: ["security","web"]
 draft: false
+category: security
 ---
 A subdomain that is no longer in use or incorrectly configured by the owner of the main domain. This scenario can be exploited by third parties to carry out targeted attacks, such as phishing or malware distribution.
 

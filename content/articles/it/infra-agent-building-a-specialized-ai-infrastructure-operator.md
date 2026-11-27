@@ -4,6 +4,7 @@ description: "Negli ultimi mesi ho lavorato a un progetto personale chiamato Inf
 pubDate: 2026-05-21
 tags: []
 draft: false
+category: ai
 ---
 Negli ultimi mesi ho lavorato a un progetto personale chiamato Infra Agent.
 

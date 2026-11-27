@@ -4,6 +4,7 @@ description: "Da tempo utilizzo n8n per automatizzare diversi processi, sia nel 
 pubDate: 2025-10-21
 tags: []
 draft: false
+category: automation
 ---
 Da tempo utilizzo **n8n** per automatizzare diversi processi, sia nel mio lavoro quotidiano che nei miei progetti personali.  
 È una piattaforma che trovo estremamente versatile: permette di creare workflow complessi integrando API, servizi cloud, sistemi di monitoraggio e, più di recente, anche **modelli di intelligenza artificiale**.

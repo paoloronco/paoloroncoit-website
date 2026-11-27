@@ -4,6 +4,7 @@ description: "Ensuring a safe and ad-free browsing experience is essential for a
 pubDate: 2023-11-13
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 Ensuring a safe and ad-free browsing experience is essential for a pleasant online experience.
 

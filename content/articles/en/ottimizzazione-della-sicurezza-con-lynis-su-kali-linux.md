@@ -4,6 +4,7 @@ description: "prevent potential threats and vulnerabilities. One of the most val
 pubDate: 2023-11-27
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 prevent potential threats and vulnerabilities. One of the most valuable resources for assessing and improving system security is Lynis, a powerful and versatile tool for security analysis on Linux operating systems such as Kali Linux.
 

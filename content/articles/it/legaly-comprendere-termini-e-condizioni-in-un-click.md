@@ -4,6 +4,7 @@ description: "? Sito ufficiale | ? Estensione Chrome In un contesto digitale dov
 pubDate: 2025-06-26
 tags: []
 draft: false
+category: development
 ---
 ? [Sito ufficiale](https://legaly.tech/) | ? [Estensione Chrome](https://chromewebstore.google.com/detail/legaly/diaakiedjmaijjlcgaccliojdakeabpk)
 

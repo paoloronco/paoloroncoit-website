@@ -4,6 +4,7 @@ description: "Nel mondo della tecnologia, la solidità delle competenze hardware
 pubDate: 2023-11-13
 tags: ["hardware"]
 draft: false
+category: hardware
 ---
 Nel mondo della tecnologia, la solidità delle competenze hardware è fondamentale. Questo articolo esplorerà le mie competenze pratiche nell'hardware dei computer, concentrando l'attenzione su assemblaggio, riparazione, installazione di sistemi operativi e risoluzione di problemi.
 

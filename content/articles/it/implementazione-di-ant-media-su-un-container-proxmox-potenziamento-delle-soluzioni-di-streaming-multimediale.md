@@ -4,6 +4,7 @@ description: "Ant Media è un potente framework open-source per lo streaming mul
 pubDate: 2023-11-20
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 Ant Media è un potente framework open-source per lo streaming multimediale in tempo reale. La sua implementazione su un container Proxmox offre un'opportunità straordinaria di sfruttare le funzionalità di streaming avanzate in un ambiente virtualizzato, garantendo flessibilità e scalabilità nell'erogazione di contenuti multimediali.
 

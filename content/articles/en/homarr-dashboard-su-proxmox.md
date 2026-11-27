@@ -4,6 +4,7 @@ description: "Homarr Dashboard on Proxmox In my journey of learning and developm
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: cloud
 ---
 Homarr Dashboard on Proxmox
 

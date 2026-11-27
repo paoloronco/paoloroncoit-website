@@ -4,6 +4,7 @@ description: "L'implementazione di un sistema di archiviazione affidabile e sicu
 pubDate: 2023-11-13
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 L'implementazione di un sistema di archiviazione affidabile e sicuro è essenziale per garantire la protezione dei dati e facilitare l'accesso da qualsiasi dispositivo. In questo articolo, condividerò la mia esperienza nella creazione di un Virtual Machine (VM) su Proxmox con TrueNAS, ex FreeNAS, trasformandolo in un hub completo per backup, archiviazione e streaming multimediale.
 

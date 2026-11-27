@@ -4,6 +4,7 @@ description: "Search Engine Optimization (SEO) for WordPress: Plugins and Benefi
 pubDate: 2023-12-02
 tags: ["web"]
 draft: false
+category: development
 ---
 **  
 Search Engine Optimization (SEO) for WordPress: Plugins and Benefits**  

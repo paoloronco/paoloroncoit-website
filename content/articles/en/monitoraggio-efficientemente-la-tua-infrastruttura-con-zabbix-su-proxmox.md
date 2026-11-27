@@ -4,6 +4,7 @@ description: "In the realm of system administration, effective monitoring is ess
 pubDate: 2023-12-08
 tags: ["proxmox","security"]
 draft: false
+category: cloud
 ---
 In the realm of system administration, effective monitoring is essential to ensure the proper functioning and security of an IT infrastructure. Zabbix, a open-source monitoring platform, offers powerful features for monitoring and managing systems, including servers, networks, and devices when implemented on a Proxmox environment.
 

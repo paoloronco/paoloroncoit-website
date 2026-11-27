@@ -4,6 +4,7 @@ description: "Introduzione Questa automazione sfrutta Make.com per orchestrare u
 pubDate: 2025-02-22
 tags: []
 draft: false
+category: automation
 ---
 ## Introduzione
 

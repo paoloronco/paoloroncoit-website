@@ -4,6 +4,7 @@ description: "Introduction In the world of web development, education and practi
 pubDate: 2023-11-08
 tags: ["security"]
 draft: false
+category: security
 ---
 ## Introduction
 

@@ -5,6 +5,7 @@ pubDate: 2026-10-02
 updatedDate: 2026-11-07
 tags: ["AWS", "cybersecurity", "SOC", "AI", "n8n"]
 draft: false
+category: security
 ---
 
 Generative AI is finding increasingly interesting applications in cybersecurity, particularly in workflows that involve interpreting large amounts of information and identifying what deserves attention.

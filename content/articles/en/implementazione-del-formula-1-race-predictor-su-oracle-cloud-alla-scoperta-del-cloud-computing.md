@@ -4,6 +4,7 @@ description: "Introduction In the world of information technology, data processi
 pubDate: 2023-11-08
 tags: ["security"]
 draft: false
+category: cloud
 ---
 I**ntroduction**
 

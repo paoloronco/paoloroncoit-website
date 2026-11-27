@@ -4,6 +4,7 @@ description: "Un esperimento personale per capire cosa succede davvero dentro un
 pubDate: 2026-03-13
 tags: []
 draft: false
+category: ai
 ---
 > Un esperimento personale per capire cosa succede davvero dentro un modello linguistico.
 

@@ -4,6 +4,7 @@ description: "Introduction This automation leverages Make.com to orchestrate a w
 pubDate: 2025-02-22
 tags: []
 draft: false
+category: automation
 ---
 ## Introduction
 

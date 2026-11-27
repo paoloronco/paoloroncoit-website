@@ -4,6 +4,7 @@ description: "In today's increasingly digital world, cybersecurity has become a 
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: security
 ---
 In today's increasingly digital world, cybersecurity has become a fundamental priority. Even in a homelab environment where we test, experiment and learn, it is essential to protect our digital resources. And here comes Wazuh SIEM.
 

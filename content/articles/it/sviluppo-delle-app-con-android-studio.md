@@ -4,6 +4,7 @@ description: "Recentemente mi sono immerso nell'entusiasmante mondo dello svilup
 pubDate: 2023-12-08
 tags: ["web"]
 draft: false
+category: development
 ---
 Recentemente mi sono immerso nell'entusiasmante mondo dello sviluppo delle app utilizzando Android Studio. È stato un viaggio affascinante, che mi ha permesso di completare con successo la creazione dell'app "Paolo Ronco Website", ora disponibile per il download su Google Play.
 

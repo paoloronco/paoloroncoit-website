@@ -4,6 +4,7 @@ description: "I am excited to welcome you to my new website, which will serve as
 pubDate: 2023-11-08
 tags: ["proxmox","web"]
 draft: false
+category: development
 ---
 I am excited to welcome you to my new website, which will serve as a portfolio of my projects and experiences with various software, personal projects, operating systems, and much more. This site has been created using WordPress, hosted in a Proxmox container, and auto-hosted via CloudFlare. It is my way of sharing my passion for technology and my work in the field of computing with you.
 

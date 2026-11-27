@@ -4,6 +4,7 @@ description: "In my constant effort to optimize my local network, I recently suc
 pubDate: 2023-11-10
 tags: ["linux","proxmox","server","web"]
 draft: false
+category: cloud
 ---
 In my constant effort to optimize my local network, I recently successfully integrated SpeedTest Tracker, a GitHub project that has proven to be remarkably useful for monitoring internet connection performance. This article will provide an overview of the setup without delving into technical details.
 

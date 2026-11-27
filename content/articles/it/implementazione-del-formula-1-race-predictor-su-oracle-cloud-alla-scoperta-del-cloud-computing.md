@@ -4,6 +4,7 @@ description: "I ntroduzione Nel mondo dell'informatica, l'elaborazione dei dati 
 pubDate: 2023-11-08
 tags: ["security"]
 draft: false
+category: cloud
 ---
 I**ntroduzione**
 

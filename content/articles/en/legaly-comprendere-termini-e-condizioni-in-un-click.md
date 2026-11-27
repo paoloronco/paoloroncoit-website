@@ -4,6 +4,7 @@ description: "? Official Site | ? Chrome Extension In the digital context where 
 pubDate: 2025-06-26
 tags: []
 draft: false
+category: development
 ---
 ? [Official Site](https://legaly.tech/) | ? [Chrome Extension](https://chromewebstore.google.com/detail/legaly/diaakiedjmaijjlcgaccliojdakeabpk)
 

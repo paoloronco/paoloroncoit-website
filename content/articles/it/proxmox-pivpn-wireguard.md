@@ -4,6 +4,7 @@ description: "Nel continuo sviluppo della mia infrastruttura tecnologica basata 
 pubDate: 2023-11-10
 tags: ["linux","proxmox","server","web"]
 draft: false
+category: security
 ---
 Nel continuo sviluppo della mia infrastruttura tecnologica basata su Proxmox, ho intrapreso un progetto significativo: l'implementazione di PiVPN con WireGuard su un container Proxmox con sistema operativo Ubuntu. In questo articolo, esploreremo questa configurazione avanzata che offre una soluzione sicura e flessibile per l'accesso remoto alla mia rete da luoghi remoti.
 

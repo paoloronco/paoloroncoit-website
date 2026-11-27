@@ -4,6 +4,7 @@ description: "Exploring the dynamics of a corporate network and using Windows Se
 pubDate: 2023-11-15
 tags: ["cloud","server","windows"]
 draft: false
+category: cloud
 ---
 Exploring the dynamics of a corporate network and using Windows Server can be crucial for understanding IT system management in an enterprise context. My experience with Microsoft Azure allowed me to simulate and practice configuring a corporate network based on Windows Server, with the goal of comprehending the features offered by this operating system and managing a complex network environment.
 

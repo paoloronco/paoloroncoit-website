@@ -4,6 +4,7 @@ description: "Nell'ambito dell'amministrazione dei sistemi, il monitoraggio effi
 pubDate: 2023-12-08
 tags: ["proxmox","security"]
 draft: false
+category: cloud
 ---
 Nell'ambito dell'amministrazione dei sistemi, il monitoraggio efficace è essenziale per garantire il corretto funzionamento e la sicurezza di un'infrastruttura IT. Zabbix, una piattaforma di monitoraggio open-source, offre potenti funzionalità per il monitoraggio e la gestione dei sistemi, inclusi server, reti e dispositivi, quando implementato su un ambiente Proxmox.
 

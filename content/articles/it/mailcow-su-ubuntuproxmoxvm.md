@@ -4,6 +4,7 @@ description: "mailCow è emerso come una risorsa preziosa nel mio arsenale di st
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: cloud
 ---
 mailCow è emerso come una risorsa preziosa nel mio arsenale di strumenti di gestione server, offrendomi una soluzione completa e affidabile per la gestione delle email sui miei domini.  
 Implementato su Ubuntu come VM all'interno del mio ambiente Proxmox, mailCow ha fornito un'eccellente piattaforma per comprendere meglio i complessi meccanismi dei DNS, dei protocolli di posta e delle configurazioni di rete.

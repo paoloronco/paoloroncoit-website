@@ -4,6 +4,7 @@ description: "For those stepping into the world of computer science and particul
 pubDate: 2024-03-12
 tags: []
 draft: false
+category: cloud
 ---
 For those stepping into the world of computer science and particularly network technology, understanding the complexity and interconnection of various devices can be a challenge. Cisco Packet Tracer emerges as a fundamental educational tool, offering a simulated platform where theoretical networking concepts come to life.
 

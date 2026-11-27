@@ -4,6 +4,7 @@ description: "Come proteggo il mio homelab con segmentazione UniFi, firewall Pro
 pubDate: 2026-11-07
 tags: ["cybersecurity", "homelab", "proxmox", "wazuh", "splunk", "patchmon"]
 draft: false
+category: security
 ---
 
 Un homelab nasce spesso per sperimentare: si installa un hypervisor, si aggiungono macchine virtuali, poi arrivano container, applicazioni, automazioni e accessi remoti. A un certo punto la domanda cambia. Non è più soltanto «come faccio funzionare questo servizio?», ma anche «chi può raggiungerlo, cosa succede se viene compromesso e come me ne accorgo?».

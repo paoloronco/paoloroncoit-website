@@ -4,6 +4,7 @@ description: "Un password manager per Android costruito con privacy e sicurezza 
 pubDate: 2026-03-23
 tags: []
 draft: false
+category: security
 ---
 > Un password manager per Android costruito con privacy e sicurezza come vincoli non negoziabili. Sviluppato da Paolo Ronco in collaborazione con Claude AI (Anthropic).
 

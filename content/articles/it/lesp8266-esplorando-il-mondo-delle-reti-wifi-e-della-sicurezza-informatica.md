@@ -4,6 +4,7 @@ description: "Introduzione Nel mondo della tecnologia, l'ESP8266 è un nome che 
 pubDate: 2023-11-09
 tags: ["hardware","security","web"]
 draft: false
+category: security
 ---
 ## Introduzione
 Nel mondo della tecnologia, l'ESP8266 è un nome che ha catturato l'attenzione degli appassionati di informatica e sicurezza. Si tratta di un modulo versatile e potente che offre infinite possibilità, ma una delle sue applicazioni più intriganti riguarda la sicurezza delle reti WiFi. In questo articolo, condividerò la mia esperienza nell'utilizzo dell'ESP8266, un modulo che mi ha permesso di esplorare le vulnerabilità delle reti WiFi e il cosiddetto "hacking etico".

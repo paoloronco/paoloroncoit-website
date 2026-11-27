@@ -4,6 +4,7 @@ description: "Dopo una prima esperienza su Make.com, ho deciso di portare il mio
 pubDate: 2025-08-22
 tags: []
 draft: false
+category: automation
 ---
 Dopo una prima esperienza su Make.com, ho deciso di portare il mio sistema di automazione in **self-hosting con n8n**.  
 Questo mi permette di avere maggiore controllo, flessibilità e soprattutto di scalare senza dipendere da piattaforme esterne.

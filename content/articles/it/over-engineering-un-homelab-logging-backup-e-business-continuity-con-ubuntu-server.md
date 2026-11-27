@@ -4,6 +4,7 @@ description: "Questo articolo nasce da un problema molto concreto: sapere davver
 pubDate: 2026-01-22
 tags: []
 draft: false
+category: cloud
 ---
 Questo articolo nasce da un problema molto concreto: sapere davvero se i backup funzionano, senza dover controllare manualmente log sparsi, script cron opachi e notifiche poco affidabili.
 

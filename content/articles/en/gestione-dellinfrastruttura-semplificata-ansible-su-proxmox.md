@@ -4,6 +4,7 @@ description: "In the vast landscape of IT infrastructure management, Ansible sta
 pubDate: 2023-12-18
 tags: ["proxmox","server"]
 draft: false
+category: automation
 ---
 In the vast landscape of IT infrastructure management, Ansible stands out as a powerful and flexible tool. This open-source automation system focuses on orchestration, simplifying complex processes and improving operational efficiency.
 

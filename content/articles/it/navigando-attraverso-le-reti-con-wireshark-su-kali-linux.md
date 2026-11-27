@@ -4,6 +4,7 @@ description: "Integrato nel mio arsenale digitale su Kali Linux, Wireshark è di
 pubDate: 2023-11-14
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 Integrato nel mio arsenale digitale su Kali Linux, Wireshark è diventato il mio compagno fidato per esplorare il traffico di rete, analizzare le comunicazioni e identificare potenziali minacce. Questo articolo esplorerà come ho sfruttato Wireshark nel contesto della sicurezza informatica e del penetration testing.
 

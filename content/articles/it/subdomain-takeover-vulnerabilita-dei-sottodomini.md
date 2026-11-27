@@ -4,6 +4,7 @@ description: "un sottodominio non più utilizzato o non correttamente configurat
 pubDate: 2023-12-08
 tags: ["security","web"]
 draft: false
+category: security
 ---
 un sottodominio non più utilizzato o non correttamente configurato da parte del proprietario del dominio principale. Questo scenario può essere sfruttato da terzi per eseguire attacchi mirati, quali phishing o distribuzione di malware.
 

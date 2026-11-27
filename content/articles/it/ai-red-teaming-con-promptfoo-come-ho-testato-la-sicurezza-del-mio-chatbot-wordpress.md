@@ -4,6 +4,7 @@ description: "Ho un chatbot AI integrato nel mio sito accessibile da chiunque vi
 pubDate: 2026-03-14
 tags: []
 draft: false
+category: security
 ---
 Ho un [chatbot AI integrato nel mio sito](https://paoloronco.it/ask/) accessibile da chiunque visiti paoloronco.it. Non si tratta di un semplice widget di Q&A: dietro le quinte gira un sistema RAG (Retrieval-Augmented Generation) orchestrato tramite n8n, con OpenAI come motore linguistico, Qdrant Cloud come vector store, Cohere come reranker, e un webhook autenticato via Bearer Token come punto di ingresso.
 

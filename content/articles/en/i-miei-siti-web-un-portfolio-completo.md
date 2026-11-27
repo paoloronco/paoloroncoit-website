@@ -4,6 +4,7 @@ description: "Managing multiple projects and websites is a testament to my skill
 pubDate: 2024-07-24
 tags: []
 draft: false
+category: development
 ---
 Managing multiple projects and websites is a testament to my skills and passion for technology. To efficiently protect and manage these sites, I use Cloudflare Zero Trust, a service that offers a wide range of solutions to enhance web security and performance. Cloudflare Zero Trust protects my sites from attacks and threats, allowing me to expose them securely on the Internet via self-hosting on Proxmox servers. Below is a complete overview of my websites, with details on their function and configuration.
 

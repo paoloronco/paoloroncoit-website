@@ -4,6 +4,7 @@ description: "Da un semplice MVP a un workflow riutilizzabile e pronto per la pr
 pubDate: 2025-12-17
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 ## Da un semplice MVP a un workflow riutilizzabile e pronto per la produzione
 

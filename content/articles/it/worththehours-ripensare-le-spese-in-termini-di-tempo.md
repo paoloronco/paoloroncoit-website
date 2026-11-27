@@ -4,6 +4,7 @@ description: "WorthTheHours è un’app Android nativa che ho sviluppato per tra
 pubDate: 2025-12-17
 tags: []
 draft: false
+category: development
 ---
 **WorthTheHours** è un’app Android nativa che ho sviluppato per trasformare il modo in cui valutiamo le spese quotidiane.  
 L’idea alla base è semplice ma potente: invece di chiederci _“posso permettermelo?”_, l’app ci invita a porci una domanda più profonda:

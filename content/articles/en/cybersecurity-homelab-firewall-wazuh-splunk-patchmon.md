@@ -4,6 +4,7 @@ description: "A practical look at my homelab security: UniFi segmentation, Proxm
 pubDate: 2026-11-07
 tags: ["cybersecurity", "homelab", "proxmox", "wazuh", "splunk", "patchmon"]
 draft: false
+category: security
 ---
 
 A homelab often starts as a place to experiment. You install a hypervisor, add a few virtual machines, then gradually introduce containers, web applications, automations and remote access. Eventually the question changes from “how do I make this work?” to “who can reach it, what happens if it is compromised, and how would I notice?”

@@ -4,6 +4,7 @@ description: "Sei curioso di scoprire le mie esperienze, i progetti che ho reali
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: development
 ---
 Sei curioso di scoprire le mie esperienze, i progetti che ho realizzato e le tecnologie che ho utilizzato? Hai bisogno di una panoramica completa delle mie competenze e delle mie capacità nel campo dello sviluppo software? Allora sei nel posto giusto! Ti invito a esplorare il mio portfolio online su [software.paoloronco.it](https://software.paoloronco.it/).
 

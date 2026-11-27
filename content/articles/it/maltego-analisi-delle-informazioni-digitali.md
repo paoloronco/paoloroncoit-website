@@ -4,6 +4,7 @@ description: "Introduzione: Nel vasto e complesso panorama delle informazioni di
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: security
 ---
 ## Introduzione:
 Nel vasto e complesso panorama delle informazioni digitali, è essenziale avere strumenti che semplifichino la raccolta, l'analisi e la visualizzazione dei dati. Maltego, un potente strumento di analisi delle informazioni, offre una prospettiva visuale unica e aiuta a connettere i punti nelle ricerche investigative digitali. In questo articolo, esploreremo Maltego e il suo ruolo fondamentale nell'analisi delle informazioni digitali.

@@ -4,6 +4,7 @@ description: "In the course of my experiences and implementations in IT, I have 
 pubDate: 2024-07-24
 tags: []
 draft: false
+category: hardware
 ---
 In the course of my experiences and implementations in IT, I have had the opportunity to explore various tools for hard disk diagnosis. Among these, **VictoriaHDD** has proven particularly interesting and useful. This software not only offers powerful diagnostic capabilities but is also capable of resetting the SMART (Self-Monitoring, Analysis, and Reporting Technology) data of a hard disk, a feature that requires special attention.
 

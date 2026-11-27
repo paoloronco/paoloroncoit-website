@@ -4,6 +4,7 @@ description: "Ottimizzazione per i Motori di Ricerca (SEO) in WordPress: Plugin 
 pubDate: 2023-12-02
 tags: ["web"]
 draft: false
+category: development
 ---
 **  
 Ottimizzazione per i Motori di Ricerca (SEO) in WordPress: Plugin e Vantaggi**  

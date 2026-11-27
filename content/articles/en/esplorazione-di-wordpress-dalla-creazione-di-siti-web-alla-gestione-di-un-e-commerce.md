@@ -4,6 +4,7 @@ description: "WordPress is a versatile and widely used CMS (Content Management S
 pubDate: 2023-12-02
 tags: ["cloud","linux","proxmox","web"]
 draft: false
+category: development
 ---
 WordPress is a versatile and widely used CMS (Content Management System) that originated as a platform for blog creation and has since evolved into a powerful tool for managing various types of websites.
 

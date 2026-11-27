@@ -4,6 +4,7 @@ description: "Introduzione Questa automazione utilizza Make.com per raccogliere 
 pubDate: 2025-02-22
 tags: []
 draft: false
+category: automation
 ---
 ## Introduzione
 

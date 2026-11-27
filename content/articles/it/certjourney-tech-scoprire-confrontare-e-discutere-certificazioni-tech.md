@@ -4,6 +4,7 @@ description: "Nell’era in cui le certificazioni IT possono accelerare una carr
 pubDate: 2025-07-03
 tags: []
 draft: false
+category: development
 ---
 Nell’era in cui le certificazioni IT possono accelerare una carriera, ho sentito l’esigenza di creare **? [CertJourney.tech](https://certjourney.tech)**, una piattaforma che funge da **database ordinato e aggiornato delle certificazioni in ambito tech** integrando **recensioni reali e una community attiva** dove discutere e crescere.
 

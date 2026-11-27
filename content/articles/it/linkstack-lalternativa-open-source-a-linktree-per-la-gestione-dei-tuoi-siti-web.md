@@ -4,6 +4,7 @@ description: "La gestione dei link ai propri siti web e ai profili social è div
 pubDate: 2024-01-31
 tags: ["web"]
 draft: false
+category: development
 ---
 La gestione dei link ai propri siti web e ai profili social è diventata un aspetto essenziale per molte persone e aziende. LinkTree è diventato un servizio popolare per condividere tutti i tuoi collegamenti in un unico posto. Tuttavia, ora c'è un'alternativa open-source e altamente personalizzabile chiamata LinkStack, che offre una soluzione simile e la possibilità di gestire i tuoi link in modo più flessibile. In questo articolo, esploreremo LinkStack e come è stato implementato per fornire accesso a tutti i siti web di Paolo Ronco attraverso il link [https://links.paoloronco.it/](https://links.paoloronco.it/).
 

@@ -4,6 +4,7 @@ description: "In an era where our digital identity is spread across dozens of pl
 pubDate: 2025-09-12
 tags: []
 draft: false
+category: development
 ---
 In an era where our digital identity is spread across dozens of platforms, having a single point of collection for one’s touchpoints becomes fundamental.  
 **OrbitPage** was born with this idea: an **open-source, self-hosted link manager**, which allows you to create a personal page where you can collect links, profiles, and content, with fully customizable design and secure authentication.

@@ -4,6 +4,7 @@ description: "Nel mondo in costante evoluzione delle applicazioni mobili, la cre
 pubDate: 2024-01-31
 tags: ["web"]
 draft: false
+category: development
 ---
 Nel mondo in costante evoluzione delle applicazioni mobili, la creazione di soluzioni innovative è essenziale per attirare e coinvolgere gli utenti. In questo articolo, presenteremo un progetto sviluppato su misura che dimostra la nostra abilità nella creazione di un'app WebView personalizzata con Android Studio e nell'integrazione di notifiche Firebase. Questo progetto rappresenta un esempio concreto delle nostre competenze nello sviluppo di applicazioni mobili avanzate.
 

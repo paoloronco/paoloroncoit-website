@@ -4,6 +4,7 @@ description: "Il workflow Tech & AI Daily Briefing è un sistema editoriale comp
 pubDate: 2025-12-03
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 Il **workflow Tech & AI Daily Briefing** è un sistema editoriale completamente automatizzato, basato sull’aggregazione di contenuti e sull’IA, progettato per raccogliere, arricchire e distribuire ogni giorno le notizie più importanti su tecnologia, intelligenza artificiale, cybersicurezza e industria digitale.
 

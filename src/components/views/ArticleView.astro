@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import { site } from '@content/site/profile';
 import { writingSocialImage } from '@/lib/social-image';
+import { writingCategories } from '@content/site/writing-categories';
 import { getLangFromUrl, useTranslations, localizePath, entrySlug } from '@/i18n/utils';
 
 interface Props { post: CollectionEntry<'writing'> }
@@ -28,6 +29,7 @@ const ld = {
   dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
   author: { '@type': 'Person', name: 'Paolo Ronco' },
   inLanguage: lang,
+  articleSection: writingCategories[d.category][lang],
 };
 ---
 
@@ -53,6 +55,8 @@ const ld = {
         <time class="font-mono text-xs text-muted">{fmt(d.pubDate)}</time>
         <span class="text-ink-500">·</span>
         <span class="font-mono text-xs text-muted">{readMin} {t('writing.minRead')}</span>
+        <span class="text-ink-500">·</span>
+        <span class="text-xs text-accent">{writingCategories[d.category][lang]}</span>
         {d.tags.length > 0 && <span class="text-ink-500">·</span>}
         {d.tags.map((tag) => <span class="font-mono text-[11px] text-accent/80">#{tag}</span>)}
       </div>

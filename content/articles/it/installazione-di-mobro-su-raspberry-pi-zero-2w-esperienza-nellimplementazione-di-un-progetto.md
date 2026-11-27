@@ -4,6 +4,7 @@ description: "Nel corso delle mie sperimentazioni con la tecnologia embedded e l
 pubDate: 2023-11-27
 tags: ["raspberry-pi"]
 draft: false
+category: hardware
 ---
 Nel corso delle mie sperimentazioni con la tecnologia embedded e l'informatica open-source, ho affrontato un progetto stimolante e gratificante: l'installazione di MOBRO su un Raspberry Pi Zero 2W. Questa impresa è stata un banco di prova perfetto per approfondire le mie competenze in Linux e ottenere una panoramica approfondita sul funzionamento di questo software.
 

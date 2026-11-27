@@ -4,6 +4,7 @@ description: "In the increasingly connected world of technology, network and sys
 pubDate: 2024-01-31
 tags: ["kali-linux","security"]
 draft: false
+category: security
 ---
 In the increasingly connected world of technology, network and system security are of fundamental importance. To ensure the protection of your digital assets, it is essential to understand the topology of your network and identify potential vulnerabilities. In this article, we will explore Nmap, a powerful tool for port scanning and service discovery that can reveal the secrets of your network and help you improve its security.
 

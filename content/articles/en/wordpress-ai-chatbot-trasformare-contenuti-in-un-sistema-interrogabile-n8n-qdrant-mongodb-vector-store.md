@@ -4,6 +4,7 @@ description: "The WordPress AI Chatbot I built arises from a very concrete quest
 pubDate: 2026-02-11
 tags: []
 draft: false
+category: ai
 ---
 The **WordPress AI Chatbot** I built arises from a very concrete question:
 _can I transform a site into something that can be interrogated?_

@@ -4,6 +4,7 @@ description: "? GitHub : paoloronco/makecom-openai-gcp-instagramreel ? Publicati
 pubDate: 2025-03-24
 tags: []
 draft: false
+category: automation
 ---
 > ? **GitHub**: [paoloronco/makecom-openai-gcp-instagramreel](https://github.com/paoloronco/makecom-openai-gcp-instagramreel)  
 > ? **Publication on ReadyTensor**: [Automated Instagram Reels with AI](https://app.readytensor.ai/publications/automated-instagram-reels-with-ai-text-to-video-using-makecom-openai-google-cloud-Cv2rZImtcu5H)

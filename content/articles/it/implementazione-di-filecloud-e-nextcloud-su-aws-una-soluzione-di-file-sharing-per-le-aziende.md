@@ -4,6 +4,7 @@ description: "L'uso di soluzioni open source come FileCloud (Community Edition) 
 pubDate: 2023-11-15
 tags: ["cloud","server"]
 draft: false
+category: cloud
 ---
 L'uso di soluzioni open source come FileCloud (Community Edition) e Nextcloud su piattaforme cloud come AWS può offrire vantaggi significativi per le aziende. Questi software consentono la creazione di un sistema di gestione dei file sicuro e flessibile, facilitando la collaborazione e l'accesso ai dati da qualsiasi luogo, in modo scalabile e cost-efficient.
 

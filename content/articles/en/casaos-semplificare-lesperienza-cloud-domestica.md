@@ -4,6 +4,7 @@ description: "CasaOS, an open-source operating system designed to offer a simple
 pubDate: 2023-11-10
 tags: ["cloud","proxmox","server"]
 draft: false
+category: cloud
 ---
 CasaOS, an open-source operating system designed to offer a simple and efficient home cloud experience, is at the center of my technological projects. This article will explore the key features of CasaOS, how it is pre-installed on ZimaBoard, and how it integrates with the Docker ecosystem to provide an intuitive and functional web interface.
 

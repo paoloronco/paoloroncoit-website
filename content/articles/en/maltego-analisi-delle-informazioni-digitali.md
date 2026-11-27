@@ -4,6 +4,7 @@ description: "Introduction: In the vast and complex landscape of digital informa
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: security
 ---
 ## Introduction:
 In the vast and complex landscape of digital information, it is essential to have tools that simplify the collection, analysis, and visualization of data. Maltego, a powerful tool for information analysis, offers a unique visual perspective and helps connect dots in digital investigative research. In this article, we will explore Maltego and its fundamental role in digital information analysis.

@@ -4,6 +4,7 @@ description: "Implementing a reliable and secure storage system is essential to 
 pubDate: 2023-11-13
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 Implementing a reliable and secure storage system is essential to ensure data protection and facilitate access from any device. In this article, I will share my experience in creating a Virtual Machine (VM) on Proxmox with TrueNAS, formerly FreeNAS, transforming it into a complete hub for backup, storage, and multimedia streaming.
 

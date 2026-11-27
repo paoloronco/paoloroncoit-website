@@ -4,6 +4,7 @@ description: "Introduzione In un'era in cui la virtualizzazione e la gestione ef
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: cloud
 ---
 #### **Introduzione**
 

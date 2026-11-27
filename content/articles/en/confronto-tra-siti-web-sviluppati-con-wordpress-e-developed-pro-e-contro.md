@@ -4,6 +4,7 @@ description: "In the world of website creation, there are various methodologies 
 pubDate: 2023-12-02
 tags: ["cloud","linux","proxmox","web"]
 draft: false
+category: development
 ---
 In the world of website creation, there are various methodologies for developing and managing a site, including the use of CMS platforms like WordPress and manual programming. These two approaches have specific advantages and disadvantages, and an experienced webmaster can evaluate which pros and cons apply to each.
 

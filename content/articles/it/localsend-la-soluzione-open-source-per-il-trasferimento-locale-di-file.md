@@ -4,6 +4,7 @@ description: "In un mondo in cui la condivisione di file tra dispositivi è dive
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: development
 ---
 In un mondo in cui la condivisione di file tra dispositivi è diventata essenziale, LocalSend si presenta come un'alternativa open source e versatile a strumenti proprietari come Airdrop. Con LocalSend, è possibile trasferire file localmente tra dispositivi con facilità e sicurezza, senza dover dipendere da una piattaforma specifica o da servizi cloud.
 

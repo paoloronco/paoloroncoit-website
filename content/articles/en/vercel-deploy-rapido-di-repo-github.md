@@ -4,6 +4,7 @@ description: "If you are a developer and want a fast and efficient way to deploy
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: cloud
 ---
 If you are a developer and want a fast and efficient way to deploy your GitHub projects, then Vercel is the platform for you. With a simple and quick integration with GitHub, Vercel allows you to deploy your projects in just minutes, offering a reliable and performant hosting environment.
 

@@ -4,6 +4,7 @@ description: "Introduzione Nel mondo dello sviluppo web, l'educazione e la prati
 pubDate: 2023-11-08
 tags: ["security"]
 draft: false
+category: security
 ---
 ## Introduzione
 

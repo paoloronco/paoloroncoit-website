@@ -4,6 +4,7 @@ description: "This Guide contains a complete end-to-end certification management
 pubDate: 2025-11-25
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 This Guide contains a complete **end-to-end certification management system built with n8n**.It automates the entire lifecycle of a digital certificate — from creation, to PDF generation, to verification via API or a user-friendly HTML page.
 

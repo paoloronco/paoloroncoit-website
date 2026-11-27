@@ -4,6 +4,7 @@ description: "Garantire una navigazione sicura e priva di fastidi pubblicitari Ã
 pubDate: 2023-11-13
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 Garantire una navigazione sicura e priva di fastidi pubblicitari Ã¨ essenziale per un'esperienza online piacevole.
 

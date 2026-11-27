@@ -4,6 +4,7 @@ description: "my new website, LiveTerm, a place dedicated to Linux enthusiasts a
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: development
 ---
 my new website, LiveTerm, a place dedicated to Linux enthusiasts and the command line interface (CLI). Conceived to offer a unique text navigation experience, LiveTerm is hosted on Vercel and is a project created with passion for all those who love interacting with operating systems through the command line.
 

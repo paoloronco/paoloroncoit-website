@@ -4,6 +4,7 @@ description: "Migliorare la Gestione dei PDF con Stirling PDF su Proxmox e Ubunt
 pubDate: 2024-03-12
 tags: ["proxmox"]
 draft: false
+category: cloud
 ---
 ## Migliorare la Gestione dei PDF con Stirling PDF su Proxmox e Ubuntu
 

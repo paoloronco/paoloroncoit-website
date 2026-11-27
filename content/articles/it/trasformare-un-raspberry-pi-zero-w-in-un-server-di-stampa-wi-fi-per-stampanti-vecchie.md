@@ -4,6 +4,7 @@ description: "La connessione diretta di stampanti più datate alla rete può rap
 pubDate: 2023-11-20
 tags: ["raspberry-pi"]
 draft: false
+category: hardware
 ---
 La connessione diretta di stampanti più datate alla rete può rappresentare una sfida. Tuttavia, ho scoperto una soluzione economica e funzionale trasformando un Raspberry Pi Zero W in un server di stampa Wi-Fi tramite CUPS (Common Unix Printing System).
 

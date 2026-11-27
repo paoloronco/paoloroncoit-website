@@ -4,6 +4,7 @@ description: "Il WordPress AI Chatbot che ho costruito nasce da una domanda molt
 pubDate: 2026-02-11
 tags: []
 draft: false
+category: ai
 ---
 Il **WordPress AI Chatbot** che ho costruito nasce da una domanda molto concreta:  
 _posso trasformare un sito in qualcosa che si possa interrogare?_

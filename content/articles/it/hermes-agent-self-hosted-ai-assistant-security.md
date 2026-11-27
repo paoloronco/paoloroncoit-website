@@ -4,6 +4,7 @@ description: "La mia esperienza con Hermes Agent di Nous Research: architettura 
 pubDate: 2026-11-07
 tags: ["AI", "AI Agents", "self-hosting", "cybersecurity", "homelab"]
 draft: false
+category: ai
 ---
 
 Negli ultimi mesi ho dedicato parecchio tempo alla sperimentazione di modelli AI, automazioni e agenti capaci di interagire con sistemi e applicazioni. Una delle differenze più interessanti è quella tra un modello linguistico in una normale chat e un **agente AI** che utilizza strumenti, esegue operazioni e conserva il contesto nel tempo.

@@ -4,6 +4,7 @@ description: "Over the past few months I worked on a personal project called Inf
 pubDate: 2026-05-21
 tags: []
 draft: false
+category: ai
 ---
 Over the past few months I worked on a personal project called Infra Agent.
 

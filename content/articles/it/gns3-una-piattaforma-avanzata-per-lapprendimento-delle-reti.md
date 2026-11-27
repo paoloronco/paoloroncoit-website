@@ -4,6 +4,7 @@ description: "GNS3, o Graphical Network Simulator-3, è un software open-source 
 pubDate: 2024-03-12
 tags: []
 draft: false
+category: cloud
 ---
 GNS3, o Graphical Network Simulator-3, è un software open-source che consente la simulazione, la configurazione e il testing di reti virtuali complesse. È ampiamente utilizzato da studenti e professionisti per approfondire le proprie conoscenze nel campo delle reti. Questo articolo esplora come GNS3 funge da strumento educativo fondamentale e ne evidenzia le differenze con Cisco Packet Tracer.
 

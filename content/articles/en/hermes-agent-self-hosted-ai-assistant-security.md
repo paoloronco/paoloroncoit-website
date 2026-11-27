@@ -4,6 +4,7 @@ description: "My experience with Nous Research's Hermes Agent: a hybrid Proxmox,
 pubDate: 2026-11-07
 tags: ["AI", "AI Agents", "self-hosting", "cybersecurity", "homelab"]
 draft: false
+category: ai
 ---
 
 Over the past few months, I have spent a lot of time experimenting with AI models, automation platforms and agents that can interact with real systems and applications. One of the most interesting distinctions is between using a language model in a conventional chat interface and working with an **AI agent** that can use tools, perform actions and retain context over time.

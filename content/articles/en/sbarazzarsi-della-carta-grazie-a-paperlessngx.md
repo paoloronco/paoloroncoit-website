@@ -4,6 +4,7 @@ description: "has become a priority for many organizations and individuals. Pape
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: cloud
 ---
 has become a priority for many organizations and individuals. Paperless NG is an open-source solution that allows you to digitize, archive, organize, and search for digital documents. Using modern technologies like OCR (Optical Character Recognition) and tag-based storage, Paperless NG simplifies the process of managing digital documents, reducing clutter and improving accessibility.
 

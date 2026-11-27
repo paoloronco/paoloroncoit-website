@@ -4,6 +4,7 @@ description: "La gestione di numerosi servizi su un server Proxmox può diventar
 pubDate: 2023-11-13
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 La gestione di numerosi servizi su un server Proxmox può diventare una sfida, specialmente quando si tratta di ricordare tutte le interfacce utente web (WebUI). Fortunatamente, ho scoperto una soluzione efficace implementando Heimdall, un'applicazione che centralizza tutte le WebUI in una comoda dashboard.
 

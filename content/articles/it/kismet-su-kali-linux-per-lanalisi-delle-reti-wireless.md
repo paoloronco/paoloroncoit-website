@@ -4,6 +4,7 @@ description: "Nel vasto panorama delle reti wireless, comprendere e analizzare l
 pubDate: 2023-11-27
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 Nel vasto panorama delle reti wireless, comprendere e analizzare le varie reti circostanti è cruciale per garantire sicurezza e efficienza. Kismet, uno strumento di analisi delle reti wireless ampiamente utilizzato, offre una visione dettagliata e approfondita delle reti Wi-Fi, consentendo di identificare dispositivi, punti di accesso e potenziali minacce.
 

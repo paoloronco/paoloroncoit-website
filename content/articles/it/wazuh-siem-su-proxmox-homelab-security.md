@@ -4,6 +4,7 @@ description: "Nel mondo sempre più digitale di oggi, la sicurezza informatica �
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: security
 ---
 Nel mondo sempre più digitale di oggi, la sicurezza informatica è diventata una priorità fondamentale. Anche in un ambiente homelab, dove testiamo, sperimentiamo e apprendiamo, è essenziale proteggere le nostre risorse digitali. Ed è qui che entra in gioco Wazuh SIEM.
 

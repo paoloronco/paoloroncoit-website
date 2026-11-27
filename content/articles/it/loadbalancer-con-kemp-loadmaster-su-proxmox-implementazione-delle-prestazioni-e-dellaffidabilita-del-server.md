@@ -4,6 +4,7 @@ description: "Nel costante impegno per migliorare l'efficienza e l'affidabilità
 pubDate: 2023-11-27
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 Nel costante impegno per migliorare l'efficienza e l'affidabilità della mia infrastruttura IT, ho recentemente completato un progetto significativo che ha coinvolto l'implementazione di un Load Balancer utilizzando Kemp LoadMaster su Proxmox, combinato con la configurazione dei sottodomini su CloudFlare per un accesso semplificato e sicuro ai servizi.
 

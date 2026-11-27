@@ -4,6 +4,7 @@ description: "In today's digital landscape, sharing links to your websites, soci
 pubDate: 2024-01-31
 tags: ["server","web"]
 draft: false
+category: cloud
 ---
 In today's digital landscape, sharing links to your websites, social media profiles, and online resources has become commonplace. However, managing all these links can be challenging. Fortunately, LinkStack is an open-source alternative to LinkTree that offers a highly customizable way to present all your links on a single page. In this guide, we will show you how to install and configure LinkStack in a Debian container using Docker and Portainer. You will also learn how to complete the initial setup and create a custom link page, making it easier to share your websites and online resources with the world. With LinkStack, you retain full control over your link page and can protect your privacy and data while simplifying online navigation for both you and your visitors. Follow this step-by-step guide to learn how to build a valuable resource for your online presence with LinkStack.
 

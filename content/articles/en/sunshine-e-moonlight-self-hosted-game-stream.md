@@ -4,6 +4,7 @@ description: "In this article, I want to share my experience using Sunshine and 
 pubDate: 2023-11-15
 tags: ["windows"]
 draft: false
+category: cloud
 ---
 In this article, I want to share my experience using Sunshine and Moonlight for streaming video from my PC over a local network. This has allowed me to play my favorite PC games on the home TV with very low latency.
 

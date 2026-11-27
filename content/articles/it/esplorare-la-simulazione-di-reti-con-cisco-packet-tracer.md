@@ -4,6 +4,7 @@ description: "Per chi si affaccia al mondo dell'informatica e in particolare al 
 pubDate: 2024-03-12
 tags: []
 draft: false
+category: cloud
 ---
 Per chi si affaccia al mondo dell'informatica e in particolare al settore delle reti, comprendere la complessità e l'interconnessione dei diversi dispositivi può essere una sfida. Cisco Packet Tracer emerge come uno strumento didattico fondamentale, offrendo una piattaforma simulata dove i concetti teorici di networking prendono vita.
 

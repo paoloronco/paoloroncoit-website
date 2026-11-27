@@ -4,6 +4,7 @@ description: "In un’epoca in cui la nostra identità digitale si distribuisce 
 pubDate: 2025-09-12
 tags: []
 draft: false
+category: development
 ---
 In un’epoca in cui la nostra identità digitale si distribuisce su decine di piattaforme, avere un punto di raccolta unico per i propri touchpoint diventa fondamentale.  
 **OrbitPage** nasce con questa idea: un **link manager open-source, self-hosted**, che permette di creare una pagina personale dove raccogliere link, profilo e contenuti, con un design completamente personalizzabile e un sistema di autenticazione sicuro.

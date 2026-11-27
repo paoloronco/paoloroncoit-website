@@ -4,6 +4,7 @@ description: "In managing my homelab, I successfully implemented NGINX Proxy Man
 pubDate: 2023-11-10
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 In managing my homelab, I successfully implemented NGINX Proxy Manager as a key component to simplify local access to services and applications in my network. This article will provide an overview of how NGINX Proxy Manager enhances the experience of accessing web services on my local network.
 

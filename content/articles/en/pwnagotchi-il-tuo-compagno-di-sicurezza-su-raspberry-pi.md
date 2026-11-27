@@ -4,6 +4,7 @@ description: "In the world of cybersecurity, having flexible and agile tools is 
 pubDate: 2023-11-13
 tags: ["raspberry-pi","security"]
 draft: false
+category: security
 ---
 In the world of cybersecurity, having flexible and agile tools is essential. In this article, I will share my experience implementing Pwnagotchi, a security companion based on Raspberry Pi designed to explore and optimize Wi-Fi networks.
 

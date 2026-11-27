@@ -4,6 +4,7 @@ description: "Curious to learn about my experience, the projects I have built, a
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: development
 ---
 Curious to learn about my experience, the projects I have built, and the technologies I have used? Looking for a comprehensive overview of my skills and capabilities in software development? Then you have come to the right place! I invite you to explore my online portfolio at [software.paoloronco.it](https://software.paoloronco.it/).
 

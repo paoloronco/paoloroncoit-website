@@ -4,6 +4,7 @@ description: "The OrbitPage app for ChatGPT connects AI to your workspace: inspe
 pubDate: 2026-09-16
 tags: ["OrbitPage", "ChatGPT", "AI", "MCP", "OpenAI", "SaaS"]
 draft: false
+category: ai
 ---
 
 **OrbitPage is now available directly in ChatGPT.** I built an integration that connects your workspace to a conversation, allowing AI to interact with supported platform features without having to return to the dashboard for every task.

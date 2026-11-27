@@ -4,6 +4,7 @@ description: "Developing a website through code requires web programming skills 
 pubDate: 2023-12-02
 tags: ["kali-linux","proxmox","web"]
 draft: false
+category: development
 ---
 Developing a website through code requires web programming skills and in-depth knowledge of languages such as HTML, CSS, JavaScript, and others, along with familiarity with servers, FTP tools, and other utilities. This detailed guide will illustrate the complete process for bringing a manually developed website online, from choosing a domain to hosting and uploading the files.
 

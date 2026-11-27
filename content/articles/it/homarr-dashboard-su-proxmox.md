@@ -4,6 +4,7 @@ description: "Homarr Dashboard su Proxmox Nel mio percorso di apprendimento e sv
 pubDate: 2024-05-17
 tags: []
 draft: false
+category: cloud
 ---
 Homarr Dashboard su Proxmox
 

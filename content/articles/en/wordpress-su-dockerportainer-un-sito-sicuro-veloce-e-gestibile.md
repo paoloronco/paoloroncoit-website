@@ -4,6 +4,7 @@ description: "In the continuation of my technological projects, we return to dis
 pubDate: 2023-11-10
 tags: ["proxmox","server","web"]
 draft: false
+category: cloud
 ---
 In the continuation of my technological projects, we return to discuss WordPress, the backbone of my current website. In this article, we will delve into the implementation of WordPress on a Debian container with Docker and Portainer, highlighting the importance of security and simplified management. Additionally, we will examine how the site is made available online through CloudFlare Tunnel.
 

@@ -4,6 +4,7 @@ description: "The adoption of Artificial Intelligence (AI) models executed local
 pubDate: 2025-01-28
 tags: []
 draft: false
+category: ai
 ---
 The adoption of Artificial Intelligence (AI) models executed locally on one's own computers is becoming increasingly common, offering significant advantages in terms of security and privacy. Running AI on the edge allows keeping sensitive data within one’s own environment, reducing the risks associated with transmitting information over external networks. However, this approach also presents some challenges, including the need for powerful hardware and adequate storage space.
 

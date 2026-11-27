@@ -4,6 +4,7 @@ description: "Sincronizza automaticamente i giochi “Inclusi con Prime” in Go
 pubDate: 2025-11-25
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 ## Sincronizza i giochi “Inclusi con Prime” in Google Sheets con notifiche Discord
 

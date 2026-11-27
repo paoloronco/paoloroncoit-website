@@ -4,6 +4,7 @@ description: "Creating a professional and customized email signature is a fundam
 pubDate: 2025-01-28
 tags: []
 draft: false
+category: ai
 ---
 Creating a professional and customized email signature is a fundamental step for anyone who wants to present themselves at their best in the digital world.
 

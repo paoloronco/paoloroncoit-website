@@ -264,9 +264,11 @@ Dedico particolare attenzione all'evoluzione della cybersecurity, alle metodolog
     'writing.minRead': 'min di lettura',
     'writing.min': 'min',
     'writing.search': 'Cerca tra gli articoli…',
-    'writing.allTags': 'tutti',
+    'writing.allCategories': 'Tutti',
+    'writing.categories': 'Categorie degli articoli',
     'writing.noResults': 'Nessun articolo trovato.',
     'writing.count': 'articoli',
+    'writing.countOne': 'articolo',
   },
 
   en: {
@@ -515,8 +517,10 @@ I'm particularly interested in the evolution of cybersecurity, DevSecOps practic
     'writing.minRead': 'min read',
     'writing.min': 'min',
     'writing.search': 'Search articles…',
-    'writing.allTags': 'all',
+    'writing.allCategories': 'All',
+    'writing.categories': 'Article categories',
     'writing.noResults': 'No articles found.',
     'writing.count': 'articles',
+    'writing.countOne': 'article',
   },
 } as const;

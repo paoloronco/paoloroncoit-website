@@ -4,6 +4,7 @@ description: "Nel mondo della sicurezza informatica, avere strumenti flessibili 
 pubDate: 2023-11-13
 tags: ["raspberry-pi","security"]
 draft: false
+category: security
 ---
 Nel mondo della sicurezza informatica, avere strumenti flessibili e agili è essenziale. In questo articolo, condividerò la mia esperienza nell'implementazione di Pwnagotchi, un compagno di sicurezza basato su Raspberry Pi, progettato per esplorare e ottimizzare reti Wi-Fi.
 

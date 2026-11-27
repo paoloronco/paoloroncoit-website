@@ -4,6 +4,7 @@ description: "Nel contesto sempre più digitale di oggi, la sicurezza delle reti
 pubDate: 2024-01-16
 tags: ["kali-linux"]
 draft: false
+category: security
 ---
 Nel contesto sempre più digitale di oggi, la sicurezza delle reti Wi-Fi è fondamentale per proteggere dati sensibili e garantire connessioni affidabili. In questo articolo, esploreremo un pericoloso attacco noto come "Evil Twin" con l'uso di un "Captive Portal". Confronteremo questa minaccia con l'approccio precedente che ho presentato utilizzando AirMon-NG e Hashcat per testare la sicurezza delle reti Wi-Fi.
 

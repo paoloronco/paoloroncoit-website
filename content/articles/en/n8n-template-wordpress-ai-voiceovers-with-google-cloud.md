@@ -4,6 +4,7 @@ description: "Convert WordPress Articles into Multilingual Audio — Fully Autom
 pubDate: 2025-12-17
 tags: ["n8n"]
 draft: false
+category: automation
 ---
 ### Convert WordPress Articles into Multilingual Audio — Fully Automated with n8n, OpenAI & Google Cloud[](https://github.com/paoloronco/n8n-templates/tree/main/paid-templates/1%20-%20WordPress%20AI%20VoiceOvers%20with%20Google%20Cloud#convert-wordpress-articles-into-multilingual-audio--fully-automated-with-n8n-openai--google-cloud)
 

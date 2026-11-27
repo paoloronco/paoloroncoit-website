@@ -4,6 +4,7 @@ description: "An online portfolio is an essential tool for getting known by pote
 pubDate: 2023-11-10
 tags: ["linux","proxmox","security","server","web"]
 draft: false
+category: security
 ---
 An online portfolio is an essential tool for getting known by potential clients and collaborators. However, it's not always easy to find a way to showcase one’s skills in a secure and accessible manner.
 

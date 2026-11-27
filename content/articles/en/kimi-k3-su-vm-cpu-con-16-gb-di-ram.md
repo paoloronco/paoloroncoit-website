@@ -10,6 +10,7 @@ tags:
   - Infrastructure as Code
   - Homelab
 draft: false
+category: ai
 ---
 
 When I read that a **2.78-trillion-parameter model** could run on a single CPU with only a few gigabytes of RAM, my first reaction was a mix of curiosity and skepticism.

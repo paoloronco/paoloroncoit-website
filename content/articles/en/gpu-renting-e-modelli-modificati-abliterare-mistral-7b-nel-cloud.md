@@ -4,6 +4,7 @@ description: "The second chapter of the Heretic project: same technique, larger 
 pubDate: 2026-05-27
 tags: []
 draft: false
+category: ai
 ---
 The second chapter of the Heretic project: same technique, larger model, GPU rental for €2 — and some unexpected lessons on how it really works.
 

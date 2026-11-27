@@ -4,6 +4,7 @@ description: "Introduction In an era where virtualization and efficient resource
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: cloud
 ---
 #### **Introduction**
 

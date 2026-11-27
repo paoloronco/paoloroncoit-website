@@ -4,6 +4,7 @@ description: "I ntroduzione Il mondo delle criptovalute è in continua evoluzion
 pubDate: 2023-11-09
 tags: ["web"]
 draft: false
+category: development
 ---
 I**ntroduzione**  
 Il mondo delle criptovalute è in continua evoluzione, con nuovi progetti e idee che emergono costantemente. In questo articolo, condividerò la mia esperienza nella creazione della criptovaluta PUL, un progetto personale basato su Ethereum. La criptovaluta PUL è un'opportunità di esplorare il mondo delle blockchain e delle criptovalute. Si trova su Binance Smart Chain ed è visibile a questo link: [PUL su BSCScan](https://bscscan.com/token/0xa0417f530474cad2e8e9c36f4706438cc22b5688#tokenInfo).

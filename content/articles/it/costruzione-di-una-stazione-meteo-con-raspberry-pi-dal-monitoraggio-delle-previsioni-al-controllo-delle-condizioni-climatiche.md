@@ -4,6 +4,7 @@ description: "L'utilizzo del Raspberry Pi come piattaforma per la costruzione di
 pubDate: 2023-11-15
 tags: ["linux","raspberry-pi"]
 draft: false
+category: hardware
 ---
 L'utilizzo del Raspberry Pi come piattaforma per la costruzione di stazioni meteorologiche ha reso accessibile a tutti la possibilità di monitorare le condizioni meteorologiche locali in modo personalizzato e flessibile. Inizialmente, la mia stazione meteo si limitava alla visualizzazione delle previsioni meteorologiche, ma con l'evoluzione del progetto, ho ampliato le funzionalità per ottenere un monitoraggio più dettagliato delle condizioni climatiche.
 

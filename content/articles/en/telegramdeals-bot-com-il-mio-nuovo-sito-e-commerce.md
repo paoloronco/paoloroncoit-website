@@ -4,6 +4,7 @@ description: "TelegramDeals-Bot.com, my new e-commerce site built with WordPress
 pubDate: 2024-10-30
 tags: []
 draft: false
+category: development
 ---
 **TelegramDeals-Bot.com**, my new e-commerce site built with WordPress and enriched by the WooCommerce plugins. This project represents an important step in my professional journey, not only as a tech-enthusiast but also as a digital entrepreneur.
 

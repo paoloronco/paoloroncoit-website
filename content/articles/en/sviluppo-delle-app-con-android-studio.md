@@ -4,6 +4,7 @@ description: "Recently, I delved into the exciting world of app development usin
 pubDate: 2023-12-08
 tags: ["web"]
 draft: false
+category: development
 ---
 Recently, I delved into the exciting world of app development using Android Studio. It was an engaging journey that allowed me to successfully complete the creation of the 'Paolo Ronco Website' application, now available for download on Google Play.
 

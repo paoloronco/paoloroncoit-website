@@ -4,6 +4,7 @@ description: "Nel vasto panorama della gestione dell'infrastruttura IT, Ansible 
 pubDate: 2023-12-18
 tags: ["proxmox","server"]
 draft: false
+category: automation
 ---
 Nel vasto panorama della gestione dell'infrastruttura IT, Ansible si distingue come uno strumento potente e flessibile. Questo sistema di automazione open-source si concentra sull'orchestrazione delle attività, semplificando processi complessi e migliorando l'efficienza operativa.
 

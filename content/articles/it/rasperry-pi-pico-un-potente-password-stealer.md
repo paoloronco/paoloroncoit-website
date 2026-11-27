@@ -4,6 +4,7 @@ description: "Introduzione Nella mia esperienza come studente di Sicurezza infor
 pubDate: 2023-11-09
 tags: ["raspberry-pi"]
 draft: false
+category: security
 ---
 ## Introduzione
 Nella mia esperienza come studente di Sicurezza informatica, ho avuto modo di approfondire le tecniche di hacking, tra cui il furto di password. Il furto di password è una tecnica molto diffusa che viene utilizzata per ottenere l'accesso a account e risorse sensibili.

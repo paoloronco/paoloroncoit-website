@@ -4,6 +4,7 @@ description: "I have been using n8n for some time to automate various processes,
 pubDate: 2025-10-21
 tags: []
 draft: false
+category: automation
 ---
 I have been using **n8n** for some time to automate various processes, both in my day-to-day work and in my personal projects.  
 I find it an extremely versatile platform: it makes it possible to build complex workflows by integrating APIs, cloud services, monitoring systems and, more recently, **artificial intelligence models**.

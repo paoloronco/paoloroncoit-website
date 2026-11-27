@@ -4,6 +4,7 @@ description: "WordPress è una delle piattaforme di gestione dei contenuti più 
 pubDate: 2024-01-31
 tags: ["web"]
 draft: false
+category: security
 ---
 WordPress è una delle piattaforme di gestione dei contenuti più popolari al mondo, ma la sua popolarità lo rende anche un bersaglio attraente per potenziali minacce alla sicurezza. Per garantire la protezione del tuo sito web WordPress, è essenziale comprendere e testare le sue vulnerabilità. In questo articolo, esploreremo WPScan, uno strumento potente disponibile su Kali Linux, progettato per identificare e correggere le vulnerabilità di WordPress.
 

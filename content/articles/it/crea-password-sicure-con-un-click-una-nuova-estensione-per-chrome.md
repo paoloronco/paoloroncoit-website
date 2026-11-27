@@ -4,6 +4,7 @@ description: "Crea Password Sicure con un Click: Una Nuova Estensione per Chrome
 pubDate: 2025-01-28
 tags: []
 draft: false
+category: security
 ---
 ### Crea Password Sicure con un Click: Una Nuova Estensione per Chrome
 

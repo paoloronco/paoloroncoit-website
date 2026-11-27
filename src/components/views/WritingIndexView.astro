@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import CmdPath from '@/components/CmdPath.astro';
+import { writingCategories, writingCategoryIds } from '@content/site/writing-categories';
 import { getLangFromUrl, useTranslations, localizePath, entryLang, entrySlug } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -14,10 +15,7 @@ const fmt = (d: Date) =>
   d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'it-IT', { day: '2-digit', month: 'short', year: 'numeric' });
 const readMin = (body?: string) => Math.max(1, Math.round((body?.trim().split(/\s+/).length ?? 0) / 200));
 
-// tag più frequenti (per il filtro), ordinati per frequenza
-const tagCount = new Map<string, number>();
-for (const p of posts) for (const tag of p.data.tags) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
-const allTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).map(([tag]) => tag);
+const categories = writingCategoryIds.filter((id) => posts.some((post) => post.data.category === id));
 ---
 
 <Base title="Writing" description={t('writing.subtitle')} path="/writing">
@@ -36,18 +34,21 @@ const allTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).map(([tag]) 
           type="search"
           data-search-input
           placeholder={t('writing.search')}
+          aria-label={t('writing.search')}
           autocomplete="off"
           class="readable-input w-full rounded-lg border border-ink-600 bg-ink-800/75 py-2.5 pl-10 pr-4 text-sm text-text backdrop-blur-md placeholder:text-muted transition-colors focus:border-accent focus:outline-none"
         />
       </div>
 
-      <!-- Filtro tag -->
-      <div class="readable-filters mt-3 flex flex-wrap gap-2" data-tag-bar>
-        <button data-tag="__all__" class="readable-chip rounded-full border border-accent bg-ink-900/45 px-3 py-1 font-mono text-xs text-accent backdrop-blur-sm transition-colors">{t('writing.allTags')}</button>
-        {allTags.map((tag) => (
-          <button data-tag={tag} class="readable-chip rounded-full border border-ink-600 bg-ink-900/45 px-3 py-1 font-mono text-xs text-muted backdrop-blur-sm transition-colors hover:text-text">#{tag}</button>
+      <div class="readable-filters mt-4 flex flex-wrap gap-2" data-category-bar role="group" aria-label={t('writing.categories')}>
+        <button type="button" data-category="__all__" aria-pressed="true" class="readable-chip rounded-full border border-accent bg-ink-900/45 px-2.5 py-2 text-[13px] text-accent backdrop-blur-sm transition-colors">{t('writing.allCategories')}</button>
+        {categories.map((id) => (
+          <button type="button" data-category={id} aria-pressed="false" class="readable-chip rounded-full border border-ink-600 bg-ink-900/45 px-2.5 py-2 text-[13px] text-muted backdrop-blur-sm transition-colors hover:text-text">{writingCategories[id][lang]}</button>
         ))}
       </div>
+      <p class="mt-4 text-sm text-muted" data-result-count data-singular={t('writing.countOne')} data-plural={t('writing.count')} role="status" aria-live="polite" aria-atomic="true">
+        {posts.length} {posts.length === 1 ? t('writing.countOne') : t('writing.count')}
+      </p>
     </div>
   </section>
 
@@ -59,17 +60,16 @@ const allTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).map(([tag]) 
     <ul data-post-list class="readable-panel overflow-hidden rounded-card border border-ink-600/80 bg-ink-900/45 shadow-2xl shadow-ink-900/30 backdrop-blur-md">
       {posts.map((p, i) => {
         const tags = p.data.tags ?? [];
-        const hay = `${p.data.title} ${p.data.description} ${tags.join(' ')}`.toLowerCase();
+        const category = writingCategories[p.data.category][lang];
+        const hay = `${p.data.title} ${p.data.description} ${category} ${tags.join(' ')}`.toLowerCase();
         return (
-        <li data-post data-search={hay} data-tags={tags.join(' ')} data-reveal style={`--i:${Math.min(i, 8)}`} class="article-row border-b border-ink-600/70 last:border-b-0">
+        <li data-post data-search={hay} data-category={p.data.category} data-reveal style={`--i:${Math.min(i, 8)}`} class="article-row border-b border-ink-600/70 last:border-b-0">
             <a href={localizePath(`/writing/${entrySlug(p.id)}`, lang)} class="article-card readable-card group block px-4 py-5 transition-colors hover:bg-ink-800/45 sm:px-5">
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <time class="readable-meta font-mono text-xs text-muted">{fmt(p.data.pubDate)}</time>
                 <span class="text-ink-500">·</span>
                 <span class="readable-meta font-mono text-xs text-muted">{readMin(p.body)} {t('writing.min')}</span>
-                <div class="flex flex-wrap gap-1.5">
-                  {tags.slice(0, 3).map((tag) => <span class="font-mono text-[11px] text-accent/80">#{tag}</span>)}
-                </div>
+                <span class="text-xs text-accent/85">{category}</span>
               </div>
               <h2 class="readable-title mt-1.5 text-lg font-medium leading-snug text-text-dim transition-colors group-hover:text-accent">{p.data.title}</h2>
               <p class="readable-summary mt-1 text-sm text-muted">{p.data.description}</p>
@@ -124,33 +124,36 @@ const allTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).map(([tag]) 
 <script is:inline data-astro-rerun>
   (() => {
     const input = document.querySelector('[data-search-input]');
-    const bar = document.querySelector('[data-tag-bar]');
+    const bar = document.querySelector('[data-category-bar]');
     const items = Array.from(document.querySelectorAll('[data-post]'));
     const empty = document.querySelector('[data-no-results]');
+    const count = document.querySelector('[data-result-count]');
     if (!input || !bar) return;
 
-    let q = '';
-    let tag = '__all__';
+    let q = input.value.trim().toLowerCase();
+    let category = '__all__';
 
     const apply = () => {
       let shown = 0;
       items.forEach((li) => {
         const okQ = !q || (li.dataset.search || '').includes(q);
-        const okTag = tag === '__all__' || (' ' + (li.dataset.tags || '') + ' ').includes(' ' + tag + ' ');
-        const show = okQ && okTag;
-        li.style.display = show ? '' : 'none';
+        const okCategory = category === '__all__' || li.dataset.category === category;
+        const show = okQ && okCategory;
+        li.hidden = !show;
         if (show) shown++;
       });
       if (empty) empty.hidden = shown !== 0;
+      if (count) count.textContent = `${shown} ${shown === 1 ? count.dataset.singular : count.dataset.plural}`;
     };
 
     input.addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); apply(); });
     bar.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-tag]');
+      const btn = e.target.closest('button[data-category]');
       if (!btn) return;
-      tag = btn.dataset.tag;
-      bar.querySelectorAll('[data-tag]').forEach((b) => {
+      category = btn.dataset.category;
+      bar.querySelectorAll('button[data-category]').forEach((b) => {
         const on = b === btn;
+        b.setAttribute('aria-pressed', String(on));
         b.classList.toggle('border-accent', on);
         b.classList.toggle('text-accent', on);
         b.classList.toggle('border-ink-600', !on);
@@ -158,5 +161,6 @@ const allTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).map(([tag]) 
       });
       apply();
     });
+    apply();
   })();
 </script>

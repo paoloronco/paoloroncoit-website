@@ -4,6 +4,7 @@ description: "Creare una rma email professionale e personalizzata è un passo fo
 pubDate: 2025-01-28
 tags: []
 draft: false
+category: ai
 ---
 Creare una rma email professionale e personalizzata è un passo fondamentale per chiunque voglia presentarsi al meglio nel mondo digitale.
 

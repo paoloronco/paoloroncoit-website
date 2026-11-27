@@ -4,6 +4,7 @@ description: "In my technological journey, I have faced intriguing challenges th
 pubDate: 2023-11-13
 tags: ["kali-linux","linux","security"]
 draft: false
+category: security
 ---
 In my technological journey, I have faced intriguing challenges that tested my cybersecurity skills. Among the most used tools, Metasploitable and Kali Linux emerged as fundamental pillars in my digital arsenal.
 

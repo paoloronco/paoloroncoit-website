@@ -4,6 +4,7 @@ description: "Nel mondo digitale in costante evoluzione, la gestione e la fruizi
 pubDate: 2023-12-08
 tags: ["proxmox"]
 draft: false
+category: cloud
 ---
 Nel mondo digitale in costante evoluzione, la gestione e la fruizione dei contenuti multimediali richiedono soluzioni innovative. Plex, una piattaforma di gestione dei media, offre un ecosistema completo per organizzare, condividere e accedere a contenuti multimediali, rendendo l'esperienza di intrattenimento più fluida e accessibile quando implementata su un ambiente Proxmox.
 

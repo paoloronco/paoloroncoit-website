@@ -4,6 +4,7 @@ description: "In the vast landscape of virtual server management, my journey led
 pubDate: 2023-11-10
 tags: ["proxmox","server"]
 draft: false
+category: cloud
 ---
 In the vast landscape of virtual server management, my journey led me to discover and appreciate the potential of Proxmox. In this article, I will share my experience in implementing and using my Proxmox server, exploring what it is and how its features have revolutionized the way I manage my projects and virtual machines.
 

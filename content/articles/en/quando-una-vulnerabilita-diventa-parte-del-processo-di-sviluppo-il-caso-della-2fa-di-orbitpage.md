@@ -4,6 +4,7 @@ description: "How a vulnerability in OrbitPage's 2FA flow was handled responsibl
 pubDate: 2026-09-15
 tags: ["security", "OrbitPage", "open source", "2FA", "JWT"]
 draft: false
+category: security
 ---
 
 Building a product also means accepting that security is never finished.

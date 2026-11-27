@@ -4,6 +4,7 @@ description: "In today's increasingly connected world, the security of Wi-Fi net
 pubDate: 2024-01-16
 tags: ["kali-linux"]
 draft: false
+category: security
 ---
 In today's increasingly connected world, the security of Wi-Fi networks has become a matter of utmost importance. The growing reliance on Internet connectivity has made it essential to protect home and corporate networks from potential threats. In this article, I will share my experience using AirMon-NG on Kali Linux to capture the handshake, a procedure where two computers attempt to establish a connection via the TCP/IP protocol. During the TCP handshake, the two devices exchange a series of messages to negotiate connection parameters such as the initial sequence number and other information necessary to ensure reliable communication between them.
 

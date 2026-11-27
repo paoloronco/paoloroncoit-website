@@ -4,6 +4,7 @@ description: "Connecting older printers directly to the network can be challengi
 pubDate: 2023-11-20
 tags: ["raspberry-pi"]
 draft: false
+category: hardware
 ---
 Connecting older printers directly to the network can be challenging. However, I discovered an economical and functional solution by transforming a Raspberry Pi Zero W into a Wi-Fi print server via CUPS (Common Unix Printing System).
 

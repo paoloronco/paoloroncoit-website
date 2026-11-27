@@ -4,6 +4,7 @@ description: "Un portfolio personale è un potente strumento per presentare le p
 pubDate: 2023-11-08
 tags: ["web"]
 draft: false
+category: development
 ---
 Un portfolio personale è un potente strumento per presentare le proprie competenze e realizzazioni in modo efficace. In quest'era digitale, la creazione di un'applicazione mobile dedicata al proprio portfolio può essere un modo innovativo per farlo.
 

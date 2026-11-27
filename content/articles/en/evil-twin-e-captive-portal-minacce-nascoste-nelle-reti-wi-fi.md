@@ -4,6 +4,7 @@ description: "In today's increasingly digital world, the security of Wi-Fi netwo
 pubDate: 2024-01-16
 tags: ["kali-linux"]
 draft: false
+category: security
 ---
 In today's increasingly digital world, the security of Wi-Fi networks is crucial for protecting sensitive data and ensuring reliable connections. In this article, we will explore a dangerous attack known as "Evil Twin" with the use of a "Captive Portal." We will compare this threat to the previous approach I presented using AirMon-NG and Hashcat to test the security of Wi-Fi networks.
 

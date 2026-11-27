@@ -4,6 +4,7 @@ description: "Among the projects that have transformed my residence into an adva
 pubDate: 2023-11-10
 tags: ["hardware","iot","proxmox","server"]
 draft: false
+category: hardware
 ---
 Among the projects that have transformed my residence into an advanced technological experience, stands out the implementation of Home Assistant on a Proxmox container. In this article, we will explore how Home Assistant has seamlessly integrated into my daily life, offering centralized and intelligent control over various aspects, from weather to server temperature monitoring.
 

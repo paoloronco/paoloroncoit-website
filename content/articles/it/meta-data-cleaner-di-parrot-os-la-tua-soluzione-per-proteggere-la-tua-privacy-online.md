@@ -4,6 +4,7 @@ description: "Nel mondo digitale di oggi, la protezione della privacy è fondame
 pubDate: 2024-03-06
 tags: []
 draft: false
+category: security
 ---
 Nel mondo digitale di oggi, la protezione della privacy è fondamentale. I metadati, spesso ignorati, possono rivelare informazioni sensibili su di te e le tue attività online. In questo articolo, esploreremo il Meta Data Cleaner di Parrot OS, uno strumento essenziale per rimuovere metadati da file e proteggere la tua privacy online.
 

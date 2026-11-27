@@ -4,6 +4,7 @@ description: "Introduction Online security is a fundamental priority, and one of
 pubDate: 2023-11-08
 tags: ["cloud","web"]
 draft: false
+category: security
 ---
 ## Introduction
 Online security is a fundamental priority, and one of the most effective solutions for protecting privacy and sensitive data is the use of a Virtual Private Network (VPN). In this article, we will explore the process of creating a VPN using Oracle Cloud as the platform and WireGuard on an Ubuntu machine as the tool. Oracle Cloud plays a crucial role in this project by providing the necessary resources to ensure online connection security. We will also briefly explain what WireGuard is and how it works.

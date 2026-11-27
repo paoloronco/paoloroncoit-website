@@ -4,6 +4,7 @@ description: "A password manager for Android built with privacy and security as 
 pubDate: 2026-03-23
 tags: []
 draft: false
+category: security
 ---
 > A password manager for Android built with privacy and security as non-negotiable constraints. Developed by Paolo Ronco in collaboration with Claude AI (Anthropic).
 

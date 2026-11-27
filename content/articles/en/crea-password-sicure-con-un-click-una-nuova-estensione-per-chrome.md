@@ -4,6 +4,7 @@ description: "Create Secure Passwords with a Click: A New Extension for Chrome O
 pubDate: 2025-01-28
 tags: []
 draft: false
+category: security
 ---
 ### Create Secure Passwords with a Click: A New Extension for Chrome
 

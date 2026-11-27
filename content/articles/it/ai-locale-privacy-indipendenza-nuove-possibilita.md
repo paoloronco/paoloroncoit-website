@@ -4,6 +4,7 @@ description: "I miei esperimenti con Ollama, llama.cpp e PolyStrata: modelli Qwe
 pubDate: 2026-11-07
 tags: ["ai", "local-ai", "privacy", "ollama", "cybersecurity"]
 draft: false
+category: ai
 ---
 
 *Dai modelli Qwen e Nemotron alle architetture MoE: cosa sto imparando sperimentando con l'AI locale.*
