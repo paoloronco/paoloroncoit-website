@@ -2,7 +2,9 @@
 // Terminale interattivo dell'hero. Tutto lato client (nessuna VM/container):
 // l'intro si "scrive" da sola, poi l'utente digita comandi reali con risposte.
 // I comandi sconosciuti restituiscono un errore "command not found".
-import { enterpriseSecurityArea, site } from '@content/site/profile';
+import { site } from '@content/site/profile';
+import { skillCategories, skillsTagline } from '@content/site/skills';
+import cvContent from '@content/site/cv.json';
 import { getCollection } from 'astro:content';
 import { entryLang, entrySlug, getLangFromUrl, useTranslations, localizePath } from '@/i18n/utils';
 
@@ -57,10 +59,91 @@ const projectFiles = projectEntries.map((project) => {
   return { filename, markdown: lines.join('\n'), href: localizePath(`/projects/${slug}`, lang) };
 });
 
+type Localized = string | { it?: string; en?: string };
+const pick = (value: Localized | undefined) => {
+  if (!value) return '';
+  if (typeof value === 'string') return value;
+  return value[lang] ?? value.it ?? value.en ?? '';
+};
+
+const aboutMarkdown = [
+  `# ${t('about.kicker')}`,
+  '',
+  t('about.p1'),
+  '',
+  t('about.p2'),
+  '',
+  t('about.p3'),
+  '',
+  t('about.p4'),
+  '',
+  `## ${t('about.infra')}`,
+  '',
+  t('about.infraText'),
+  '',
+  `- ${t('about.roleLabel')}: ${site.role}`,
+  `- ${t('about.companyLabel')}: ${t('about.companyValue')}`,
+  `- ${t('about.locationLabel')}: ${t('about.locationValue')}`,
+].join('\n');
+
+const cvMarkdown = [
+  '# CV',
+  '',
+  t('cv.intro'),
+  '',
+  `## ${t('cv.experience')}`,
+  ...cvContent.experience.flatMap((item) => [
+    '',
+    `### ${pick(item.role)} — ${pick(item.org)}`,
+    `${pick(item.period)}${pick(item.sub) ? ` · ${pick(item.sub)}` : ''}`,
+    pick(item.description),
+  ]),
+  '',
+  `## ${t('cv.education')}`,
+  ...cvContent.education.flatMap((item) => [
+    '',
+    `- ${pick(item.siteTitle ?? item.title)} — ${pick(item.siteOrg ?? item.org)} (${pick(item.period)})`,
+  ]),
+  '',
+  `## ${t('cv.certs')}`,
+  ...cvContent.certifications.map((cert) => `- ${pick(cert.siteName ?? cert.name)} — ${cert.provider}`),
+  '',
+  `## ${t('cv.languages')}`,
+  ...cvContent.languages.map((item) => `- ${pick(item.name)}: ${pick(item.level)}`),
+].join('\n');
+
+const skillsJson = JSON.stringify({
+  description: skillsTagline[lang],
+  categories: skillCategories.map((category) => ({
+    name: category.name[lang],
+    skills: category.skills.map((skill) => ({
+      name: skill.name,
+      level: skill.level,
+      ...(skill.hands ? { handsOn: true } : {}),
+      ...(skill.tools?.length ? { tools: skill.tools } : {}),
+      ...(skill.desc ? { description: skill.desc[lang] } : {}),
+    })),
+  })),
+}, null, 2);
+
+const focusText = focus.map(([key, description]) => `${key.padEnd(12)} ${description}`).join('\n');
+const contactMarkdown = [
+  '# Contact',
+  '',
+  `- Email: ${site.email}`,
+  `- GitHub: ${site.socials.github}`,
+  `- LinkedIn: ${site.socials.linkedin}`,
+  `- Hugging Face: ${site.socials.huggingface}`,
+  `- Ready Tensor: ${site.socials.readytensor}`,
+  `- n8n: ${site.socials.n8n}`,
+].join('\n');
+
 const T = {
   user, host, path,
   lang,
-  role: `Cybersecurity Analyst · Deloitte · ${enterpriseSecurityArea}`,
+  role: en
+    ? 'Cybersecurity Analyst at Deloitte, working across Security Operations, SIEM platforms, security assessments and control evaluations. Alongside my professional work, I develop projects in cloud computing, Linux, networking and automation, with a particular interest in DevSecOps and AI.'
+    : 'Cybersecurity Analyst in Deloitte, dove lavoro su Security Operations, piattaforme SIEM, security assessment e valutazione dei controlli. Parallelamente sviluppo progetti in ambito cloud computing, Linux, networking e automazione, con particolare interesse per DevSecOps e AI.',
   email: site.email,
   cvpdf: en ? '/cv-en.pdf' : '/cv-it.pdf',
   cvpdfLabel: t('terminal.cvPdfLabel'),
@@ -98,6 +181,13 @@ const T = {
     maximize: t('terminal.maximize'), restore: t('terminal.restore'), reopen: t('terminal.reopen'),
   },
   projectFiles,
+  siteFiles: {
+    'about.md': { content: aboutMarkdown, href: localizePath('/about', lang) },
+    'cv.md': { content: cvMarkdown, href: localizePath('/cv', lang) },
+    'skills.json': { content: skillsJson, href: localizePath('/skills', lang) },
+    'contact.md': { content: contactMarkdown, href: localizePath('/contact', lang) },
+    'focus.txt': { content: focusText, href: localizePath('/skills', lang) },
+  },
 };
 ---
 <div class="term-shell" data-term-shell>
@@ -337,18 +427,10 @@ const T = {
       };
 
       // ---- finto filesystem: cat/less/more leggono; nano/vi/vim "aprono" (sola lettura) ----
-      const files = {
-        'focus.txt': () => commands.focus(),
-        'cv.md': () => `<span class="term__key"># CV</span>\n<span class="term__resp">${esc(T.role)}</span>\n<span class="term__muted">→</span> ${link(T.paths.cv, T.paths.cv)}  <span class="term__muted">·</span>  ${link(T.cvpdf, T.cvpdfLabel)}`,
-        'skills.json': () =>
-          '<span class="term__muted">{</span>\n' +
-          T.focus.map(([k, d]) => `  <span class="term__key">"${k}"</span>: <span class="term__resp">"${esc(d)}"</span>`).join(',\n') +
-          '\n<span class="term__muted">}</span>\n<span class="term__muted">→</span> ' + link(T.paths.skills, T.paths.skills),
-        'about.md': () => `<span class="term__key"># whoami</span>\n<span class="term__resp">${esc(T.s.bio)}</span>\n<span class="term__muted">→</span> ${link(T.paths.about, T.paths.about)}`,
-        'contact.md': () =>
-          `<span class="term__key">email</span>     ${link('mailto:' + T.email, T.email)}\n` +
-          T.links.map((item) => `<span class="term__key">${esc(item.label.toLowerCase()).padEnd(12)}</span> ${link(item.href, item.handle)}`).join('\n'),
-      };
+      const files = Object.fromEntries(Object.entries(T.siteFiles || {}).map(([name, file]) => [
+        name,
+        () => `<span class="term__md">${esc(file.content)}</span>\n<span class="term__muted">→</span> ${link(file.href, file.href)}`,
+      ]));
       const dirs = { projects: T.paths.work, writings: T.paths.writing, writing: T.paths.writing, articles: T.paths.writing, blog: T.paths.writing };
       async function readFile(arg, editor) {
         const rawArg = (arg || '').trim();
