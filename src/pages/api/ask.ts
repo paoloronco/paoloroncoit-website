@@ -2,7 +2,7 @@
 // Custodisce le credenziali del webhook n8n (env) e inoltra la richiesta.
 // Il sito resta statico: solo questa route gira lato server (prerender = false).
 //
-// Env: variabili server di Vercel o binding/segreti runtime di Cloudflare.
+// Env: binding e segreti runtime di Cloudflare.
 //   N8N_WEBHOOK_URL         es. https://n8n.prhomelab.com/webhook/paoloroncoit-chatbot
 //   N8N_AUTH_HEADER_NAME    es. Authorization        (opzionale, default Authorization)
 //   N8N_AUTH_HEADER_VALUE   es. Bearer <token>

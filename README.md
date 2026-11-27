@@ -28,7 +28,7 @@ Ogni area contiene un README con i file da aprire, i campi disponibili e le istr
 | Framework | [Astro 5](https://astro.build) — static-first, 0 JS by default |
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) — design tokens in `src/styles/global.css` |
 | Content | Astro Content Collections (Markdown/MDX) — articles and projects in Git |
-| Deployment | [Vercel](https://vercel.com) and [Cloudflare Workers](https://workers.cloudflare.com) — static pages with on-demand API routes |
+| Deployment | [Cloudflare Workers](https://workers.cloudflare.com) — static pages with on-demand API routes |
 | i18n | Built-in Astro i18n — Italian (default) + English, explicit language selector + hreflang |
 | Analytics | Google Analytics + Microsoft Clarity (optional, loaded after analytics consent via Termly) |
 
@@ -80,7 +80,7 @@ npm run agents:audit # verify generated Markdown, discovery and API language iso
 
 ## Environment variables
 
-Set these in Vercel under **Project Settings → Environment Variables** (or in a local `.env`):
+Set runtime secrets in Cloudflare under **Settings → Runtime variables and secrets**, and public analytics IDs under **Settings → Builds → Variables and secrets** (or in a local `.env`):
 
 ```bash
 # Analytics (optional — loaded after analytics consent when configured)
@@ -97,19 +97,20 @@ Termly loads first in the page head from `src/components/Analytics.astro`, with 
 
 ## Cloudflare Workers
 
-Workers Builds selects the Cloudflare adapter automatically through `WORKERS_CI=1`. Other builds retain the Vercel adapter. Astro 5 uses `@astrojs/cloudflare` 12; the adapter and Wrangler versions are pinned in the lockfile.
+Local and remote builds use the Cloudflare adapter. Astro 5 uses `@astrojs/cloudflare` 12; the adapter and Wrangler versions are pinned in the lockfile.
 
 | Setting | Value |
 |---|---|
 | Production branch | `main` |
-| Production domain | `test.paoloronco.it` |
+| Production domain | `paoloronco.it` |
+| Alternate domains | `www.paoloronco.it` redirects to the apex; `test.paoloronco.it` remains an alias |
 | Root directory | `/` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler preview` |
 | Preview builds | Enabled for non-production branches |
 
-`wrangler.jsonc` enables unique deployment URLs under `*-paoloroncoit-website.paolo-ronco2000.workers.dev`. Branch previews also receive a stable branch URL. Production deployments update `test.paoloronco.it`; preview deployments have their own URLs. Canonical links continue to point to `paoloronco.it`, and the Cloudflare handler marks alternate hosts `noindex`.
+`wrangler.jsonc` enables unique deployment URLs under `*-paoloroncoit-website.paolo-ronco2000.workers.dev`. Branch previews also receive a stable branch URL. Production deployments update `paoloronco.it`; preview deployments have their own URLs. Canonical links point to `paoloronco.it`, and the Cloudflare handler marks test and preview hosts `noindex`. The permanent redirect from `www` preserves the requested path and query string.
 
 Set `N8N_WEBHOOK_URL` and `N8N_AUTH_HEADER_VALUE` as runtime secrets under **Settings → Runtime variables and secrets**, for both **Production** and **Previews Base**. Configure the public analytics IDs as build variables when needed. Build variables and runtime secrets have separate scopes. `N8N_AUTH_HEADER_NAME` and `SITE_HOME_URL` are supplied in the Wrangler configuration.
 
@@ -119,10 +120,10 @@ For local checks:
 npm run build:cloudflare
 npm run preview:cloudflare
 npm run test:cloudflare
-npm run agents:audit -- --cloudflare http://localhost:8787
+npm run agents:audit -- http://localhost:8787
 ```
 
-Local runtime secrets belong in the ignored `.dev.vars` file. The Cloudflare entry point preserves the existing redirects, discovery/cache headers, HTML/Markdown negotiation, custom 404, and dynamic API endpoints. Shared redirect/header rules remain in `vercel.json`; Cloudflare also generates `_headers` for files served directly as assets.
+Local runtime secrets belong in the ignored `.dev.vars` file. The Cloudflare entry point preserves the existing redirects, discovery/cache headers, HTML/Markdown negotiation, custom 404, and dynamic API endpoints. Site redirect/header rules are defined in `site-routing.json` and `astro.config.mjs`; Cloudflare also generates `_headers` for files served directly as assets.
 
 ---
 
@@ -167,7 +168,7 @@ Both collection schemas are defined in `src/content.config.ts`.
 
 ### AI agent access
 
-Every build generates Markdown from each rendered page's main content, including Italian and English pages, tables and code blocks. The existing Turndown dependencies run at build time only. Pages stay static; Vercel routes requests with an acceptable `Accept: text/markdown` to the corresponding `.md` file. `q=0` opts out. HTML and Markdown declare `Vary: Accept`; direct Markdown files use `text/markdown`. Unknown Markdown page requests retain HTTP 404.
+Every build generates Markdown from each rendered page's main content, including Italian and English pages, tables and code blocks. The existing Turndown dependencies run at build time only. Pages stay static; the Cloudflare Worker routes requests with an acceptable `Accept: text/markdown` to the corresponding `.md` file. `q=0` opts out. HTML and Markdown declare `Vary: Accept`; direct Markdown files use `text/markdown`. Unknown Markdown page requests retain HTTP 404.
 
 `public/llms.txt` documents both languages and usage guidance. `robots.txt` and response headers declare `search=yes, ai-input=yes, ai-train=no`. Discovery headers advertise the sitemap, llms.txt, RFC 9727 API catalog and OpenAPI specification. The catalog describes only the read-only published-articles API.
 

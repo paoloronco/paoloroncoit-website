@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { redirectFor } from './cloudflare-routing.mjs';
 
-const root = path.resolve('dist/client');
+const root = path.resolve('dist');
 const site = 'https://paoloronco.it';
 const failures = [];
 const warnings = [];
@@ -54,7 +55,7 @@ function addIssue(kind, url, message) {
 }
 
 if (!existsSync(root)) {
-  console.error('dist/client not found. Run `npm run build` before `npm run seo:audit`.');
+  console.error('dist not found. Run `npm run build` before `npm run seo:audit`.');
   process.exit(1);
 }
 
@@ -167,18 +168,13 @@ for (const badUrl of sitemapUrls.filter((url) => /\/work\/|\/docs\/|\/sitemap\.x
   addIssue('failure', badUrl, 'legacy or malformed URL appears in sitemap');
 }
 
-const vercelOutputConfig = path.resolve('.vercel', 'output', 'config.json');
-if (existsSync(vercelOutputConfig)) {
-  const output = JSON.parse(readFileSync(vercelOutputConfig, 'utf8'));
-  const redirectMap = new Map(
-    (output.routes ?? [])
-      .filter((route) => route.status === 301 && route.src && route.headers?.Location)
-      .map((route) => [route.src, route.headers.Location])
-  );
+const cloudflareRouting = path.resolve('.astro', 'cloudflare-routing.json');
+if (existsSync(cloudflareRouting)) {
+  const output = JSON.parse(readFileSync(cloudflareRouting, 'utf8'));
   const expectRedirect = (source, destination) => {
-    const pattern = `^${source}$`;
-    if (redirectMap.get(pattern) !== destination) {
-      addIssue('failure', source, `missing 301 migration redirect to ${destination}`);
+    const redirect = redirectFor(source, output.redirects);
+    if (redirect?.pathname !== destination || ![301, 308].includes(redirect.status)) {
+      addIssue('failure', source, `missing permanent migration redirect to ${destination}`);
     }
   };
 

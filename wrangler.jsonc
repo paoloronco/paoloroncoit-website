@@ -13,15 +13,19 @@
     "html_handling": "drop-trailing-slash",
     "run_worker_first": ["/*", "!/_astro/*", "!/posts/*", "!/og/*", "!/certificati/*"]
   },
-  "routes": [{ "pattern": "test.paoloronco.it", "custom_domain": true }],
+  "routes": [
+    { "pattern": "paoloronco.it", "custom_domain": true },
+    { "pattern": "www.paoloronco.it", "custom_domain": true },
+    { "pattern": "test.paoloronco.it", "custom_domain": true }
+  ],
   "vars": {
     "N8N_AUTH_HEADER_NAME": "Authorization",
-    "SITE_HOME_URL": "https://test.paoloronco.it/"
+    "SITE_HOME_URL": "https://paoloronco.it/"
   },
   "previews": {
     "vars": {
       "N8N_AUTH_HEADER_NAME": "Authorization",
-      "SITE_HOME_URL": "https://test.paoloronco.it/"
+      "SITE_HOME_URL": "https://paoloronco.it/"
     }
   },
   "observability": { "enabled": true }

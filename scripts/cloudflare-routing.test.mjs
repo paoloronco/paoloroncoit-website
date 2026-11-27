@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { acceptsMarkdown, createSiteHandler } from './cloudflare-routing.mjs';
 
-const routing = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+const routing = JSON.parse(readFileSync(new URL('../site-routing.json', import.meta.url), 'utf8'));
 routing.redirects.push({ source: '/work/:path*', destination: '/projects/:path*', status: 301 });
 const files = new Map([
   ['/index.md', '# Italiano'], ['/en.md', '# English'], ['/404.md', '# Missing'],
@@ -58,7 +58,7 @@ test('API and non-HTML assets keep their response types despite Accept: text/mar
   assert.match((await get('/robots.txt', 'text/markdown')).headers.get('content-type'), /text\/plain/);
 });
 
-test('Vercel migration redirects and slash redirects retain query strings on the current host', async () => {
+test('Migration redirects and slash redirects retain query strings on the current host', async () => {
   for (const [source, destination] of [
     ['/category', '/writing'], ['/category/security?q=1', '/writing?q=1'], ['/en/tag/cloud', '/en/writing'],
     ['/portfolio/project', '/projects'], ['/docs/cert.pdf', '/certificati/cert.pdf'],
@@ -72,4 +72,15 @@ test('Vercel migration redirects and slash redirects retain query strings on the
   const work = await get('/work/orbitpage?lang=en');
   assert.equal(work.status, 301);
   assert.equal(work.headers.get('location'), 'https://test.paoloronco.it/projects/orbitpage?lang=en');
+});
+
+test('The production domain is indexable and www redirects preserve paths, queries and methods', async () => {
+  const production = await handler(new Request('https://paoloronco.it/'), env, {});
+  assert.equal(production.status, 200);
+  assert.equal(production.headers.get('x-robots-tag'), null);
+  for (const method of ['GET', 'HEAD', 'POST']) {
+    const response = await handler(new Request('https://www.paoloronco.it/en/writing/article?utm_source=test', { method }), env, {});
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('location'), 'https://paoloronco.it/en/writing/article?utm_source=test');
+  }
 });

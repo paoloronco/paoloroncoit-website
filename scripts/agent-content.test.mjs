@@ -1,15 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { getTransformedRoutes } from '@vercel/routing-utils';
-import { markdownAccept, pageMarkdown } from './agent-content.mjs';
+import { pageMarkdown } from './agent-content.mjs';
+import { acceptsMarkdown } from './cloudflare-routing.mjs';
 
 test('Discovery and cache headers match the homepage as well as nested paths', () => {
-  const project = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
-  const { routes, error } = getTransformedRoutes({ headers: project.headers });
-  assert.equal(error, null);
+  const project = JSON.parse(readFileSync(new URL('../site-routing.json', import.meta.url), 'utf8'));
   for (const pathname of ['/', '/en', '/en/cv', '/writing/article', '/llms.txt']) {
-    const headers = Object.assign({}, ...routes.filter((route) => new RegExp(route.src).test(pathname)).map((route) => route.headers));
+    const headers = Object.fromEntries(project.headers.filter((rule) => new RegExp(`^${rule.source}$`).test(pathname)).flatMap((rule) => rule.headers.map(({ key, value }) => [key, value])));
     assert.equal(headers.Vary, 'Accept', pathname);
     assert.match(headers.Link ?? '', /rel="api-catalog"/, pathname);
     assert.match(headers['Content-Signal'] ?? '', /ai-input=yes/, pathname);
@@ -17,12 +15,11 @@ test('Discovery and cache headers match the homepage as well as nested paths', (
 });
 
 test('Markdown negotiation requires an explicit acceptable media type', () => {
-  const accepts = new RegExp(`^${markdownAccept}$`);
   for (const value of ['text/markdown', ' text/markdown ', 'TEXT/MARKDOWN', 'text/html, text/markdown;q=0.5', 'text/markdown; charset=utf-8; q=1', 'text/markdown;q=0, text/markdown;q=0.8']) {
-    assert.ok(accepts.test(value), value);
+    assert.ok(acceptsMarkdown(value), value);
   }
   for (const value of ['', '*/*', 'text/html', 'text/markdownx', 'application/json; profile="text/markdown"', 'text/markdown;q=0', 'text/markdown;q=0.000', 'text/markdown; charset=utf-8; q=0, text/html', 'text/markdown; Q=0; charset=utf-8', 'text/plain, text/markdown;q=0']) {
-    assert.ok(!accepts.test(value), value);
+    assert.ok(!acceptsMarkdown(value), value);
   }
 });
 

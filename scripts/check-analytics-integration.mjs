@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const mode = process.argv[2];
 assert.ok(mode === 'enabled' || mode === 'disabled', 'Usage: node scripts/check-analytics-integration.mjs <enabled|disabled>');
 
-const html = fs.readFileSync('dist/client/index.html', 'utf8');
+const html = fs.readFileSync('dist/index.html', 'utf8');
 const expected = [
   'G-TEST123456',
   'claritytestid',

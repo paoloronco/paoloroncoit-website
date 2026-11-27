@@ -4,19 +4,10 @@ import { extname } from 'node:path';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import agentContent from './scripts/agent-content.mjs';
 
-const isCloudflare = process.env.DEPLOY_TARGET === 'cloudflare' || process.env.WORKERS_CI === '1';
-const adapter = isCloudflare
-  ? (await import('@astrojs/cloudflare')).default({
-      imageService: 'compile',
-      workerEntryPoint: { path: './scripts/cloudflare-entry.mjs' },
-    })
-  : vercel({ maxDuration: 60 });
-
-// Cambia con il dominio definitivo prima del deploy.
 const SITE = 'https://paoloronco.it';
 const CONTENT_ENTRY_EXTENSIONS = new Set(['.md', '.mdx']);
 const RESERVED_ROOT_PATHS = new Set([
@@ -128,7 +119,7 @@ function isCanonicalSitemapPage(page) {
 export default defineConfig({
   site: SITE,
   // Mantiene sitemap, canonical, hreflang e link interni sulla stessa variante.
-  // Ogni piattaforma applica il relativo redirect permanente.
+  // Cloudflare applica il relativo redirect permanente.
   trailingSlash: 'never',
   redirects: {
     ...getLegacyRedirects(),
@@ -142,7 +133,10 @@ export default defineConfig({
   },
   // Le pagine restano statiche (prerender di default). Solo le route con
   // `export const prerender = false` (es. /api/ask) girano on-demand.
-  adapter,
+  adapter: cloudflare({
+    imageService: 'compile',
+    workerEntryPoint: { path: './scripts/cloudflare-entry.mjs' },
+  }),
   i18n: {
     locales: ['it', 'en'],
     defaultLocale: 'it',
@@ -152,7 +146,7 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    agentContent({ target: isCloudflare ? 'cloudflare' : 'vercel' }),
+    agentContent(),
     sitemap({
       filter: isCanonicalSitemapPage,
       i18n: {

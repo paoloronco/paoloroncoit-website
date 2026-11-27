@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 test('SEO audit validates technical verification files and still rejects broken language links', () => {
   const fixture = mkdtempSync(path.join(tmpdir(), 'paoloronco-seo-'));
-  const client = path.join(fixture, 'dist/client');
+  const client = path.join(fixture, 'dist');
   mkdirSync(path.join(client, 'en'), { recursive: true });
   const page = (lang, pathname) => `<html lang="${lang}"><head>
     <title>Paolo Ronco</title><meta name="description" content="Personal portfolio."><meta name="robots" content="index, follow">

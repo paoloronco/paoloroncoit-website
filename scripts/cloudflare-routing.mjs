@@ -1,4 +1,4 @@
-// Share the existing redirect/header rules with Vercel, including Markdown negotiation.
+// Site redirects, response headers and HTML/Markdown negotiation on Cloudflare.
 const markdownAccept = /(?:^|,)\s*text\/markdown\s*(?:;[^,]*)?(?=,|$)/ig;
 
 export function acceptsMarkdown(value) {
@@ -29,7 +29,10 @@ export function createSiteHandler(render, routing) {
     const pathname = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '');
     const redirect = redirectFor(pathname, routing.redirects ?? []);
     let response;
-    if (redirect || pathname !== url.pathname) {
+    if (url.hostname === 'www.paoloronco.it') {
+      url.hostname = 'paoloronco.it';
+      response = Response.redirect(url, 308);
+    } else if (redirect || pathname !== url.pathname) {
       url.pathname = redirect?.pathname ?? pathname;
       response = Response.redirect(url, redirect?.status ?? 308);
     } else {
