@@ -2,93 +2,174 @@
 import { getLangFromUrl } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
-const groups = [
-  {
-    id: 'security',
-    title: { it: 'Sicurezza & laboratorio', en: 'Security & labs' },
-    tools: ['Hack The Box (HTB)', 'Kali Linux', 'PatchMon', 'Splunk', 'TryHackMe', 'Wazuh'],
-  },
-  {
-    id: 'ai',
-    title: { it: 'AI & modelli', en: 'AI & models' },
-    tools: ['Hermes AI', 'Ollama', 'OpenAI', 'PolyStrata', 'Qwen'],
-  },
-  {
-    id: 'infrastructure',
-    title: { it: 'Cloud & infrastruttura', en: 'Cloud & infrastructure' },
-    tools: ['Cloudflare', 'Docker', 'Google Cloud', 'Linux', 'NVIDIA', 'Proxmox', 'UniFi (Ubiquiti)'],
-  },
-  {
-    id: 'automation',
-    title: { it: 'Automazione', en: 'Automation' },
-    tools: ['Ansible', 'n8n', 'Terraform', 'Zapier'],
-  },
-  {
-    id: 'development',
-    title: { it: 'Sviluppo & 3D', en: 'Development & 3D' },
-    tools: ['3D Modeling', 'Bash', 'GitHub'],
-  },
-] as const;
+type StackNode = { id: string; label: string; x: number; y: number; color: string };
+const INF = 'var(--color-accent)';
+const SEC = 'var(--color-cat-security)';
+const CLO = 'var(--color-cat-cloud)';
+const AUT = 'var(--color-cat-automation)';
+const AI = 'var(--color-cat-ai)';
+
+const nodes: StackNode[] = [
+  { id: 'linux', label: 'Linux', x: 90, y: 170, color: INF },
+  { id: 'proxmox', label: 'Proxmox', x: 225, y: 145, color: INF },
+  { id: 'docker', label: 'Docker', x: 375, y: 205, color: INF },
+  { id: 'cloudflare', label: 'Cloudflare', x: 530, y: 125, color: CLO },
+  { id: 'gcloud', label: 'Google Cloud', x: 685, y: 70, color: CLO },
+  { id: 'unifi', label: 'UniFi (Ubiquiti)', x: 110, y: 280, color: CLO },
+  { id: 'nvidia', label: 'NVIDIA', x: 840, y: 160, color: CLO },
+  { id: 'kali', label: 'Kali Linux', x: 145, y: 415, color: SEC },
+  { id: 'htb', label: 'Hack The Box (HTB)', x: 100, y: 545, color: SEC },
+  { id: 'tryhackme', label: 'TryHackMe', x: 275, y: 555, color: SEC },
+  { id: 'patchmon', label: 'PatchMon', x: 270, y: 325, color: SEC },
+  { id: 'wazuh', label: 'Wazuh', x: 365, y: 440, color: SEC },
+  { id: 'splunk', label: 'Splunk', x: 450, y: 555, color: SEC },
+  { id: 'hermes', label: 'Hermes AI', x: 675, y: 180, color: AI },
+  { id: 'ollama', label: 'Ollama', x: 760, y: 285, color: AI },
+  { id: 'openai', label: 'OpenAI', x: 660, y: 395, color: AI },
+  { id: 'qwen', label: 'Qwen', x: 855, y: 410, color: AI },
+  { id: 'polystrata', label: 'PolyStrata', x: 795, y: 535, color: AI },
+  { id: 'ansible', label: 'Ansible', x: 475, y: 315, color: AUT },
+  { id: 'n8n', label: 'n8n', x: 570, y: 270, color: AUT },
+  { id: 'terraform', label: 'Terraform', x: 540, y: 455, color: AUT },
+  { id: 'zapier', label: 'Zapier', x: 620, y: 555, color: AUT },
+  { id: 'bash', label: 'Bash', x: 325, y: 55, color: INF },
+  { id: 'github', label: 'GitHub', x: 465, y: 50, color: INF },
+  { id: 'modeling', label: '3D Modeling', x: 825, y: 60, color: INF },
+];
+
+const edges: [string, string][] = [
+  ['linux', 'proxmox'], ['proxmox', 'docker'], ['proxmox', 'unifi'], ['linux', 'bash'],
+  ['bash', 'github'], ['docker', 'github'], ['docker', 'cloudflare'], ['cloudflare', 'gcloud'],
+  ['gcloud', 'nvidia'], ['nvidia', 'modeling'], ['nvidia', 'ollama'],
+  ['docker', 'patchmon'], ['docker', 'wazuh'], ['wazuh', 'splunk'], ['patchmon', 'kali'],
+  ['kali', 'htb'], ['kali', 'tryhackme'],
+  ['docker', 'n8n'], ['n8n', 'ansible'], ['ansible', 'terraform'], ['terraform', 'gcloud'],
+  ['n8n', 'zapier'], ['n8n', 'openai'], ['n8n', 'hermes'],
+  ['hermes', 'ollama'], ['ollama', 'qwen'], ['ollama', 'polystrata'], ['openai', 'polystrata'],
+];
+const byId = Object.fromEntries(nodes.map((node) => [node.id, node]));
+const graphLabel = lang === 'en' ? 'Tools and their connections' : 'Strumenti e collegamenti';
 ---
 
-<ul class="stack-catalog">
-  {groups.map((group) => (
-    <li class="stack-group">
-      <h3 id={`stack-${group.id}`}>{group.title[lang]}</h3>
-      <ul class="stack-tools" aria-labelledby={`stack-${group.id}`}>
-        {group.tools.map((tool) => <li>{tool}</li>)}
-      </ul>
-    </li>
+<div class="stack-graph hidden md:block">
+  <svg class="sg-graph" data-sg viewBox="0 0 940 620" role="img" aria-label={graphLabel}>
+    <g class="sg-edges" aria-hidden="true">
+      {edges.map(([a, b], i) => (
+        <line class="sg-edge" data-a={a} data-b={b}
+          x1={byId[a].x} y1={byId[a].y} x2={byId[b].x} y2={byId[b].y}
+          style={`--d:${(i % 6) * 0.5}s`} />
+      ))}
+    </g>
+    <g class="sg-nodes">
+      {nodes.map((node, i) => (
+        <g class="sg-node" data-id={node.id} tabindex="0" aria-label={node.label}
+          style={`--c:${node.color};--i:${i}`} transform={`translate(${node.x} ${node.y})`}>
+          <circle class="sg-halo" r="15"></circle>
+          <circle class="sg-ring" r="9"></circle>
+          <circle class="sg-dot" r="5"></circle>
+          <text class="sg-label" y="29" text-anchor="middle">{node.label}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+</div>
+
+<ul class="stack-compact flex flex-wrap justify-center gap-2.5 md:hidden" aria-label={graphLabel}>
+  {nodes.map((node) => (
+    <li class="rounded-lg border border-ink-600 bg-ink-800/55 px-3.5 py-2 text-sm text-text-dim">{node.label}</li>
   ))}
 </ul>
 
 <style>
-  .stack-catalog {
-    border-top: 1px solid var(--color-ink-600);
+  .sg-graph { width: 100%; height: auto; overflow: visible; }
+  .sg-edge {
+    fill: none;
+    stroke: color-mix(in oklab, var(--color-accent) 45%, var(--color-ink-500));
+    stroke-width: 1.25;
+    opacity: 0.42;
+    stroke-dasharray: 4 6;
+    animation: sg-flow 4s linear infinite;
+    animation-delay: var(--d, 0s);
+    transition: opacity 0.25s, stroke 0.25s;
   }
-
-  .stack-group {
-    display: grid;
-    gap: 0.875rem;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--color-ink-600);
+  @keyframes sg-flow { to { stroke-dashoffset: -40; } }
+  .sg-halo {
+    fill: var(--c);
+    opacity: 0.16;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sg-pulse 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.2s);
   }
-
-  .stack-group h3 {
-    color: var(--color-muted);
-    font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0;
+  @keyframes sg-pulse {
+    0%, 100% { transform: scale(0.7); opacity: 0.16; }
+    50% { transform: scale(1.3); opacity: 0.04; }
   }
-
-  .stack-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    min-width: 0;
+  .sg-ring { fill: none; stroke: var(--c); stroke-width: 1.25; opacity: 0.5; }
+  .sg-dot { fill: var(--c); transition: filter 0.25s; }
+  .sg-label {
+    fill: var(--color-text-dim);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    paint-order: stroke;
+    stroke: var(--color-ink-900);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    transition: fill 0.25s;
   }
-
-  .stack-tools li {
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--color-ink-600);
-    border-radius: 4px;
-    background: color-mix(in oklab, var(--color-ink-800) 55%, transparent);
-    color: var(--color-text-dim);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-
-  @media (min-width: 640px) {
-    .stack-group {
-      grid-template-columns: 12rem minmax(0, 1fr);
-      gap: 2rem;
-      padding-block: 1.75rem;
-    }
-
-    .stack-group h3 {
-      padding-top: 0.5rem;
-    }
+  .sg-node { cursor: default; }
+  .sg-node:focus { outline: none; }
+  .sg-node:focus-visible .sg-ring { stroke-width: 2.5; opacity: 1; }
+  .sg-node:hover .sg-dot,
+  .sg-node.sg-on .sg-dot,
+  .sg-node:focus .sg-dot { filter: drop-shadow(0 0 6px var(--c)); }
+  .sg-node:hover .sg-label,
+  .sg-node.sg-on .sg-label,
+  .sg-node:focus .sg-label { fill: var(--color-text); }
+  .sg-graph.sg-focus .sg-node { opacity: 0.35; transition: opacity 0.25s; }
+  .sg-graph.sg-focus .sg-node.sg-on { opacity: 1; }
+  .sg-graph.sg-focus .sg-edge { opacity: 0.07; }
+  .sg-graph.sg-focus .sg-edge.sg-on { opacity: 0.9; stroke: var(--color-accent); animation-duration: 1.6s; }
+  @media (min-width: 768px) and (max-width: 900px) {
+    .sg-label { font-size: 16px; }
   }
 </style>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    function init() {
+      document.querySelectorAll('[data-sg]').forEach((graph) => {
+        if (graph.dataset.sgReady) return;
+        graph.dataset.sgReady = '1';
+        const edges = Array.from(graph.querySelectorAll('.sg-edge'));
+        const nodes = Array.from(graph.querySelectorAll('.sg-node'));
+        nodes.forEach((node) => {
+          const id = node.dataset.id;
+          const enter = () => {
+            graph.classList.add('sg-focus');
+            const neighbors = new Set([id]);
+            edges.forEach((edge) => {
+              const on = edge.dataset.a === id || edge.dataset.b === id;
+              edge.classList.toggle('sg-on', on);
+              if (on) { neighbors.add(edge.dataset.a); neighbors.add(edge.dataset.b); }
+            });
+            nodes.forEach((n) => n.classList.toggle('sg-on', neighbors.has(n.dataset.id)));
+          };
+          const leave = () => {
+            graph.classList.remove('sg-focus');
+            nodes.forEach((n) => n.classList.remove('sg-on'));
+            edges.forEach((edge) => edge.classList.remove('sg-on'));
+          };
+          node.addEventListener('pointerenter', enter);
+          node.addEventListener('pointerleave', leave);
+          node.addEventListener('focusin', enter);
+          node.addEventListener('focusout', leave);
+        });
+      });
+    }
+    if (!window.__sgInit) { window.__sgInit = true; document.addEventListener('astro:page-load', init); }
+    if (document.readyState !== 'loading') init();
+    else document.addEventListener('DOMContentLoaded', init);
+  })();
+</script>
