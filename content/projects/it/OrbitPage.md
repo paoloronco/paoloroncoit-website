@@ -1,6 +1,6 @@
 ---
 title: "OrbitPage"
-summary: "Website builder visuale disponibile come SaaS e open source self-hosted: siti multi-pagina, contenuti, design, SEO, analytics, AI e automazioni in un unico workspace."
+summary: "Website builder visuale, disponibile come servizio gestito o in versione open source self-hosted."
 category: "tool"
 stack: ["TypeScript", "React", "Next.js", "Node.js", "Firebase", "Cloudflare Workers", "R2", "Docker", "SQLite", "REST API", "OAuth", "MCP", "OpenAI", "Stripe", "GitHub Actions"]
 problem: "Creare e gestire una presenza web completa richiede spesso CMS, hosting, strumenti di marketing e integrazioni separati, con complessità tecnica e operativa."

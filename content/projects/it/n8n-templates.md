@@ -1,6 +1,6 @@
 ---
 title: "n8n Templates"
-summary: "Raccolta di workflow n8n gratuiti e commerciali per automazione, integrazioni API, AI, gestione documentale, notifiche e operazioni cloud, con template importabili e documentazione dedicata."
+summary: "I workflow n8n che utilizzo nei miei progetti e nel mio homelab, raccolti con file importabili, istruzioni e materiali per configurarli."
 category: "automation"
 stack: ["n8n", "JSON", "JavaScript", "HTML"]
 problem: "Costruire ogni automazione da zero rallenta la sperimentazione e rende più difficile riutilizzare configurazioni già collaudate."
