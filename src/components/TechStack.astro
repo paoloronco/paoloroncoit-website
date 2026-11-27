@@ -20,9 +20,9 @@ const nodes: StackNode[] = [
   { id: 'kali', label: 'Kali Linux', x: 145, y: 415, color: SEC },
   { id: 'htb', label: 'Hack The Box (HTB)', x: 100, y: 545, color: SEC },
   { id: 'tryhackme', label: 'TryHackMe', x: 275, y: 555, color: SEC },
-  { id: 'patchmon', label: 'PatchMon', x: 270, y: 325, color: SEC },
-  { id: 'wazuh', label: 'Wazuh', x: 365, y: 440, color: SEC },
-  { id: 'splunk', label: 'Splunk', x: 450, y: 555, color: SEC },
+  { id: 'splunk', label: 'Splunk', x: 270, y: 325, color: SEC },
+  { id: 'patchmon', label: 'PatchMon', x: 270, y: 440, color: SEC },
+  { id: 'wazuh', label: 'Wazuh', x: 400, y: 400, color: SEC },
   { id: 'hermes', label: 'Hermes AI', x: 675, y: 180, color: AI },
   { id: 'ollama', label: 'Ollama', x: 760, y: 285, color: AI },
   { id: 'openai', label: 'OpenAI', x: 660, y: 395, color: AI },
@@ -41,11 +41,13 @@ const edges: [string, string][] = [
   ['linux', 'proxmox'], ['proxmox', 'docker'], ['proxmox', 'unifi'], ['linux', 'bash'],
   ['bash', 'github'], ['docker', 'github'], ['docker', 'cloudflare'], ['cloudflare', 'gcloud'],
   ['gcloud', 'nvidia'], ['nvidia', 'modeling'], ['nvidia', 'ollama'],
-  ['docker', 'patchmon'], ['docker', 'wazuh'], ['wazuh', 'splunk'], ['patchmon', 'kali'],
+  ['docker', 'splunk'], ['splunk', 'patchmon'], ['splunk', 'wazuh'], ['patchmon', 'wazuh'],
+  ['patchmon', 'kali'],
   ['kali', 'htb'], ['kali', 'tryhackme'],
   ['docker', 'n8n'], ['n8n', 'ansible'], ['ansible', 'terraform'], ['terraform', 'gcloud'],
   ['n8n', 'zapier'], ['n8n', 'openai'], ['n8n', 'hermes'],
-  ['hermes', 'ollama'], ['ollama', 'qwen'], ['ollama', 'polystrata'], ['openai', 'polystrata'],
+  ['hermes', 'ollama'], ['openai', 'ollama'], ['ollama', 'qwen'], ['ollama', 'polystrata'],
+  ['openai', 'polystrata'],
 ];
 const byId = Object.fromEntries(nodes.map((node) => [node.id, node]));
 const graphLabel = lang === 'en' ? 'Tools and their connections' : 'Strumenti e collegamenti';
