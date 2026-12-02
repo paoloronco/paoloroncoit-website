@@ -93,6 +93,8 @@ N8N_WEBHOOK_URL=https://your-n8n-instance/webhook/ask
 
 Termly loads first in the page head from `src/components/Analytics.astro`, with Auto Blocker enabled. Google Analytics and Clarity load only after analytics consent; withdrawal disables them and reloads the page. The footer opens the consent preferences. Banner settings are managed in Termly (the current free plan supports English only).
 
+The standalone full English policy at `/legal/privacy-policy.html` uses a self-canonical URL and `noindex, follow`; the `/privacy` and `/en/privacy` summary pages remain indexable. Preserve the export's metadata wrapper when refreshing the policy body from Termly.
+
 ---
 
 ## Cloudflare Workers
