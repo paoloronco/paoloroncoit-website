@@ -23,3 +23,7 @@ Il progetto raccoglie workflow per attività come archiviazione di fatture, aggr
 ## Approccio
 
 La struttura per cartelle rende ogni automazione un'unità indipendente: il workflow può essere importato in n8n e poi collegato alle credenziali e ai servizi del proprio ambiente.
+
+## Automazioni per OrbitPage
+
+La raccolta include workflow per aggiornare menu e video, preparare pagine di campagna e rivedere le analytics di [OrbitPage](https://orbitpage.com/it-IT). Per collegare il servizio gestito a n8n, la [guida ai token API e alle automazioni](https://orbitpage.com/it-IT/docs/api-tokens) spiega come creare un token con i permessi necessari. I file importabili e le istruzioni di ogni workflow sono nella [raccolta OrbitPage](https://github.com/paoloronco/n8n-templates/tree/main/workflows/orbitpage).

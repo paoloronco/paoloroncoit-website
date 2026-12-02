@@ -23,3 +23,7 @@ The project collects workflows for tasks such as invoice archiving, news aggrega
 ## Approach
 
 The folder structure makes every automation self-contained: a workflow can be imported into n8n and then connected to the credentials and services available in its target environment.
+
+## OrbitPage automations
+
+The collection includes workflows for updating menus and videos, preparing campaign pages and reviewing [OrbitPage](https://orbitpage.com/en-US) analytics. To connect the managed service to n8n, the [API token and automation guide](https://orbitpage.com/en-US/docs/api-tokens) explains how to create a token with the required permissions. Importable files and per-workflow instructions are in the [OrbitPage collection](https://github.com/paoloronco/n8n-templates/tree/main/workflows/orbitpage).
