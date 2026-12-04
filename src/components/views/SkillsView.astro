@@ -1,187 +1,303 @@
 ---
 import Base from '@/layouts/Base.astro';
 import CmdPath from '@/components/CmdPath.astro';
-import { skillCategories, skillsTagline } from '@content/site/skills';
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import { skillAreas } from '@content/site/skill-areas';
+import { skillCategories } from '@content/site/skills';
+import { writingCategories } from '@content/site/writing-categories';
+import { getLangFromUrl, localizePath } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const copy = {
+  it: {
+    title: 'Skills',
+    intro: 'Sicurezza, cloud, automazione e AI applicata. Le attività di cui mi occupo, gli strumenti che uso e i progetti in cui li metto in pratica.',
+    explore: 'Per approfondire', projects: 'Esplora i progetti', certificates: 'Certificazioni', cv: 'CV e percorso',
+    areas: 'Ambiti di lavoro', tools: 'Strumenti e tecnologie', articles: 'Articoli correlati', articlesAbout: 'Articoli su',
+    openSkills: 'Vedi tutte le competenze', close: 'Chiudi il dettaglio delle competenze',
+    search: 'Cerca nelle competenze', placeholder: 'Cerca…', results: 'Risultati',
+    empty: 'Nessun argomento trovato. Prova un altro termine o il nome di uno strumento.',
+  },
+  en: {
+    title: 'Skills',
+    intro: 'Security, cloud, automation and applied AI. The activities I work on, the tools I use and the projects where I put them into practice.',
+    explore: 'Explore further', projects: 'Explore my projects', certificates: 'Certifications', cv: 'CV & background',
+    areas: 'Areas of work', tools: 'Tools & technologies', articles: 'Related articles', articlesAbout: 'Articles about',
+    openSkills: 'View all skills', close: 'Close skill details',
+    search: 'Search skills', placeholder: 'Search…', results: 'Results',
+    empty: 'No topics found. Try another term or the name of a tool.',
+  },
+}[lang];
 
-// livello 0–100 → 1–5 tacche
-const dots = (lvl: number) => Math.max(1, Math.min(5, Math.round(lvl / 20)));
-// testo del tooltip: descrizione + eventuali strumenti
-const tip = (s: { desc?: Record<string, string>; tools?: string[] }) =>
-  [s.desc?.[lang], s.tools?.length ? s.tools.join(' · ') : null].filter(Boolean).join('  —  ');
+const categoryByName = new Map(skillCategories.map((category) => [category.name.en, category]));
+const assignedCategories = new Set<string>();
+const areas = skillAreas.map((area) => {
+  const skills = area.categories.flatMap((name) => {
+    const category = categoryByName.get(name);
+    if (!category || assignedCategories.has(name)) throw new Error(`Missing or duplicate skills category: ${name}`);
+    assignedCategories.add(name);
+    return category.skills;
+  });
+  return {
+    ...area,
+    skills,
+    technologies: [...new Set([...area.tools, ...skills.flatMap((skill) => skill.tools ?? [])])],
+    articlesHref: `${localizePath('/writing', lang)}?category=${area.writingCategory}`,
+    articlesLabel: `${copy.articlesAbout} ${writingCategories[area.writingCategory][lang]}`,
+  };
+});
+if (assignedCategories.size !== skillCategories.length) throw new Error('Every skills category must belong to an area');
+const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
 ---
-<Base title="Skills" description={skillsTagline[lang]} path="/skills">
-  <div class="skills-backdrop relative overflow-hidden">
-    <section class="skills-intro-card relative z-10 mx-auto mt-10 max-w-6xl px-5 pt-8 pb-8 sm:px-8 sm:pt-10">
-      <CmdPath cmd="cat" arg="skills.json" />
-      <div class="anim-rise mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-3" style="animation-delay:.12s">
-        <h1 class="text-4xl font-semibold tracking-tight text-text sm:text-5xl">Skills</h1>
-        <div class="flex shrink-0 items-center gap-2 pb-1.5">
-          <span class="font-mono text-[11px] uppercase tracking-wide text-muted/70">{t('skills.view')}</span>
-          <div class="inline-flex rounded-full border border-ink-600 bg-ink-900/45 p-0.5 backdrop-blur-sm" data-skills-toggle role="group" aria-label={t('skills.view')}>
-            <button type="button" data-mode="dots" aria-pressed="true" class="seg-btn rounded-full px-3 py-1 text-xs text-muted">{t('skills.modeDots')}</button>
-            <button type="button" data-mode="pct" aria-pressed="false" class="seg-btn rounded-full px-3 py-1 text-xs text-muted">{t('skills.modePct')}</button>
-          </div>
-        </div>
-      </div>
-      <p class="anim-rise mt-4 max-w-2xl text-text-dim" style="animation-delay:.2s">{skillsTagline[lang]}</p>
 
-      <nav class="anim-rise mt-8 flex flex-wrap gap-2" style="animation-delay:.28s" aria-label="Skill categories">
-        {skillCategories.map((c) => (
-          <a href={`#${slug(c.name.en)}`} style={`--c:${c.color}`} class="group inline-flex items-center gap-2 rounded-full border border-ink-600 bg-ink-900/35 px-3 py-1 text-xs text-muted backdrop-blur-sm transition-colors hover:border-[var(--c)] hover:text-text">
-            <span class="h-1.5 w-1.5 rounded-full opacity-70" style={`background:${c.color}`}></span>
-            {c.name[lang]}
-          </a>
-        ))}
+<Base title={copy.title} description={copy.intro} path="/skills">
+  <div class="skills-page" data-skills-page>
+    <header class="skills-header">
+      <div>
+        <CmdPath cmd="cat" arg="skills.json" />
+        <h1>{copy.title}</h1>
+        <p class="skills-intro">{copy.intro}</p>
+      </div>
+      <nav class="skills-evidence-nav" aria-label={copy.explore}>
+        <p class="skills-kicker">{copy.explore}</p>
+        <a href={localizePath('/projects', lang)}>{copy.projects}<span aria-hidden="true">↗</span></a>
+        <a href={certificatesPath}>{copy.certificates}<span aria-hidden="true">↗</span></a>
+        <a href={localizePath('/cv', lang)}>{copy.cv}<span aria-hidden="true">↗</span></a>
       </nav>
+    </header>
+
+    <nav class="skills-area-nav" aria-label={copy.areas}>
+      {areas.map((area) => <a href={`#area-${area.id}`} style={`--area-color:${area.color}`}>{area.shortTitle[lang]}</a>)}
+    </nav>
+
+    <section class="skills-areas" aria-label={copy.areas}>
+      {areas.map((area) => (
+        <article class="area-card" id={`area-${area.id}`} style={`--area-color:${area.color}`}>
+          <div class="area-heading">
+            <span class="area-mark" aria-hidden="true"></span>
+            <h2>{area.title[lang]}</h2>
+          </div>
+          <ul class="area-activities">
+            {area.activities.map((activity) => <li>{activity[lang]}</li>)}
+          </ul>
+          <ul class="area-tools" aria-label={copy.tools}>
+            {area.tools.map((tool) => <li>{tool}</li>)}
+          </ul>
+          <div class="area-actions">
+            <button type="button" class="area-open" data-skill-open={area.id}
+              aria-haspopup="dialog" aria-controls={`skills-dialog-${area.id}`}
+              aria-label={`${copy.openSkills}: ${area.title[lang]}`}>
+              {copy.openSkills}<span aria-hidden="true">↗</span>
+            </button>
+            <a class="area-articles" href={area.articlesHref} aria-label={area.articlesLabel}>
+              {copy.articles}<span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      ))}
     </section>
 
-    <section class="relative z-10 mx-auto mt-5 mb-20 max-w-6xl" data-skills-mode="dots">
-      <div class="skills-category-stack">
-        {skillCategories.map((cat, i) => (
-          <article
-            data-reveal
-            id={slug(cat.name.en)}
-            style={`--c:${cat.color};--i:${i + 1}`}
-            class="skills-category-card scroll-mt-20 px-5 py-6 sm:px-7 sm:py-7"
-          >
-            <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex min-w-0 items-center gap-3">
-                <span class="category-mark" aria-hidden="true"></span>
-                <h2 class="truncate text-xl font-semibold tracking-tight text-text">{cat.name[lang]}</h2>
-              </div>
-              <span class="category-count font-mono text-xs tabular-nums">{cat.skills.length}</span>
+    {areas.map((area) => (
+      <dialog class="skill-dialog" id={`skills-dialog-${area.id}`} data-skill-dialog={area.id}
+        style={`--area-color:${area.color}`} aria-labelledby={`dialog-title-${area.id}`} data-results-label={copy.results}>
+        <header class="skill-dialog-header">
+          <h2 id={`dialog-title-${area.id}`}>{area.title[lang]}</h2>
+          <div class="skill-dialog-controls">
+            <div class="dialog-search">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+              <input id={`skills-search-${area.id}`} data-skill-search type="search"
+                aria-label={`${copy.search}: ${area.title[lang]}`} placeholder={copy.placeholder} autocomplete="off" />
             </div>
-
-            <ul class="grid grid-cols-1 gap-x-12 gap-y-px sm:grid-cols-2 lg:grid-cols-3">
-              {cat.skills.map((s) => (
-                <li
-                  title={tip(s)}
-                  class="skill-row flex items-center justify-between gap-4 border-b border-ink-600/35 py-2.5"
-                >
-                  <span class="truncate text-[15px] text-text-dim">{s.name}</span>
-                  <span class="skill-dots flex shrink-0 items-center gap-1" aria-label={`${s.level}%`}>
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <span
-                        class="h-1.5 w-1.5 rounded-full"
-                        style={i < dots(s.level) ? `background:${cat.color};opacity:.68` : 'background:var(--color-ink-600)'}
-                      ></span>
-                    ))}
-                  </span>
-                  <span class="skill-pct shrink-0 font-mono text-xs tabular-nums" style={`color:${cat.color}`}>{s.level}%</span>
-                </li>
-              ))}
+            <button type="button" class="skill-dialog-close" data-dialog-close aria-label={copy.close} autofocus>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="skill-dialog-body">
+          <p class="sr-only" data-search-status role="status" aria-atomic="true"></p>
+          <p class="dialog-empty" data-no-results hidden>{copy.empty}</p>
+          <ul class="dialog-items">
+            {area.skills.map((skill) => (
+              <li data-skill data-search={[skill.name, ...(skill.tools ?? [])].join(' ')}>
+                <span class="dialog-skill-name">{skill.name}</span>
+              </li>
+            ))}
+          </ul>
+          <footer class="dialog-footer">
+            <ul class="dialog-technologies" data-skill-tools aria-label={copy.tools}>
+              {area.technologies.map((tool) => <li data-skill-tool data-search={tool}>{tool}</li>)}
             </ul>
-          </article>
-        ))}
-      </div>
-
-    </section>
+            <a class="area-articles" href={area.articlesHref} aria-label={area.articlesLabel}>
+              {copy.articles}<span aria-hidden="true">↗</span>
+            </a>
+          </footer>
+        </div>
+      </dialog>
+    ))}
   </div>
-
-  <style>
-    .skills-backdrop {
-      isolation: isolate;
-      padding-inline: 1.25rem;
-    }
-
-    .skills-intro-card,
-    .skills-category-card {
-      border: 1px solid color-mix(in oklab, var(--color-ink-500) 70%, transparent);
-      border-radius: 8px;
-      backdrop-filter: blur(14px) saturate(1.08);
-      -webkit-backdrop-filter: blur(14px) saturate(1.08);
-      background: var(--color-ink-800);
-    }
-
-    .skills-category-stack {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .skills-category-card {
-      position: relative;
-      overflow: hidden;
-      transition:
-        border-color 0.28s var(--ease-out-quart),
-        transform 0.28s var(--ease-out-quart);
-    }
-
-    .skills-category-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-top: 1px solid color-mix(in oklab, var(--c) 24%, transparent);
-      opacity: 0.85;
-    }
-
-    .skills-category-card:hover {
-      transform: translateY(-2px);
-      border-color: color-mix(in oklab, var(--c) 42%, var(--color-ink-500));
-    }
-
-    .category-mark {
-      width: 0.68rem;
-      height: 0.68rem;
-      flex: 0 0 auto;
-      border-radius: 9999px;
-      background: var(--c);
-      box-shadow: 0 0 0 5px color-mix(in oklab, var(--c) 15%, transparent);
-      opacity: 0.9;
-    }
-
-    .category-count {
-      border: 1px solid color-mix(in oklab, var(--c) 22%, var(--color-ink-600));
-      border-radius: 9999px;
-      background: color-mix(in oklab, var(--c) 10%, transparent);
-      color: color-mix(in oklab, var(--c) 72%, var(--color-text));
-      padding: 0.2rem 0.55rem;
-    }
-
-    .skills-category-card .skill-row {
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .skills-category-card .skill-row:hover {
-      border-bottom-color: color-mix(in oklab, var(--c) 32%, var(--color-ink-600));
-      background: color-mix(in oklab, var(--c) 5%, transparent);
-    }
-
-    @media (max-width: 640px) {
-      .skills-backdrop {
-        padding-inline: 0.75rem;
-      }
-
-      .skills-intro-card,
-      .skills-category-card {
-        border-radius: 8px;
-      }
-    }
-  </style>
-
-  <script is:inline data-astro-rerun>
-    (() => {
-      const root = document.querySelector('[data-skills-mode]');
-      const toggle = document.querySelector('[data-skills-toggle]');
-      if (!root || !toggle) return;
-      const btns = toggle.querySelectorAll('[data-mode]');
-      const apply = (mode) => {
-        root.setAttribute('data-skills-mode', mode);
-        btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
-        try { localStorage.setItem('skillsMode', mode); } catch (e) {}
-      };
-      let saved = 'dots';
-      try { saved = localStorage.getItem('skillsMode') || 'dots'; } catch (e) {}
-      apply(saved === 'pct' ? 'pct' : 'dots');
-      toggle.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-mode]');
-        if (b) apply(b.dataset.mode);
-      });
-    })();
-  </script>
 </Base>
+
+<style>
+  .skills-page { max-width: 72rem; margin-inline: auto; padding: 4.25rem 1.25rem 6rem; }
+  .skills-header { display: grid; gap: 2rem; align-items: end; }
+  .skills-kicker { color: var(--color-muted); font: 0.67rem var(--font-mono); letter-spacing: 0.13em; text-transform: uppercase; }
+  h1 { margin-top: 0.9rem; font-size: clamp(2.5rem, 5vw, 3.8rem); line-height: 1.08; font-weight: 600; }
+  .skills-intro { max-width: 42rem; margin-top: 1.25rem; font-size: 1.1rem; line-height: 1.75; color: var(--color-text-dim); }
+  .skills-evidence-nav { display: grid; gap: 0.65rem; border-left: 1px solid var(--color-ink-600); padding-left: 1.25rem; }
+  .skills-evidence-nav > p { margin-bottom: 0.3rem; }
+  .skills-evidence-nav > a { display: flex; justify-content: space-between; gap: 1.5rem; color: var(--color-text-dim); font-size: 0.9rem; transition: color 0.2s; }
+  .skills-evidence-nav a:hover { color: var(--color-accent); }
+  .skills-evidence-nav a span { color: var(--color-muted); }
+  .skills-area-nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block: 2.25rem 1.5rem; }
+  .skills-area-nav a { border: 1px solid var(--color-ink-600); border-radius: 999px; padding: 0.45rem 0.85rem; color: var(--color-text-dim); font-size: 0.8rem; transition: color 0.2s, border-color 0.2s; }
+  .skills-area-nav a:hover { border-color: var(--area-color); color: var(--area-color); }
+  .skills-areas { display: grid; gap: 1.1rem; }
+  .area-card { position: relative; display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 6rem; border: 1px solid var(--color-ink-600); border-radius: 10px; padding: 1.65rem; background: var(--color-ink-800); transition: border-color 0.2s; }
+  .area-card:hover { border-color: color-mix(in oklab, var(--area-color) 60%, var(--color-ink-600)); }
+  .area-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-ink-600); }
+  .area-open { display: inline-flex; align-items: center; gap: 0.5rem; padding-block: 0.5rem; border: 0; background: transparent; color: var(--area-color); font-size: 0.82rem; text-align: left; cursor: pointer; }
+  .area-open::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
+  .area-open:focus-visible { outline: none; }
+  .area-open:focus-visible::after { outline: 2px solid var(--area-color); outline-offset: 3px; }
+  .area-heading { display: flex; align-items: center; gap: 0.75rem; }
+  .area-mark { width: 3px; height: 1.6rem; flex-shrink: 0; border-radius: 2px; background: var(--area-color); }
+  .area-heading h2 { font-size: 1.2rem; line-height: 1.35; font-weight: 550; }
+  .area-activities { display: grid; gap: 0.55rem; margin-top: 1.4rem; color: var(--color-text-dim); font-size: 0.94rem; line-height: 1.6; }
+  .area-activities li { padding-left: 0.9rem; position: relative; }
+  .area-activities li::before { content: '·'; position: absolute; left: 0; color: var(--color-muted); }
+  .area-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 1.35rem 1.6rem; }
+  .area-tools li { border: 1px solid var(--color-ink-600); border-radius: 5px; background: var(--color-ink-900); padding: 0.3rem 0.55rem; color: var(--color-text-dim); font-size: 0.75rem; line-height: 1.4; }
+  .area-articles { position: relative; z-index: 1; display: inline-flex; align-items: baseline; gap: 0.4rem; padding-block: 0.5rem; color: var(--color-muted); font-size: 0.8rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-ink-500); transition: color 0.2s, text-decoration-color 0.2s; }
+  .area-articles:hover { color: var(--area-color); text-decoration-color: currentColor; }
+  .area-articles span { font-size: 0.75rem; }
+  .skill-dialog { width: min(64rem, calc(100vw - 3rem)); max-width: none; max-height: calc(100dvh - 3rem); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--color-ink-500); border-radius: 12px; background: var(--color-ink-800); color: var(--color-text); }
+  .skill-dialog[open] { display: flex; flex-direction: column; }
+  .skill-dialog::backdrop { background: rgb(0 0 0 / 75%); backdrop-filter: blur(4px); }
+  .skill-dialog-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); flex-shrink: 0; align-items: center; gap: 1.5rem; padding: 1.1rem 1.75rem; border-bottom: 1px solid var(--color-ink-600); }
+  .skill-dialog-header h2 { color: var(--area-color); font-size: 1.45rem; line-height: 1.35; font-weight: 550; }
+  .skill-dialog-controls { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+  .skill-dialog-close { display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-ink-600); border-radius: 7px; color: var(--color-text-dim); background: transparent; cursor: pointer; }
+  .skill-dialog-close:hover { background: var(--color-ink-700); color: var(--color-text); }
+  .skill-dialog-body { min-height: 0; padding: 1.5rem 1.75rem 1.75rem; overflow-y: auto; overscroll-behavior: contain; }
+  .dialog-search { position: relative; flex: 1; min-width: 0; }
+  .dialog-search svg { position: absolute; top: 50%; left: 0.85rem; transform: translateY(-50%); color: var(--area-color); pointer-events: none; }
+  .dialog-search input { display: block; width: 100%; min-width: 0; height: 2.75rem; border: 1px solid var(--color-ink-600); border-radius: 7px; background: var(--color-ink-900); padding: 0.5rem 0.85rem 0.5rem 2.4rem; color: var(--color-text); font-size: 1rem; }
+  .dialog-search input:focus-visible { outline: 2px solid var(--area-color); outline-offset: 2px; }
+  .dialog-search input::placeholder { color: var(--color-muted); }
+  .dialog-items { display: grid; column-gap: 3rem; }
+  .dialog-items li { display: flex; align-items: center; min-width: 0; min-height: 3.75rem; padding-block: 1.05rem; border-bottom: 1px solid var(--color-ink-600); }
+  .dialog-skill-name { display: block; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 500; letter-spacing: 0; line-height: 1.65; overflow-wrap: anywhere; }
+  .dialog-empty { margin-bottom: 1.5rem; color: var(--color-muted); font-size: 0.9rem; }
+  .dialog-footer { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--color-ink-600); }
+  .dialog-technologies { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.15rem; }
+  .dialog-technologies li { max-width: 100%; padding: 0.4rem 0.65rem; border: 1px solid var(--color-ink-600); border-radius: 5px; background: var(--color-ink-900); color: var(--color-text-dim); font-size: 0.78rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .skill-dialog [hidden] { display: none !important; }
+  @media (min-width: 720px) {
+    .skills-areas, .dialog-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .skills-header { grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 3rem; }
+  }
+  @media (max-width: 719px) {
+    .skills-page { padding-top: 2.5rem; padding-bottom: 4rem; }
+    .skills-evidence-nav { display: flex; flex-wrap: wrap; gap: 0.65rem 1.2rem; border-left: 0; padding-left: 0; }
+    .skills-evidence-nav > p { width: 100%; margin-bottom: 0; }
+    .skills-evidence-nav > a { justify-content: flex-start; gap: 0.4rem; font-size: 0.82rem; }
+    .skills-area-nav { margin-top: 1.75rem; gap: 0.45rem; }
+    .skills-area-nav a { padding: 0.4rem 0.7rem; font-size: 0.76rem; }
+    .area-card { padding: 1.3rem; }
+    .area-heading h2 { font-size: 1.1rem; }
+    .skill-dialog { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); border-radius: 10px; }
+    .skill-dialog-header { gap: 0.8rem; padding: 1.1rem; }
+    .skill-dialog-header h2 { font-size: 1.2rem; }
+    .skill-dialog-body { padding: 1.1rem; }
+  }
+  @media (max-width: 539px) {
+    .skill-dialog-header { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const root = document.querySelector('[data-skills-page]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const normalize = (value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+    const dialogs = Array.from(root.querySelectorAll('[data-skill-dialog]'));
+    let activeDialog = null;
+    let opener = null;
+    let lockedBody = null;
+    let previousOverflow = '';
+    let previousPadding = '';
+    const unlock = () => {
+      if (!lockedBody) return;
+      lockedBody.style.overflow = previousOverflow;
+      lockedBody.style.paddingRight = previousPadding;
+      lockedBody = null;
+    };
+    dialogs.forEach((dialog) => {
+      const input = dialog.querySelector('[data-skill-search]');
+      const items = Array.from(dialog.querySelectorAll('[data-skill]'));
+      const tools = Array.from(dialog.querySelectorAll('[data-skill-tool]'));
+      const toolList = dialog.querySelector('[data-skill-tools]');
+      const status = dialog.querySelector('[data-search-status]');
+      const empty = dialog.querySelector('[data-no-results]');
+      input.addEventListener('input', () => {
+        const query = normalize(input.value);
+        let total = 0;
+        items.forEach((item) => {
+          const matches = !query || normalize(item.dataset.search).includes(query);
+          item.hidden = !matches;
+          if (matches) total++;
+        });
+        let visibleTools = 0;
+        tools.forEach((tool) => {
+          const matches = !query || normalize(tool.dataset.search).includes(query);
+          tool.hidden = !matches;
+          if (matches) visibleTools++;
+        });
+        toolList.hidden = visibleTools === 0;
+        total += visibleTools;
+        status.textContent = query ? `${dialog.dataset.resultsLabel}: ${total}` : '';
+        empty.hidden = !query || total > 0;
+      });
+      dialog.querySelector('[data-dialog-close]').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        if (activeDialog !== dialog) return;
+        activeDialog = null;
+        unlock();
+        if (opener?.isConnected) opener.focus({ preventScroll: true });
+        opener = null;
+      });
+    });
+    root.querySelectorAll('[data-skill-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const dialog = dialogs.find((item) => item.dataset.skillDialog === button.dataset.skillOpen);
+        if (!dialog || dialog.open || activeDialog) return;
+        const input = dialog.querySelector('[data-skill-search]');
+        input.value = '';
+        input.dispatchEvent(new Event('input'));
+        opener = button;
+        activeDialog = dialog;
+        lockedBody = document.body;
+        previousOverflow = lockedBody.style.overflow;
+        previousPadding = lockedBody.style.paddingRight;
+        const scrollbar = innerWidth - document.documentElement.clientWidth;
+        const padding = parseFloat(getComputedStyle(lockedBody).paddingRight) || 0;
+        lockedBody.style.overflow = 'hidden';
+        if (scrollbar) lockedBody.style.paddingRight = `${padding + scrollbar}px`;
+        dialog.showModal();
+      });
+    });
+    document.addEventListener('astro:before-swap', () => {
+      if (activeDialog?.open) activeDialog.close();
+      activeDialog = null;
+      opener = null;
+      unlock();
+    }, { once: true });
+  })();
+</script>

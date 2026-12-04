@@ -16,8 +16,8 @@ export interface SkillCategory {
 }
 
 export const skillsTagline: LS = {
-  it: "Competenze tecniche maturate attraverso l'esperienza professionale e i progetti personali, con strumenti e livelli di familiarità.",
-  en: 'Technical skills developed through professional experience and personal projects, including tools and familiarity levels.',
+  it: "Competenze tecniche maturate attraverso l'esperienza professionale e i progetti personali, con i relativi strumenti.",
+  en: 'Technical skills developed through professional experience and personal projects, with the associated tools.',
 };
 
 const d = (it: string, en: string): LS => ({ it, en });

@@ -118,8 +118,6 @@ const skillsJson = JSON.stringify({
     name: category.name[lang],
     skills: category.skills.map((skill) => ({
       name: skill.name,
-      level: skill.level,
-      ...(skill.hands ? { handsOn: true } : {}),
       ...(skill.tools?.length ? { tools: skill.tools } : {}),
       ...(skill.desc ? { description: skill.desc[lang] } : {}),
     })),

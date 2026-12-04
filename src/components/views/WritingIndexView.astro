@@ -130,10 +130,22 @@ const categories = writingCategoryIds.filter((id) => posts.some((post) => post.d
     const count = document.querySelector('[data-result-count]');
     if (!input || !bar) return;
 
+    const params = new URLSearchParams(location.search);
+    const buttons = Array.from(bar.querySelectorAll('button[data-category]'));
+    input.value = params.get('q') ?? '';
     let q = input.value.trim().toLowerCase();
-    let category = '__all__';
+    const requestedCategory = params.get('category');
+    let category = buttons.some((button) => button.dataset.category === requestedCategory) ? requestedCategory : '__all__';
 
-    const apply = () => {
+    const apply = (updateUrl = false) => {
+      buttons.forEach((button) => {
+        const on = button.dataset.category === category;
+        button.setAttribute('aria-pressed', String(on));
+        button.classList.toggle('border-accent', on);
+        button.classList.toggle('text-accent', on);
+        button.classList.toggle('border-ink-600', !on);
+        button.classList.toggle('text-muted', !on);
+      });
       let shown = 0;
       items.forEach((li) => {
         const okQ = !q || (li.dataset.search || '').includes(q);
@@ -144,22 +156,22 @@ const categories = writingCategoryIds.filter((id) => posts.some((post) => post.d
       });
       if (empty) empty.hidden = shown !== 0;
       if (count) count.textContent = `${shown} ${shown === 1 ? count.dataset.singular : count.dataset.plural}`;
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (category === '__all__') url.searchParams.delete('category');
+        else url.searchParams.set('category', category);
+        if (q) url.searchParams.set('q', input.value.trim());
+        else url.searchParams.delete('q');
+        history.replaceState(history.state, '', url);
+      }
     };
 
-    input.addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); apply(); });
+    input.addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); apply(true); });
     bar.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-category]');
       if (!btn) return;
       category = btn.dataset.category;
-      bar.querySelectorAll('button[data-category]').forEach((b) => {
-        const on = b === btn;
-        b.setAttribute('aria-pressed', String(on));
-        b.classList.toggle('border-accent', on);
-        b.classList.toggle('text-accent', on);
-        b.classList.toggle('border-ink-600', !on);
-        b.classList.toggle('text-muted', !on);
-      });
-      apply();
+      apply(true);
     });
     apply();
   })();
