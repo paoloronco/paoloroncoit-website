@@ -1,0 +1,669 @@
+{
+  "source": {
+    "file": "docs/design-references/Tech-Stack-fixed.drawio",
+    "page": "Stack editabile",
+    "sha256": "0958ded244e6cb0172e7b54dd4ca04dc8ecd1e45eb008cd340e599b9c065c7e9"
+  },
+  "viewBox": [
+    0,
+    0,
+    1765.0,
+    1030.0
+  ],
+  "nodes": [
+    {
+      "id": "n0",
+      "label": "Linux",
+      "x": 517.0,
+      "y": 86.0,
+      "color": "#6495ff",
+      "labelX": 517.0,
+      "labelY": 56.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n1",
+      "label": "Proxmox",
+      "x": 373.0,
+      "y": 218.0,
+      "color": "#6495ff",
+      "labelX": 373.0,
+      "labelY": 250.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n2",
+      "label": "Bash",
+      "x": 556.0,
+      "y": 212.0,
+      "color": "#6495ff",
+      "labelX": 561.5,
+      "labelY": 240.5,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n3",
+      "label": "GitHub",
+      "x": 733.0,
+      "y": 253.0,
+      "color": "#6495ff",
+      "labelX": 761.0,
+      "labelY": 253.0,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "n4",
+      "label": "Docker",
+      "x": 636.0,
+      "y": 380.0,
+      "color": "#6495ff",
+      "labelX": 636.0,
+      "labelY": 410.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n5",
+      "label": "Ubiquiti",
+      "x": 220.0,
+      "y": 107.0,
+      "color": "#50c5f2",
+      "labelX": 142.0,
+      "labelY": 105.5,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n6",
+      "label": "Cloudflare",
+      "x": 987.0,
+      "y": 292.0,
+      "color": "#50c5f2",
+      "labelX": 987.0,
+      "labelY": 329.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n7",
+      "label": "Google Cloud",
+      "x": 1315.0,
+      "y": 107.0,
+      "color": "#50c5f2",
+      "labelX": 1315.0,
+      "labelY": 82.5,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n8",
+      "label": "3D Modeling",
+      "x": 1468.0,
+      "y": 350.0,
+      "color": "#6495ff",
+      "labelX": 1560.0,
+      "labelY": 350.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n9",
+      "label": "NVIDIA",
+      "x": 1433.0,
+      "y": 205.0,
+      "color": "#50c5f2",
+      "labelX": 1461.0,
+      "labelY": 205.0,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "n10",
+      "label": "Terraform",
+      "x": 1030.0,
+      "y": 113.0,
+      "color": "#ffd21c",
+      "labelX": 965.0,
+      "labelY": 80.0,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "n11",
+      "label": "Ansible",
+      "x": 893.5,
+      "y": 185.0,
+      "color": "#ffd21c",
+      "labelX": 939.0,
+      "labelY": 155.0,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "n12",
+      "label": "n8n",
+      "x": 960.0,
+      "y": 611.0,
+      "color": "#ffd21c",
+      "labelX": 897.0,
+      "labelY": 611.0,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "n13",
+      "label": "Zapier",
+      "x": 937.0,
+      "y": 733.0,
+      "color": "#ffd21c",
+      "labelX": 937.0,
+      "labelY": 770.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n14",
+      "label": "Hermes AI",
+      "x": 1153.0,
+      "y": 501.0,
+      "color": "#a48af5",
+      "labelX": 1174.0,
+      "labelY": 501.0,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "n15",
+      "label": "Ollama",
+      "x": 1348.0,
+      "y": 585.0,
+      "color": "#a48af5",
+      "labelX": 1348.0,
+      "labelY": 622.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n16",
+      "label": "OpenAI",
+      "x": 1198.0,
+      "y": 702.0,
+      "color": "#a48af5",
+      "labelX": 1198.0,
+      "labelY": 730.5,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n17",
+      "label": "HuggingFace",
+      "x": 1480.0,
+      "y": 694.0,
+      "color": "#a48af5",
+      "labelX": 1508.0,
+      "labelY": 694.0,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "n18",
+      "label": "PolyStrata",
+      "x": 1387.0,
+      "y": 889.0,
+      "color": "#a48af5",
+      "labelX": 1387.0,
+      "labelY": 926.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n19",
+      "label": "Splunk",
+      "x": 478.0,
+      "y": 496.0,
+      "color": "#f47794",
+      "labelX": 500.0,
+      "labelY": 496.0,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "n20",
+      "label": "Kali ",
+      "x": 298.0,
+      "y": 719.0,
+      "color": "#f47794",
+      "labelX": 250.5,
+      "labelY": 719.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n21",
+      "label": "PatchMon",
+      "x": 506.0,
+      "y": 660.0,
+      "color": "#f47794",
+      "labelX": 511.0,
+      "labelY": 693.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n22",
+      "label": "Wazuh",
+      "x": 692.0,
+      "y": 611.0,
+      "color": "#f47794",
+      "labelX": 744.0,
+      "labelY": 612.5,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n23",
+      "label": "Hack The Box (HTB)",
+      "x": 300.0,
+      "y": 853.0,
+      "color": "#f47794",
+      "labelX": 300.0,
+      "labelY": 890.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "n24",
+      "label": "TryHackMe",
+      "x": 567.0,
+      "y": 853.0,
+      "color": "#f47794",
+      "labelX": 567.0,
+      "labelY": 890.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-18",
+      "label": "Anthropic",
+      "x": 1103.0,
+      "y": 846.0,
+      "color": "#a48af5",
+      "labelX": 1103.0,
+      "labelY": 879.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-35",
+      "label": "HomeAssistant",
+      "x": 313.0,
+      "y": 427.0,
+      "color": "#6495ff",
+      "labelX": 313.0,
+      "labelY": 464.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-41",
+      "label": "UpTime",
+      "x": 201.0,
+      "y": 340.0,
+      "color": "#6495ff",
+      "labelX": 201.0,
+      "labelY": 377.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-51",
+      "label": "Tailscale",
+      "x": 97.0,
+      "y": 208.0,
+      "color": "#50c5f2",
+      "labelX": 97.0,
+      "labelY": 245.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-58",
+      "label": "RunPod",
+      "x": 1264.0,
+      "y": 413.0,
+      "color": "#50c5f2",
+      "labelX": 1195.0,
+      "labelY": 413.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-68",
+      "label": "Vercel",
+      "x": 1012.0,
+      "y": 437.0,
+      "color": "#50c5f2",
+      "labelX": 1012.0,
+      "labelY": 474.0,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-78",
+      "label": "Owasp",
+      "x": 245.0,
+      "y": 582.5,
+      "color": "#f47794",
+      "labelX": 197.5,
+      "labelY": 582.5,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-86",
+      "label": "CVE",
+      "x": 778.0,
+      "y": 713.0,
+      "color": "#f47794",
+      "labelX": 778.0,
+      "labelY": 750.0,
+      "labelAnchor": "middle"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n2"
+    },
+    {
+      "id": "e1",
+      "a": "n0",
+      "b": "n1"
+    },
+    {
+      "id": "e3",
+      "a": "n1",
+      "b": "n5"
+    },
+    {
+      "id": "e4",
+      "a": "n1",
+      "b": "n4"
+    },
+    {
+      "id": "e5",
+      "a": "n2",
+      "b": "n3"
+    },
+    {
+      "id": "e6",
+      "a": "n3",
+      "b": "n4"
+    },
+    {
+      "id": "e7",
+      "a": "n3",
+      "b": "n6"
+    },
+    {
+      "id": "e8",
+      "a": "n4",
+      "b": "n6"
+    },
+    {
+      "id": "e9",
+      "a": "n6",
+      "b": "n7"
+    },
+    {
+      "id": "e10",
+      "a": "n7",
+      "b": "n10"
+    },
+    {
+      "id": "e11",
+      "a": "n7",
+      "b": "n9"
+    },
+    {
+      "id": "e12",
+      "a": "n8",
+      "b": "n9"
+    },
+    {
+      "id": "e13",
+      "a": "n10",
+      "b": "n11"
+    },
+    {
+      "id": "e15",
+      "a": "n4",
+      "b": "n12"
+    },
+    {
+      "id": "e16",
+      "a": "n4",
+      "b": "n19"
+    },
+    {
+      "id": "e17",
+      "a": "n12",
+      "b": "n13"
+    },
+    {
+      "id": "e18",
+      "a": "n12",
+      "b": "n14"
+    },
+    {
+      "id": "e19",
+      "a": "n12",
+      "b": "n16"
+    },
+    {
+      "id": "e20",
+      "a": "n14",
+      "b": "n15"
+    },
+    {
+      "id": "e21",
+      "a": "n9",
+      "b": "n15"
+    },
+    {
+      "id": "e22",
+      "a": "n9",
+      "b": "n17"
+    },
+    {
+      "id": "e23",
+      "a": "n15",
+      "b": "n17"
+    },
+    {
+      "id": "e24",
+      "a": "n15",
+      "b": "n16"
+    },
+    {
+      "id": "e25",
+      "a": "n15",
+      "b": "n18"
+    },
+    {
+      "id": "e26",
+      "a": "n16",
+      "b": "n18"
+    },
+    {
+      "id": "e27",
+      "a": "n17",
+      "b": "n18"
+    },
+    {
+      "id": "e28",
+      "a": "n19",
+      "b": "n20"
+    },
+    {
+      "id": "e29",
+      "a": "n19",
+      "b": "n21"
+    },
+    {
+      "id": "e30",
+      "a": "n19",
+      "b": "n22"
+    },
+    {
+      "id": "e31",
+      "a": "n20",
+      "b": "n21"
+    },
+    {
+      "id": "e32",
+      "a": "n21",
+      "b": "n22"
+    },
+    {
+      "id": "e33",
+      "a": "n20",
+      "b": "n23"
+    },
+    {
+      "id": "e34",
+      "a": "n20",
+      "b": "n24"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-4",
+      "a": "n21",
+      "b": "n24"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-5",
+      "a": "n23",
+      "b": "n24"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-6",
+      "a": "n22",
+      "b": "n24"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-10",
+      "a": "n2",
+      "b": "n4"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-12",
+      "a": "n11",
+      "b": "n0"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-14",
+      "a": "n1",
+      "b": "n19"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-15",
+      "a": "n1",
+      "b": "n2"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-16",
+      "a": "n14",
+      "b": "n16"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-24",
+      "a": "n16",
+      "b": "oDDsaFRL9bDpp3HCWGr5-18"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-25",
+      "a": "n18",
+      "b": "oDDsaFRL9bDpp3HCWGr5-18"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-26",
+      "a": "n13",
+      "b": "oDDsaFRL9bDpp3HCWGr5-18"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-27",
+      "a": "n11",
+      "b": "n3"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-28",
+      "a": "n11",
+      "b": "n7"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-47",
+      "a": "n1",
+      "b": "oDDsaFRL9bDpp3HCWGr5-35"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-48",
+      "a": "n1",
+      "b": "oDDsaFRL9bDpp3HCWGr5-41"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-49",
+      "a": "n5",
+      "b": "oDDsaFRL9bDpp3HCWGr5-41"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-57",
+      "a": "n5",
+      "b": "oDDsaFRL9bDpp3HCWGr5-51"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-64",
+      "a": "oDDsaFRL9bDpp3HCWGr5-58",
+      "b": "n7"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-65",
+      "a": "n14",
+      "b": "oDDsaFRL9bDpp3HCWGr5-58"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-66",
+      "a": "oDDsaFRL9bDpp3HCWGr5-58",
+      "b": "n9"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-75",
+      "a": "oDDsaFRL9bDpp3HCWGr5-68",
+      "b": "n6"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-76",
+      "a": "oDDsaFRL9bDpp3HCWGr5-68",
+      "b": "n4"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-77",
+      "a": "n7",
+      "b": "oDDsaFRL9bDpp3HCWGr5-68"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-84",
+      "a": "n19",
+      "b": "oDDsaFRL9bDpp3HCWGr5-78"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-85",
+      "a": "oDDsaFRL9bDpp3HCWGr5-78",
+      "b": "n20"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-92",
+      "a": "oDDsaFRL9bDpp3HCWGr5-86",
+      "b": "n24"
+    },
+    {
+      "id": "oDDsaFRL9bDpp3HCWGr5-93",
+      "a": "n22",
+      "b": "oDDsaFRL9bDpp3HCWGr5-86"
+    }
+  ],
+  "cleanup": {
+    "removedInternalEdges": [
+      "oDDsaFRL9bDpp3HCWGr5-7",
+      "oDDsaFRL9bDpp3HCWGr5-3",
+      "oDDsaFRL9bDpp3HCWGr5-8"
+    ],
+    "repairedEndpoints": [
+      {
+        "edge": "e12",
+        "end": "source",
+        "node": "n8"
+      },
+      {
+        "edge": "oDDsaFRL9bDpp3HCWGr5-14",
+        "end": "target",
+        "node": "n19"
+      }
+    ],
+    "straightenedEdges": [
+      "oDDsaFRL9bDpp3HCWGr5-14"
+    ]
+  }
+}

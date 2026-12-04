@@ -1,135 +1,101 @@
 ---
 import { getLangFromUrl } from '@/i18n/utils';
+import stack from '@/data/tech-stack.json';
 
 const lang = getLangFromUrl(Astro.url);
-type StackNode = {
-  id: string;
-  label: string;
-  x: number;
-  y: number;
-  color: string;
-  labelSide?: 'left' | 'right';
-  labelDx?: number;
-  labelDy?: number;
-};
-const INF = 'var(--color-accent)';
-const SEC = 'var(--color-cat-security)';
-const CLO = 'var(--color-cat-cloud)';
-const AUT = 'var(--color-cat-automation)';
-const AI = 'var(--color-cat-ai)';
-
-const nodes: StackNode[] = [
-  { id: 'linux', label: 'Linux', x: 90, y: 170, color: INF },
-  { id: 'proxmox', label: 'Proxmox', x: 225, y: 145, color: INF, labelSide: 'right', labelDx: 28, labelDy: 2 },
-  { id: 'docker', label: 'Docker', x: 375, y: 205, color: INF, labelSide: 'left', labelDx: -22, labelDy: 15 },
-  { id: 'cloudflare', label: 'Cloudflare', x: 530, y: 125, color: CLO, labelSide: 'right', labelDy: 20 },
-  { id: 'gcloud', label: 'Google Cloud', x: 685, y: 70, color: CLO, labelDy: -22 },
-  { id: 'unifi', label: 'Ubiquiti', x: 110, y: 280, color: CLO },
-  { id: 'nvidia', label: 'NVIDIA', x: 840, y: 160, color: CLO, labelSide: 'right' },
-  { id: 'kali', label: 'Kali Linux', x: 145, y: 415, color: SEC, labelSide: 'left' },
-  { id: 'htb', label: 'Hack The Box (HTB)', x: 100, y: 545, color: SEC },
-  { id: 'tryhackme', label: 'TryHackMe', x: 275, y: 555, color: SEC },
-  { id: 'splunk', label: 'Splunk', x: 270, y: 325, color: SEC, labelSide: 'right' },
-  { id: 'patchmon', label: 'PatchMon', x: 270, y: 440, color: SEC },
-  { id: 'wazuh', label: 'Wazuh', x: 360, y: 410, color: SEC },
-  { id: 'hermes', label: 'Hermes AI', x: 675, y: 180, color: AI, labelSide: 'right' },
-  { id: 'ollama', label: 'Ollama', x: 760, y: 285, color: AI, labelSide: 'right' },
-  { id: 'openai', label: 'OpenAI', x: 660, y: 395, color: AI, labelSide: 'left' },
-  { id: 'qwen', label: 'Qwen', x: 855, y: 410, color: AI, labelSide: 'right' },
-  { id: 'polystrata', label: 'PolyStrata', x: 795, y: 535, color: AI },
-  { id: 'ansible', label: 'Ansible', x: 575, y: 450, color: AUT, labelSide: 'right' },
-  { id: 'n8n', label: 'n8n', x: 570, y: 270, color: AUT, labelSide: 'right' },
-  { id: 'terraform', label: 'Terraform', x: 450, y: 530, color: AUT },
-  { id: 'zapier', label: 'Zapier', x: 480, y: 330, color: AUT },
-  { id: 'bash', label: 'Bash', x: 325, y: 55, color: INF, labelDy: -22 },
-  { id: 'github', label: 'GitHub', x: 465, y: 50, color: INF, labelSide: 'right' },
-  { id: 'modeling', label: '3D Modeling', x: 825, y: 60, color: INF, labelDy: -22 },
-];
-
-const edges: [string, string][] = [
-  ['linux', 'proxmox'], ['proxmox', 'docker'], ['proxmox', 'unifi'], ['proxmox', 'bash'], ['linux', 'bash'],
-  ['bash', 'github'], ['docker', 'github'], ['github', 'cloudflare'], ['docker', 'cloudflare'], ['cloudflare', 'gcloud'],
-  ['gcloud', 'nvidia'], ['nvidia', 'modeling'], ['nvidia', 'ollama'], ['nvidia', 'qwen'],
-  ['docker', 'splunk'], ['splunk', 'kali'], ['splunk', 'patchmon'], ['splunk', 'wazuh'], ['patchmon', 'wazuh'],
-  ['patchmon', 'kali'],
-  ['kali', 'htb'], ['kali', 'tryhackme'],
-  ['docker', 'n8n'], ['n8n', 'ansible'], ['n8n', 'terraform'], ['ansible', 'terraform'], ['docker', 'terraform'],
-  ['n8n', 'zapier'], ['n8n', 'openai'], ['n8n', 'hermes'],
-  ['hermes', 'ollama'], ['openai', 'ollama'], ['ollama', 'qwen'], ['ollama', 'polystrata'],
-  ['openai', 'polystrata'], ['polystrata', 'qwen'],
-];
+const nodes = stack.nodes;
 const byId = Object.fromEntries(nodes.map((node) => [node.id, node]));
+const edges = stack.edges.map((edge) => {
+  const a = byId[edge.a];
+  const b = byId[edge.b];
+  const length = Math.hypot(b.x - a.x, b.y - a.y);
+  // Attach each line to the outer ring, including ends originally attached to labels.
+  const dx = (b.x - a.x) / length * 13.5;
+  const dy = (b.y - a.y) / length * 13.5;
+  return { ...edge, x1: a.x + dx, y1: a.y + dy, x2: b.x - dx, y2: b.y - dy };
+});
 const graphLabel = lang === 'en' ? 'Tools and their connections' : 'Strumenti e collegamenti';
+const scrollHint = lang === 'en'
+  ? 'Scroll horizontally to explore the full diagram.'
+  : 'Scorri orizzontalmente per esplorare lo schema completo.';
 ---
 
-<div class="stack-graph hidden md:block">
-  <svg class="sg-graph" data-sg viewBox="0 0 940 620" role="img" aria-label={graphLabel}>
+<div class="stack-graph" tabindex="0" role="region" aria-label={graphLabel}>
+  <svg class="sg-graph" data-sg viewBox={stack.viewBox.join(' ')} role="img" aria-label={graphLabel}>
     <g class="sg-edges" aria-hidden="true">
-      {edges.map(([a, b], i) => (
-        <line class="sg-edge" data-a={a} data-b={b}
-          x1={byId[a].x} y1={byId[a].y} x2={byId[b].x} y2={byId[b].y}
+      {edges.map((edge, i) => (
+        <line class="sg-edge" data-a={edge.a} data-b={edge.b} data-cell-id={edge.id}
+          x1={edge.x1} y1={edge.y1} x2={edge.x2} y2={edge.y2}
           style={`--d:${(i % 6) * 0.5}s`} />
       ))}
     </g>
     <g class="sg-nodes">
       {nodes.map((node, i) => (
-        <g class="sg-node" data-id={node.id} tabindex="0" aria-label={node.label}
+        <g class="sg-node" data-id={node.id} tabindex="0" aria-label={node.label.trim()}
           style={`--c:${node.color};--i:${i}`} transform={`translate(${node.x} ${node.y})`}>
           <circle class="sg-halo" r="15"></circle>
-          <circle class="sg-ring" r="9"></circle>
-          <circle class="sg-dot" r="5"></circle>
+          <circle class="sg-ring" r="13.5"></circle>
+          <circle class="sg-inner-ring" r="9.5"></circle>
+          <circle class="sg-dot" r="7.5"></circle>
           <text class="sg-label"
-            x={node.labelDx ?? (node.labelSide === 'left' ? -18 : node.labelSide === 'right' ? 18 : 0)}
-            y={node.labelDy ?? (node.labelSide ? 5 : 29)}
-            text-anchor={node.labelSide === 'left' ? 'end' : node.labelSide === 'right' ? 'start' : 'middle'}>{node.label}</text>
+            x={node.labelX - node.x}
+            y={node.labelY - node.y}
+            dominant-baseline="central"
+            text-anchor={node.labelAnchor}>{node.label}</text>
         </g>
       ))}
     </g>
   </svg>
 </div>
-
-<ul class="stack-compact flex flex-wrap justify-center gap-2.5 md:hidden" aria-label={graphLabel}>
-  {nodes.map((node) => (
-    <li class="rounded-lg border border-ink-600 bg-ink-800/55 px-3.5 py-2 text-sm text-text-dim">{node.label}</li>
-  ))}
-</ul>
+<p class="stack-scroll-hint">{scrollHint}</p>
 
 <style>
-  .sg-graph { width: 100%; height: auto; overflow: visible; }
+  .stack-graph {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-500) transparent;
+  }
+  .sg-graph { display: block; width: 100%; min-width: 60rem; height: auto; }
+  .stack-scroll-hint {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  @media (min-width: 64rem) {
+    .stack-scroll-hint { display: none; }
+  }
   .sg-edge {
     fill: none;
-    stroke: color-mix(in oklab, var(--color-accent) 45%, var(--color-ink-500));
-    stroke-width: 1.25;
-    opacity: 0.42;
-    stroke-dasharray: 4 6;
+    stroke: #292c3c;
+    stroke-width: 1.6;
+    stroke-dasharray: 4 7;
     animation: sg-flow 4s linear infinite;
     animation-delay: var(--d, 0s);
     transition: opacity 0.25s, stroke 0.25s;
   }
-  @keyframes sg-flow { to { stroke-dashoffset: -40; } }
+  @keyframes sg-flow { to { stroke-dashoffset: -44; } }
   .sg-halo {
     fill: var(--c);
-    opacity: 0.16;
+    opacity: 0.12;
     transform-box: fill-box;
     transform-origin: center;
     animation: sg-pulse 3.6s ease-in-out infinite;
     animation-delay: calc(var(--i, 0) * 0.2s);
   }
   @keyframes sg-pulse {
-    0%, 100% { transform: scale(0.7); opacity: 0.16; }
+    0%, 100% { transform: scale(0.7); opacity: 0.12; }
     50% { transform: scale(1.3); opacity: 0.04; }
   }
-  .sg-ring { fill: none; stroke: var(--c); stroke-width: 1.25; opacity: 0.5; }
+  .sg-ring { fill: none; stroke: var(--c); stroke-width: 1.5; opacity: 0.65; }
+  .sg-inner-ring { fill: none; stroke: var(--c); stroke-width: 1; opacity: 0.35; }
   .sg-dot { fill: var(--c); transition: filter 0.25s; }
   .sg-label {
-    fill: var(--color-text-dim);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 0.01em;
-    paint-order: stroke;
-    stroke: var(--color-ink-900);
-    stroke-width: 4px;
-    stroke-linejoin: round;
+    fill: #c9cbd5;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 23px;
     transition: fill 0.25s;
   }
   .sg-node { cursor: default; }
@@ -145,9 +111,6 @@ const graphLabel = lang === 'en' ? 'Tools and their connections' : 'Strumenti e 
   .sg-graph.sg-focus .sg-node.sg-on { opacity: 1; }
   .sg-graph.sg-focus .sg-edge { opacity: 0.07; }
   .sg-graph.sg-focus .sg-edge.sg-on { opacity: 0.9; stroke: var(--color-accent); animation-duration: 1.6s; }
-  @media (min-width: 768px) and (max-width: 900px) {
-    .sg-label { font-size: 16px; }
-  }
 </style>
 
 <script is:inline data-astro-rerun>
