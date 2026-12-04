@@ -120,22 +120,18 @@ const profiles = [
     overflow: hidden;
     border: 1px solid color-mix(in oklab, var(--color-accent) 42%, var(--color-ink-600));
     border-radius: var(--radius-card);
-    background:
-      radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--color-accent) 18%, transparent), transparent 58%),
-      linear-gradient(135deg, color-mix(in oklab, var(--color-ink-800) 78%, var(--color-accent)), var(--color-ink-800));
+    background: var(--color-ink-800);
     padding: 1.35rem 3.25rem;
     color: var(--color-text);
     text-decoration: none;
     text-align: center;
     transition:
       border-color 0.28s var(--ease-out-quart),
-      box-shadow 0.28s var(--ease-out-quart),
       transform 0.3s var(--ease-out-expo);
   }
 
   .contact-email:hover {
     border-color: var(--color-accent);
-    box-shadow: 0 24px 52px -34px color-mix(in oklab, var(--color-accent) 70%, transparent);
     transform: translateY(-3px);
   }
 
@@ -188,9 +184,7 @@ const profiles = [
     gap: 0.8rem;
     border: 1px solid var(--color-ink-600);
     border-radius: var(--radius-card);
-    background:
-      linear-gradient(180deg, color-mix(in oklab, var(--profile-accent) 8%, transparent), transparent 38%),
-      color-mix(in oklab, var(--color-ink-800) 72%, transparent);
+    background: var(--color-ink-800);
     padding: 1rem;
     color: var(--color-text);
     text-decoration: none;
