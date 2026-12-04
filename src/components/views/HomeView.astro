@@ -85,13 +85,12 @@ const fmt = (d: Date) =>
 
     <!-- marquee competenze -->
     <div class="marquee relative z-10 border-t border-ink-600/60 py-3" tabindex="0" role="group"
-      aria-label={lang === 'it' ? 'Stack tecnologico per ambito' : 'Technology stack by area'}>
+      aria-label={lang === 'it' ? 'Strumenti e tecnologie' : 'Tools and technologies'}>
       <div class="marquee__track" style={`--marquee-duration:${stackMarqueeItemCount * 2.25}s`}>
         {[false, true].map((duplicate) => (
           <div class="marquee__set" aria-hidden={duplicate ? 'true' : undefined}>
             {stackMarqueeGroups.map((group) => (
-              <div class="marquee__group" data-marquee-category={group.id} style={`--marquee-color:${group.color}`}>
-                <span class="marquee__category">{group.title[lang]}</span>
+              <div class="marquee__group" data-marquee-category={group.id}>
                 {group.items.map((item) => (
                   <span class="marquee__item flex items-center whitespace-nowrap px-5 font-mono text-xs uppercase tracking-widest text-muted"
                     data-stack-id={item.nodeId}>
