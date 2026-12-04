@@ -2,7 +2,7 @@
 import { getLangFromUrl } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
-type StackNode = { id: string; label: string; x: number; y: number; color: string };
+type StackNode = { id: string; label: string; x: number; y: number; color: string; labelSide?: 'left' | 'right' };
 const INF = 'var(--color-accent)';
 const SEC = 'var(--color-cat-security)';
 const CLO = 'var(--color-cat-cloud)';
@@ -15,33 +15,33 @@ const nodes: StackNode[] = [
   { id: 'docker', label: 'Docker', x: 375, y: 205, color: INF },
   { id: 'cloudflare', label: 'Cloudflare', x: 530, y: 125, color: CLO },
   { id: 'gcloud', label: 'Google Cloud', x: 685, y: 70, color: CLO },
-  { id: 'unifi', label: 'UniFi (Ubiquiti)', x: 110, y: 280, color: CLO },
+  { id: 'unifi', label: 'Ubiquiti', x: 110, y: 280, color: CLO },
   { id: 'nvidia', label: 'NVIDIA', x: 840, y: 160, color: CLO },
   { id: 'kali', label: 'Kali Linux', x: 145, y: 415, color: SEC },
   { id: 'htb', label: 'Hack The Box (HTB)', x: 100, y: 545, color: SEC },
   { id: 'tryhackme', label: 'TryHackMe', x: 275, y: 555, color: SEC },
-  { id: 'splunk', label: 'Splunk', x: 270, y: 325, color: SEC },
+  { id: 'splunk', label: 'Splunk', x: 270, y: 325, color: SEC, labelSide: 'right' },
   { id: 'patchmon', label: 'PatchMon', x: 270, y: 440, color: SEC },
   { id: 'wazuh', label: 'Wazuh', x: 400, y: 400, color: SEC },
-  { id: 'hermes', label: 'Hermes AI', x: 675, y: 180, color: AI },
+  { id: 'hermes', label: 'Hermes AI', x: 675, y: 180, color: AI, labelSide: 'right' },
   { id: 'ollama', label: 'Ollama', x: 760, y: 285, color: AI },
   { id: 'openai', label: 'OpenAI', x: 660, y: 395, color: AI },
   { id: 'qwen', label: 'Qwen', x: 855, y: 410, color: AI },
   { id: 'polystrata', label: 'PolyStrata', x: 795, y: 535, color: AI },
-  { id: 'ansible', label: 'Ansible', x: 475, y: 315, color: AUT },
-  { id: 'n8n', label: 'n8n', x: 570, y: 270, color: AUT },
-  { id: 'terraform', label: 'Terraform', x: 540, y: 455, color: AUT },
-  { id: 'zapier', label: 'Zapier', x: 620, y: 555, color: AUT },
+  { id: 'ansible', label: 'Ansible', x: 540, y: 200, color: AUT, labelSide: 'left' },
+  { id: 'n8n', label: 'n8n', x: 570, y: 270, color: AUT, labelSide: 'right' },
+  { id: 'terraform', label: 'Terraform', x: 610, y: 130, color: AUT, labelSide: 'right' },
+  { id: 'zapier', label: 'Zapier', x: 540, y: 365, color: AUT },
   { id: 'bash', label: 'Bash', x: 325, y: 55, color: INF },
   { id: 'github', label: 'GitHub', x: 465, y: 50, color: INF },
   { id: 'modeling', label: '3D Modeling', x: 825, y: 60, color: INF },
 ];
 
 const edges: [string, string][] = [
-  ['linux', 'proxmox'], ['proxmox', 'docker'], ['proxmox', 'unifi'], ['linux', 'bash'],
+  ['linux', 'proxmox'], ['proxmox', 'docker'], ['proxmox', 'unifi'], ['proxmox', 'bash'], ['linux', 'bash'],
   ['bash', 'github'], ['docker', 'github'], ['docker', 'cloudflare'], ['cloudflare', 'gcloud'],
   ['gcloud', 'nvidia'], ['nvidia', 'modeling'], ['nvidia', 'ollama'],
-  ['docker', 'splunk'], ['splunk', 'patchmon'], ['splunk', 'wazuh'], ['patchmon', 'wazuh'],
+  ['docker', 'splunk'], ['splunk', 'kali'], ['splunk', 'patchmon'], ['splunk', 'wazuh'], ['patchmon', 'wazuh'],
   ['patchmon', 'kali'],
   ['kali', 'htb'], ['kali', 'tryhackme'],
   ['docker', 'n8n'], ['n8n', 'ansible'], ['ansible', 'terraform'], ['terraform', 'gcloud'],
@@ -69,7 +69,10 @@ const graphLabel = lang === 'en' ? 'Tools and their connections' : 'Strumenti e 
           <circle class="sg-halo" r="15"></circle>
           <circle class="sg-ring" r="9"></circle>
           <circle class="sg-dot" r="5"></circle>
-          <text class="sg-label" y="29" text-anchor="middle">{node.label}</text>
+          <text class="sg-label"
+            x={node.labelSide === 'left' ? -18 : node.labelSide === 'right' ? 18 : 0}
+            y={node.labelSide ? 5 : 29}
+            text-anchor={node.labelSide === 'left' ? 'end' : node.labelSide === 'right' ? 'start' : 'middle'}>{node.label}</text>
         </g>
       ))}
     </g>
