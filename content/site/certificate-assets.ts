@@ -16,6 +16,10 @@ export interface CertificateEntry {
 
 export const certificateEntries: CertificateEntry[] = [
   {
+    title: 'McKinsey.org Forward',
+    assets: [{ label: 'PDF', type: 'pdf', file: 'McKinsey.org Forward.pdf' }],
+  },
+  {
     title: 'CompTIA Security+ ce certificate',
     assets: [{ label: 'PDF', type: 'pdf', file: '1 CompTIA Security+ ce certificate.pdf' }],
     credlyUrl: 'https://www.credly.com/badges/048d7003-e8dc-42bd-80bc-bbeb3363935e/public_url',

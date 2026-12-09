@@ -19,6 +19,7 @@ interface Issuer {
 
 // Ordine = priorità: i più specifici prima (es. "Google Cloud" prima di "Google").
 const ISSUERS: Issuer[] = [
+  { id: 'mckinsey', name: 'McKinsey.org', keywords: ['mckinsey.org', 'mckinsey'], color: 'var(--color-cat-cloud)', mark: 'McK' },
   { id: 'googlecloud', name: 'Google Cloud', keywords: ['google cloud', 'gcp'], color: 'var(--color-cat-cloud)', logo: 'googlecloud' },
   { id: 'google', name: 'Google', keywords: ['google'], color: 'var(--color-accent)', logo: 'google' },
   { id: 'aws', name: 'AWS', keywords: ['aws', 'amazon web services', 'amazon'], color: 'var(--color-cat-automation)', logo: 'aws' },

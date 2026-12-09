@@ -238,6 +238,13 @@
   ],
   "certifications": [
     {
+      "provider": "McKinsey.org",
+      "name": "Forward",
+      "siteName": "McKinsey.org Forward",
+      "file": "McKinsey.org Forward.pdf",
+      "cvPageOrder": 14
+    },
+    {
       "provider": "CompTIA",
       "name": "Security+",
       "siteName": "CompTIA Security+",
