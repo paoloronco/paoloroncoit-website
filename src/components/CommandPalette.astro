@@ -19,7 +19,7 @@ const navCommands = [
   { group: g.nav, name: t('nav.writing'), sub: t('palette.writingSub'), href: L('/writing'), keys: 'articoli blog post articles', kind: 'nav' },
   { group: g.nav, name: t('nav.skills'), sub: t('palette.skillsSub'), href: L('/skills'), keys: 'competenze skill tecnologie tool skills', kind: 'nav' },
   { group: g.nav, name: 'About', href: L('/about'), keys: 'chi sono bio infra about', kind: 'nav' },
-  { group: g.act, name: t('palette.downloadCv'), href: cvPdfPath, keys: 'download pdf scarica', kind: 'act' },
+  { group: g.act, name: t('cv.viewPdf'), href: cvPdfPath, keys: 'download pdf scarica', kind: 'act', newTab: true },
   { group: g.act, name: t('palette.contact'), href: L('/contact'), keys: 'email scrivi contact contatti', kind: 'act' },
   { group: g.act, name: 'AI Assistant', href: L('/ask'), keys: 'chatbot ai chiedi assistente ask', kind: 'act' },
 ];
@@ -134,7 +134,7 @@ const i18nStrings = {
           lastGroup = c.group;
         }
         const idx = items.length;
-        items.push({ type: 'nav', href: c.href });
+        items.push({ type: 'nav', href: c.href, newTab: c.newTab });
         const labelHtml = c.sub
           ? `<span class="inline-block w-20 shrink-0">${escapeHtml(c.name)}</span><span class="text-muted">— ${escapeHtml(c.sub)}</span>`
           : `<span>${escapeHtml(c.name)}</span>`;
@@ -177,6 +177,9 @@ const i18nStrings = {
       if (!it) return;
       if (it.type === 'ask') {
         window.location.href = i18nStrings.askRoute + '?q=' + encodeURIComponent(it.q);
+      } else if (it.newTab) {
+        close();
+        window.open(it.href, '_blank', 'noopener');
       } else {
         window.location.href = it.href;
       }

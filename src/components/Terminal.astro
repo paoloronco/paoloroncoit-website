@@ -144,7 +144,7 @@ const T = {
     : 'Cybersecurity Analyst in Deloitte, dove lavoro su Security Operations, piattaforme SIEM, security assessment e valutazione dei controlli. Parallelamente sviluppo progetti in ambito cloud computing, Linux, networking e automazione, con particolare interesse per DevSecOps e AI.',
   email: site.email,
   cvpdf: en ? '/cv-en.pdf' : '/cv-it.pdf',
-  cvpdfLabel: t('terminal.cvPdfLabel'),
+  cvpdfLabel: t('cv.viewPdf'),
   focus,
   links: [
     { label: 'GitHub', handle: '@paoloronco', href: site.socials.github },
@@ -307,7 +307,8 @@ const T = {
         return div;
       }
 
-      const link = (href, label) => `<a class="term__link" href="${esc(href)}">${esc(label || href)}</a>`;
+      const link = (href, label, newTab = false) =>
+        `<a class="term__link" href="${esc(href)}"${newTab ? ' target="_blank" rel="noopener"' : ''}>${esc(label || href)}</a>`;
       const navOut = (key, desc) => `<span class="term__resp">${esc(desc)}</span>\n<span class="term__muted">→</span> ${link(T.paths[key], T.paths[key])}`;
       const go = (href) => { window.location.href = href; };
       const projectDir = {
@@ -385,7 +386,7 @@ const T = {
         writings: async () => commands.writing(),
         articles: () => commands.writing(),
         blog: () => commands.writing(),
-        cv: () => `<span class="term__resp">${esc(T.s.dCv)}</span>\n<span class="term__muted">→</span> ${link(T.paths.cv, T.paths.cv)}  <span class="term__muted">·</span>  ${link(T.cvpdf, T.cvpdfLabel)}`,
+        cv: () => `<span class="term__resp">${esc(T.s.dCv)}</span>\n<span class="term__muted">→</span> ${link(T.paths.cv, T.paths.cv)}  <span class="term__muted">·</span>  ${link(T.cvpdf, T.cvpdfLabel, true)}`,
         resume: () => commands.cv(),
         contact: () => `<span class="term__resp">${esc(T.s.dContact)}</span>\n<span class="term__muted">→</span> ${link('mailto:' + T.email, T.email)}`,
         email: () => commands.contact(),

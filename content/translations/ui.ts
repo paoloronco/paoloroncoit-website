@@ -39,7 +39,6 @@ export const ui = {
     'palette.projectsSub': 'progetti',
     'palette.writingSub': 'articoli',
     'palette.skillsSub': 'competenze tecniche',
-    'palette.downloadCv': 'Scarica il CV (PDF)',
     'palette.contact': 'Contatti',
     'palette.placeholder': 'Cerca o chiedi all’AI…',
     'palette.askGroup': "Chiedi all'AI",
@@ -47,7 +46,6 @@ export const ui = {
 
     // terminale interattivo
     'terminal.focusAi': 'RAG · agenti · LLM self-hosted · Heretic · AI red teaming · MCP',
-    'terminal.cvPdfLabel': 'CV PDF (download)',
     'terminal.dHelp': 'elenca i comandi disponibili',
     'terminal.dWhoami': 'chi sono, in una riga',
     'terminal.dSkills': 'competenze tecniche e strumenti',
@@ -141,7 +139,7 @@ export const ui = {
 
     // cv
     'cv.kicker': 'Curriculum',
-    'cv.downloadPdf': '⬇ Scarica PDF',
+    'cv.viewPdf': 'Apri CV (PDF)',
     'cv.profile': 'Profilo professionale',
     'cv.intro':
       `Cybersecurity Analyst presso Deloitte, con esperienza in contesti enterprise nell'ambito delle Security Operations, delle tecnologie SIEM e dei security assessment, inclusa la valutazione dei controlli e della maturità di sicurezza.
@@ -298,14 +296,12 @@ Dedico particolare attenzione all'evoluzione della cybersecurity, alle metodolog
     'palette.projectsSub': 'case files',
     'palette.writingSub': 'articles',
     'palette.skillsSub': 'technical skills',
-    'palette.downloadCv': 'Download CV (PDF)',
     'palette.contact': 'Contact',
     'palette.placeholder': 'Search or ask the AI…',
     'palette.askGroup': 'Ask the AI',
     'palette.noResults': 'No results — try asking the AI.',
 
     'terminal.focusAi': 'RAG · agents · self-hosted LLMs · Heretic · AI red teaming · MCP',
-    'terminal.cvPdfLabel': 'CV PDF (download)',
     'terminal.dHelp': 'list the available commands',
     'terminal.dWhoami': 'who I am, in one line',
     'terminal.dSkills': 'technical skills and tools',
@@ -399,7 +395,7 @@ I'm particularly interested in the evolution of cybersecurity, DevSecOps practic
     'area.cloud.d': 'Multi-provider cloud — Google Cloud, AWS, Azure, OCI — with security baked into the dev cycle.',
 
     'cv.kicker': 'Résumé',
-    'cv.downloadPdf': '⬇ Download PDF',
+    'cv.viewPdf': 'View CV (PDF)',
     'cv.profile': 'Professional profile',
     'cv.intro':
       `Cybersecurity Analyst at Deloitte, with experience in enterprise environments spanning Security Operations, SIEM technologies, and security assessments, including the evaluation of security controls and organizational security maturity.
