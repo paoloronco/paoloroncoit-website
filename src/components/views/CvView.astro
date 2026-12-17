@@ -61,7 +61,8 @@ const logoFrameStyle = (_color: string) =>
 
     <h2 class="kicker mt-10 mb-4">{t('cv.profile')}</h2>
     <div class="space-y-4 leading-relaxed text-text-dim">
-      {t('cv.intro').split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+      <p class="font-display text-lg font-semibold text-text">{pick(cvContent.profile.role)}</p>
+      {pick(cvContent.profile.summary).split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
     </div>
 
     <h2 class="kicker mt-12 mb-6">{t('cv.experience')}</h2>

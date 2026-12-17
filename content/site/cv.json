@@ -6,8 +6,8 @@
       "en": "Cybersecurity Analyst  ·  Deloitte"
     },
     "summary": {
-      "it": "Cybersecurity Analyst in Deloitte, nell'Enterprise Cloud & AI Security Team. Mi occupo di sicurezza cloud, infrastrutture e AI. Nel mio homelab progetto, sperimento e documento soluzioni di automazione, LLM e infrastrutture self-hosted.",
-      "en": "Cybersecurity Analyst at Deloitte, in the Enterprise Cloud & AI Security Team. I work on cloud security, infrastructure and AI applied to defense. In my homelab I build, test and document automation, LLM and self-hosted infrastructure solutions."
+      "it": "Mi occupo di Security Operations e sicurezza cloud. Analizzo log e alert con piattaforme SIEM per ricostruire gli eventi e individuare anomalie. Valuto l’efficacia dei controlli e la maturità dei processi di sicurezza.\n\nNel mio homelab gestisco servizi Linux e sperimento pratiche DevSecOps. Con n8n e Amazon Bedrock ho sviluppato un prototipo che usa l’AI per analizzare gli alert e indicare cosa verificare.",
+      "en": "I work in security operations and cloud security. I use SIEM platforms to investigate alerts and reconstruct events from logs. I assess the effectiveness of security controls and the maturity of security processes.\n\nIn my homelab, I run Linux services and explore DevSecOps practices. I built a prototype with n8n and Amazon Bedrock that uses AI to analyze alerts and suggest what to investigate next."
     },
     "siteLabel": "paoloronco.it",
     "siteUrl": "https://paoloronco.it",

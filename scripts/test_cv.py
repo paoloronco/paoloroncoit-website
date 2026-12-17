@@ -49,6 +49,7 @@ class TestCV(unittest.TestCase):
                 self.assertEqual(words, extract_text(path).split())
                 text = " ".join(words)
                 self.assertTrue(text.startswith(DATA["profile"]["name"]))
+                self.assertIn(" ".join(DATA["profile"]["summary"][lang].split()), text)
                 self.assertIn(DATA["profile"]["email"], text)
                 self.assertNotRegex(text, "[–—]")
 

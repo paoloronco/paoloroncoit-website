@@ -89,7 +89,9 @@ const aboutMarkdown = [
 const cvMarkdown = [
   '# CV',
   '',
-  t('cv.intro'),
+  pick(cvContent.profile.role),
+  '',
+  pick(cvContent.profile.summary),
   '',
   `## ${t('cv.experience')}`,
   ...cvContent.experience.flatMap((item) => [

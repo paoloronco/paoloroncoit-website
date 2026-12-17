@@ -141,12 +141,6 @@ export const ui = {
     'cv.kicker': 'Curriculum',
     'cv.viewPdf': 'Apri CV (PDF)',
     'cv.profile': 'Profilo professionale',
-    'cv.intro':
-      `Cybersecurity Analyst presso Deloitte, con esperienza in contesti enterprise nell'ambito delle Security Operations, delle tecnologie SIEM e dei security assessment, inclusa la valutazione dei controlli e della maturità di sicurezza.
-
-Affianco all'esperienza professionale un approccio tecnico e multidisciplinare, che coltivo attraverso lo sviluppo e la gestione di progetti personali in ambito cloud computing, Linux, networking, virtualizzazione, sviluppo software e automazione. Queste attività mi permettono di sperimentare tecnologie differenti e consolidare competenze attraverso la loro applicazione pratica.
-
-Dedico particolare attenzione all'evoluzione della cybersecurity, alle metodologie DevSecOps e alle opportunità offerte dall'intelligenza artificiale, approfondendone le applicazioni e l'integrazione con sistemi e servizi esistenti.`,
     'cv.experience': 'Esperienza',
     'cv.skills': 'Competenze',
     'cv.skillsCardDesc': 'Sicurezza · Cloud · Sistemi e reti · Automazione · AI · Sviluppo.',
@@ -397,12 +391,6 @@ I'm particularly interested in the evolution of cybersecurity, DevSecOps practic
     'cv.kicker': 'Résumé',
     'cv.viewPdf': 'View CV (PDF)',
     'cv.profile': 'Professional profile',
-    'cv.intro':
-      `Cybersecurity Analyst at Deloitte, with experience in enterprise environments spanning Security Operations, SIEM technologies, and security assessments, including the evaluation of security controls and organizational security maturity.
-
-Alongside my professional experience, I pursue a technical and multidisciplinary approach through independent projects involving cloud computing, Linux, networking, virtualization, software development, and automation. These projects allow me to experiment with different technologies and develop practical skills through hands-on implementation.
-
-I'm particularly interested in the evolution of cybersecurity, DevSecOps practices, and artificial intelligence, focusing on their practical applications and integration with existing systems and services.`,
     'cv.experience': 'Experience',
     'cv.skills': 'Skills',
     'cv.skillsCardDesc': 'Security · Cloud · Systems & networks · Automation · AI · Development.',

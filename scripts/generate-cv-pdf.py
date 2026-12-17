@@ -105,21 +105,25 @@ class Resume:
         c = self.c
         with self.tags.decoration():
             c.setFillColor(NAVY)
-            c.rect(0, H - 177, W, 177, stroke=0, fill=1)
-            c.drawImage(ImageReader(str(make_photo())), RIGHT - 114, H - 136,
-                        width=114, height=114, mask="auto")
-        self.y = 44
+            c.rect(0, H - 192, W, 192, stroke=0, fill=1)
+            c.drawImage(ImageReader(str(make_photo())), RIGHT - 104, H - 117,
+                        width=104, height=104, mask="auto")
+        self.y = 40
         with self.tags.text("H1"):
             self.write(PROFILE["name"], size=26, color=colors.white, font=BOLD)
-        self.y = 66
+        self.y = 62
         with self.tags.text():
             self.write(self.local(PROFILE["role"]), size=12, color=SKY, font=BOLD)
-        self.y = 73
-        self.paragraph(self.local(PROFILE["summary"]), RIGHT - 128, 14.5, colors.white)
-        if self.y > 136:
+        self.y = 68
+        professional, personal = self.local(PROFILE["summary"]).split("\n\n")
+        self.paragraph(professional, RIGHT - 118, 14.5, colors.white)
+        # The second paragraph spans the full width below the portrait.
+        self.y = max(self.y + 8, 119)
+        self.paragraph(personal, RIGHT, 14.5, colors.white)
+        if self.y > 153:
             raise ValueError("CV summary too long for the header")
 
-        self.y = 156
+        self.y = 171
         with self.tags.group("P"):
             x = M
             for key, url in [("email", "mailto:" + PROFILE["email"]),
@@ -127,7 +131,7 @@ class Resume:
                 x = self.linked(PROFILE[key], url, x, SKY) + 15
             with self.tags.text("Span"):
                 self.write(self.local(PROFILE["location"]), x, color=colors.white)
-        self.y = 177
+        self.y = 192
 
     def heading(self, it, en, skills_link=False):
         self.y += 33
@@ -163,7 +167,7 @@ class Resume:
         self.heading("Esperienza professionale", "Professional experience")
         for i, job in enumerate(DATA["experience"]):
             if i:
-                self.y += 27
+                self.y += 26
             self.dated_entry(
                 self.local(job["role"]), self.local(job.get("pdfOrg", job["org"])),
                 self.local(job["period"]), self.local(job["description"]),
