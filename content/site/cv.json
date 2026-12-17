@@ -263,8 +263,7 @@
     },
     {
       "provider": "Google Cloud",
-      "name": "Digital Leader",
-      "siteName": "Google Cloud Digital Leader",
+      "name": "Cloud Digital Leader",
       "file": "CloudDigitalLeader20260427-32-hy8vki.pdf",
       "cvPageOrder": 7
     },
@@ -298,9 +297,8 @@
     },
     {
       "provider": "Cisco",
-      "name": "NetAcad - NDG Linux Unchained",
-      "siteName": "Cisco NetAcad — NDG Linux Unchained",
-      "file": "5 Cisco NetCAD - NDG Linux Unchained.pdf",
+      "name": "NDG Linux Unhatched",
+      "file": "5 Cisco NetAcad - NDG Linux Unhatched.pdf",
       "cvPageOrder": 12
     },
     {
@@ -347,13 +345,13 @@
       "cvPageOrder": 6
     },
     {
-      "provider": "Unioncamere + Google",
+      "provider": "ANPAL",
       "name": {
         "it": "Corso Crescere in Digitale",
         "en": "Crescere in Digitale Course"
       },
-      "siteName": "Unioncamere + Google Corso Crescere in Digitale",
-      "file": "16 - certificato Corso Crescere in digitale.pdf"
+      "file": "16 - certificato Corso Crescere in digitale.pdf",
+      "cvPageOrder": 15
     }
   ]
 }

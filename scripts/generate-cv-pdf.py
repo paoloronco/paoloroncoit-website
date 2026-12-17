@@ -227,7 +227,6 @@ def logo_path(provider: str) -> Path | None:
         "IBM": "ibm",
         "Intel": "intel",
         "EC-Council": "ec-council",
-        "Unioncamere + Google": "unioncamere-google",
     }.get(provider)
     if not key:
         return None

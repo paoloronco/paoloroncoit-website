@@ -38,7 +38,8 @@ export const certificateEntries: CertificateEntry[] = [
     assets: [{ label: 'PDF', type: 'pdf', file: '10 Coursea - Google Cyber Security Professional Certificate.pdf' }],
   },
   {
-    title: 'Google Cloud Digital Leader',
+    title: 'Cloud Digital Leader',
+    issuer: 'Google Cloud',
     assets: [{ label: 'PDF', type: 'pdf', file: 'CloudDigitalLeader20260427-32-hy8vki.pdf' }],
     credlyUrl: 'https://www.credly.com/badges/f784e7c8-ff56-4a3d-a8e8-e12848b65338/public_url',
   },
@@ -66,8 +67,9 @@ export const certificateEntries: CertificateEntry[] = [
     credlyUrl: 'https://www.credly.com/badges/41b33068-9f15-4115-ac35-831b0511825b/public_url',
   },
   {
-    title: 'Cisco NetAcad - NDG Linux Unhatched',
-    assets: [{ label: 'PDF', type: 'pdf', file: '5 Cisco NetCAD - NDG Linux Unchained.pdf' }],
+    title: 'NDG Linux Unhatched',
+    issuer: 'Cisco',
+    assets: [{ label: 'PDF', type: 'pdf', file: '5 Cisco NetAcad - NDG Linux Unhatched.pdf' }],
   },
   {
     title: 'Google Fondamenti di Marketing Digitale',
@@ -93,8 +95,8 @@ export const certificateEntries: CertificateEntry[] = [
     credlyUrl: 'https://www.credly.com/badges/6559468a-3210-46af-ad7e-cee6ef23eea2/public_url',
   },
   {
-    title: 'Corso Crescere in digitale',
-    issuer: 'Unioncamere + Google',
+    title: 'Corso Crescere in Digitale',
+    issuer: 'ANPAL',
     assets: [{ label: 'PDF', type: 'pdf', file: '16 - certificato Corso Crescere in digitale.pdf' }],
   },
 ];
