@@ -102,7 +102,7 @@ const cvMarkdown = [
   `## ${t('cv.education')}`,
   ...cvContent.education.flatMap((item) => [
     '',
-    `- ${pick(item.siteTitle ?? item.title)} — ${pick(item.siteOrg ?? item.org)} (${pick(item.period)})`,
+    `- ${pick(item.title)} — ${pick(item.org)} (${item.period})`,
   ]),
   '',
   `## ${t('cv.certs')}`,

@@ -9,7 +9,7 @@ import textwrap
 from PIL import Image, ImageDraw
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.utils import ImageReader
+from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfgen import canvas
 
 
@@ -302,7 +302,7 @@ def draw_focus(c: canvas.Canvas, lang: str, x: float, y: float) -> float:
 
 
 def draw_experience(c: canvas.Canvas, lang: str, x: float, y: float) -> float:
-    panel_h = 270
+    panel_h = 250
     cy = section_box(c, tr(lang, "Esperienza", "Experience"), x, y, COL_W, panel_h)
     jobs = [
         (
@@ -313,8 +313,8 @@ def draw_experience(c: canvas.Canvas, lang: str, x: float, y: float) -> float:
         )
         for item in DATA["experience"]
     ]
-    row_heights = [50, 48, 36, 36, 36]
-    row_gap = 5
+    row_heights = [46, 44, 34, 34, 36]
+    row_gap = 3
     date_x = x + 12
     content_x = x + 69
     content_w = COL_W - 81
@@ -329,7 +329,7 @@ def draw_experience(c: canvas.Canvas, lang: str, x: float, y: float) -> float:
         draw_limited_lines(c, desc, content_x, desc_y, 58, 2, 6.15, 6.9, MUTED, "Helvetica")
         cy -= row_h
         if i < len(jobs) - 1:
-            divider_y = cy + 5
+            divider_y = cy + 7
             c.setStrokeColor(colors.HexColor("#e8edf5"))
             c.setLineWidth(0.32)
             c.line(content_x, divider_y, x + COL_W - 12, divider_y)
@@ -374,18 +374,21 @@ def draw_languages(c: canvas.Canvas, lang: str, x: float, y: float) -> float:
 
 
 def draw_education(c: canvas.Canvas, lang: str, x: float, y: float) -> float:
-    panel_h = 88
+    panel_h = 108
     cy = section_box(c, tr(lang, "Formazione", "Education"), x, y, COL_W, panel_h)
-    cy += 3.2
-    education = [
-        (item["period"], pick(item["title"], lang), pick(item["org"], lang))
-        for item in DATA["education"]
-    ]
-    for period, title, org in education:
-        text(c, period, x + 12, cy, 7.0, ACCENT, "Helvetica-Bold")
-        text(c, title, x + 70, cy, 8.0, TEXT, "Helvetica-Bold")
-        text(c, org, x + 70, cy - 8.4, 6.45, MUTED, "Helvetica")
-        cy -= 17.0
+    cy += 4
+    title_width = COL_W - 81
+    for item in DATA["education"]:
+        text(c, item["period"], x + 12, cy, 7.0, ACCENT, "Helvetica-Bold")
+        text(c, pick(item["type"], lang), x + 12, cy - 9, 6.8, MUTED)
+        title = pick(item["title"], lang)
+        if c.stringWidth(title, "Helvetica-Bold", 8) > title_width:
+            title = title.replace(", ", ",\n", 1)
+        for line in simpleSplit(title, "Helvetica-Bold", 8, title_width):
+            text(c, line, x + 69, cy, 8.0, TEXT, "Helvetica-Bold")
+            cy -= 9
+        text(c, pick(item["org"], lang), x + 69, cy, 6.8, MUTED)
+        cy -= 12
     return y - panel_h - 10
 
 

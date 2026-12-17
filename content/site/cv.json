@@ -197,13 +197,9 @@
         "it": "Corso",
         "en": "Course"
       },
-      "period": "2022 - 2023",
+      "period": "2022–2023",
       "title": "CyberSecurity",
       "org": {
-        "it": "Istituto Volta - Milano",
-        "en": "Istituto Volta - Milan"
-      },
-      "siteOrg": {
         "it": "Istituto Volta — Milano",
         "en": "Istituto Volta — Milan"
       }
@@ -213,27 +209,21 @@
         "it": "Laurea",
         "en": "Degree"
       },
-      "period": "2019 - 2022",
-      "title": {
-        "it": "Scienze della Comunicazione",
-        "en": "Communication Sciences"
-      },
-      "siteTitle": "Scienze della Comunicazione, Digital Entertainment and Marketing",
-      "org": "Universita eCampus",
-      "siteOrg": "Università eCampus — Novedrate (CO)"
+      "period": "2019–2022",
+      "title": "Scienze della Comunicazione, Digital Entertainment and Marketing",
+      "org": "Università eCampus — Novedrate (CO)"
     },
     {
       "type": {
         "it": "Diploma",
         "en": "Diploma"
       },
-      "period": "2014 - 2018",
+      "period": "2014–2018",
       "title": {
         "it": "Amministrazione, Finanza e Marketing",
         "en": "Administration, Finance and Marketing"
       },
-      "org": "IIS Gobetti Marchesini Casale Arduino",
-      "siteOrg": "IIS Gobetti Marchesini Casale Arduino — Torino"
+      "org": "IIS Gobetti Marchesini Casale Arduino — Torino"
     }
   ],
   "certifications": [

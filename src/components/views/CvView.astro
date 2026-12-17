@@ -25,8 +25,9 @@ const experience = cvContent.experience.map((item) => ({
 
 const education = cvContent.education.map((item) => ({
   type: pick(item.type),
-  title: pick(item.siteTitle ?? item.title),
-  org: pick(item.siteOrg ?? item.org),
+  period: item.period,
+  title: pick(item.title),
+  org: pick(item.org),
 }));
 
 const certs = cvContent.certifications
@@ -150,7 +151,10 @@ const logoFrameStyle = (_color: string) =>
     <div class="grid grid-cols-1 gap-3">
       {education.map((e) => (
         <div class="rounded-card border border-ink-600 bg-ink-800/40 p-5 transition-colors hover:border-accent/50">
-          <span class="kicker text-accent">{e.type}</span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 text-accent">
+            <span class="kicker">{e.type}</span>
+            <span class="font-mono text-xs">{e.period}</span>
+          </div>
           <p class="mt-2 font-medium leading-snug text-text">{e.title}</p>
           <p class="mt-1 text-sm text-muted">{e.org}</p>
         </div>
