@@ -47,11 +47,6 @@
   ],
   "redirects": [
     {
-      "source": "/certificati/5%20Cisco%20NetCAD%20-%20NDG%20Linux%20Unchained.pdf",
-      "destination": "/certificati/5%20Cisco%20NetAcad%20-%20NDG%20Linux%20Unhatched.pdf",
-      "permanent": true
-    },
-    {
       "source": "/category/:path*",
       "destination": "/writing",
       "permanent": true

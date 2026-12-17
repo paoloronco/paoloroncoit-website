@@ -62,8 +62,6 @@ test('Migration redirects and slash redirects retain query strings on the curren
   for (const [source, destination] of [
     ['/category', '/writing'], ['/category/security?q=1', '/writing?q=1'], ['/en/tag/cloud', '/en/writing'],
     ['/portfolio/project', '/projects'], ['/docs/cert.pdf', '/certificati/cert.pdf'],
-    ['/certificati/5%20Cisco%20NetCAD%20-%20NDG%20Linux%20Unchained.pdf',
-      '/certificati/5%20Cisco%20NetAcad%20-%20NDG%20Linux%20Unhatched.pdf'],
     ['/en/docs/cert.pdf', '/certificati/cert.pdf'], ['/en/docs', '/en/certifications'], ['/en/?q=1', '/en?q=1'],
   ]) {
     const response = await get(source, 'text/markdown');
