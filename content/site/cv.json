@@ -105,8 +105,8 @@
     {
       "title": "Cloud",
       "description": {
-        "it": "GCP, AWS, Azure e OCI. Gestione delle identità e degli accessi (IAM) e storage.",
-        "en": "GCP, AWS, Azure and OCI. Identity and access management (IAM) and storage."
+        "it": "GCP, AWS, Azure e OCI.",
+        "en": "GCP, AWS, Azure and OCI."
       }
     },
     {
