@@ -25,7 +25,9 @@ class TestCV(unittest.TestCase):
             with self.subTest(lang=lang):
                 path = PUBLIC / f"cv-{lang}.pdf"
                 pdf = PdfReader(path, strict=True)
-                self.assertEqual(len(pdf.pages), 2)
+                self.assertEqual(len(pdf.pages), 1)
+                self.assertAlmostEqual(float(pdf.pages[0].mediabox.width), 595.28, places=2)
+                self.assertAlmostEqual(float(pdf.pages[0].mediabox.height), 841.89, places=2)
                 root = pdf.root_object
                 self.assertEqual(root["/Lang"], lang)
                 self.assertTrue(root["/MarkInfo"]["/Marked"])
@@ -64,6 +66,8 @@ class TestCV(unittest.TestCase):
                     self.assertIn(f"{local(skill['title'])} {local(skill['description'])}", text)
                 for course in DATA["education"]:
                     self.assertIn(f"{local(course['org'])} · {course['period']}", text)
+                for language in DATA["languages"]:
+                    self.assertIn(f"{local(language['name'])} {local(language['level'])}", text)
 
                 links = [ref for page in pdf.pages for ref in page["/Annots"]]
                 self.assertEqual(len(links), 4 + len(DATA["certifications"]))

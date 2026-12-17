@@ -26,14 +26,15 @@ SITE = PROFILE["siteUrl"].rstrip("/")
 LINKEDIN = PROFILE["linkedinUrl"]
 
 W, H = A4
-M = 38
+M = 32
 RIGHT = W - M
 NAVY = colors.HexColor("#11151f")
 SKY = colors.HexColor("#b7d6ff")
 BLUE = colors.HexColor("#215bb4")
 TEXT = colors.HexColor("#182335")
 MUTED = colors.HexColor("#415069")
-BODY = 10.5
+BODY = 9.75
+LEADING = 12.5
 REGULAR, BOLD = "Vera", "VeraBold"
 # Both fonts ship with ReportLab. Embedded subsets include Unicode mappings.
 registerFont(TTFont(REGULAR, "Vera.ttf"))
@@ -105,25 +106,25 @@ class Resume:
         c = self.c
         with self.tags.decoration():
             c.setFillColor(NAVY)
-            c.rect(0, H - 192, W, 192, stroke=0, fill=1)
-            c.drawImage(ImageReader(str(make_photo())), RIGHT - 104, H - 117,
-                        width=104, height=104, mask="auto")
-        self.y = 40
+            c.rect(0, H - 153, W, 153, stroke=0, fill=1)
+            c.drawImage(ImageReader(str(make_photo())), RIGHT - 90, H - 97,
+                        width=90, height=90, mask="auto")
+        self.y = 31
         with self.tags.text("H1"):
-            self.write(PROFILE["name"], size=26, color=colors.white, font=BOLD)
-        self.y = 62
+            self.write(PROFILE["name"], size=23, color=colors.white, font=BOLD)
+        self.y = 48
         with self.tags.text():
-            self.write(self.local(PROFILE["role"]), size=12, color=SKY, font=BOLD)
-        self.y = 68
+            self.write(self.local(PROFILE["role"]), size=11, color=SKY, font=BOLD)
+        self.y = 54
         professional, personal = self.local(PROFILE["summary"]).split("\n\n")
-        self.paragraph(professional, RIGHT - 118, 14.5, colors.white)
+        self.paragraph(professional, RIGHT - 108, colors.white)
         # The second paragraph spans the full width below the portrait.
-        self.y = max(self.y + 8, 119)
-        self.paragraph(personal, RIGHT, 14.5, colors.white)
-        if self.y > 153:
+        self.y = max(self.y + 6, 97)
+        self.paragraph(personal, RIGHT, colors.white)
+        if self.y > 123:
             raise ValueError("CV summary too long for the header")
 
-        self.y = 171
+        self.y = 140
         with self.tags.group("P"):
             x = M
             for key, url in [("email", "mailto:" + PROFILE["email"]),
@@ -131,34 +132,39 @@ class Resume:
                 x = self.linked(PROFILE[key], url, x, SKY) + 15
             with self.tags.text("Span"):
                 self.write(self.local(PROFILE["location"]), x, color=colors.white)
-        self.y = 192
+        self.y = 153
 
-    def heading(self, it, en, skills_link=False):
-        self.y += 33
+    def heading(self, it, en, skills_link=False, inline=False):
+        self.y += 24 if inline else 22
         with self.tags.text("H2"):
-            end = self.write(tr(self.lang, it, en), size=15, font=BOLD, color=BLUE)
+            end = self.write(tr(self.lang, it, en), size=12.5, font=BOLD, color=BLUE)
+        if inline:
+            return end + 12
         if skills_link:
             with self.tags.group("P"):
                 self.linked(PROFILE["siteLabel"] + "/skills", SITE + "/skills/", end + 14)
-        self.y += 25
+        self.y += 17
 
     def subject(self, value):
         with self.tags.text("H3"):
-            self.write(value, size=11.5, font=BOLD)
+            return self.write(value, size=10, font=BOLD)
 
-    def paragraph(self, value, limit=RIGHT, leading=16, color=MUTED):
+    def paragraph(self, value, limit=RIGHT, color=MUTED):
         with self.tags.text():
             for line in simpleSplit(value, REGULAR, BODY, limit - M):
-                self.y += leading
+                self.y += LEADING
                 # Preserve word boundaries when a reader joins marked text runs.
                 self.write(line + " ", color=color, limit=limit + stringWidth(" ", REGULAR, BODY))
 
     def dated_entry(self, title, org, period, description=None):
         with self.tags.group("Div"):
-            self.subject(title)
-            self.y += 16
+            end = self.subject(title)
+            # Roles share a line with their employer. Longer degrees get a full line.
+            if not description:
+                self.y += LEADING
+                end = M
             with self.tags.text():
-                x = self.write(org)
+                x = self.write(("   " if description else "") + org, end)
                 self.write("  ·  " + period, x, color=BLUE)
             if description:
                 self.paragraph(description)
@@ -167,7 +173,7 @@ class Resume:
         self.heading("Esperienza professionale", "Professional experience")
         for i, job in enumerate(DATA["experience"]):
             if i:
-                self.y += 26
+                self.y += 18
             self.dated_entry(
                 self.local(job["role"]), self.local(job.get("pdfOrg", job["org"])),
                 self.local(job["period"]), self.local(job["description"]),
@@ -177,7 +183,7 @@ class Resume:
         self.heading("Competenze tecniche", "Technical skills", skills_link=True)
         for i, skill in enumerate(DATA["skills"]):
             if i:
-                self.y += 24
+                self.y += 16
             with self.tags.group("Div"):
                 self.subject(self.local(skill["title"]))
                 self.paragraph(self.local(skill["description"]))
@@ -186,7 +192,7 @@ class Resume:
         self.heading("Formazione", "Education")
         for i, item in enumerate(DATA["education"]):
             if i:
-                self.y += 28
+                self.y += 16
             kind, title = self.local(item["type"]), self.local(item["title"])
             if self.lang == "en":
                 label = f"{title} {kind}" if kind == "Course" else f"{kind} in {title}"
@@ -195,9 +201,8 @@ class Resume:
             self.dated_entry(label, self.local(item["org"]), item["period"])
 
     def languages(self):
-        self.heading("Lingue", "Languages")
+        x = self.heading("Lingue", "Languages", inline=True)
         with self.tags.text():
-            x = M
             for item in DATA["languages"]:
                 x = self.write(self.local(item["name"]), x, font=BOLD)
                 x = self.write("  " + self.local(item["level"]) + " ", x, color=MUTED) + 18
@@ -209,25 +214,27 @@ class Resume:
             by_provider.setdefault(cert["provider"], []).append(cert)
         for i, (provider, items) in enumerate(by_provider.items()):
             if i:
-                self.y += 25
+                self.y += 13.5
             with self.tags.group("Div"):
-                self.subject(provider)
-                with self.tags.group("L"):
-                    for cert in items:
-                        self.y += 17
+                first_title = self.subject(provider) + 8
+                x = first_title
+                with self.tags.group("P"):
+                    for j, cert in enumerate(items):
                         title = self.local(cert["name"])
-                        with self.tags.group("LI"), self.tags.group("LBody"):
-                            self.linked(title, cert_pdf_url(cert["file"]), M)
+                        if j:
+                            separator = "  ·  "
+                            if x + stringWidth(separator + title, REGULAR, BODY) > RIGHT:
+                                self.y += LEADING
+                                x = first_title
+                            else:
+                                with self.tags.text("Span"):
+                                    x = self.write(separator, x, color=MUTED)
+                        x = self.linked(title, cert_pdf_url(cert["file"]), x)
 
     def render(self):
         with self.tags.group("Document"):
             self.header()
-            for section in (self.experience, self.skills, self.languages):
-                with self.tags.group("Sect"):
-                    section()
-            self.tags.next_page()
-            self.y = 13
-            for section in (self.education, self.certifications):
+            for section in (self.experience, self.skills, self.education, self.languages, self.certifications):
                 with self.tags.group("Sect"):
                     section()
         self.tags.finish()
