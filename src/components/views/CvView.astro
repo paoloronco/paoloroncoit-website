@@ -48,7 +48,7 @@ const logoFrameStyle = (_color: string) =>
   'box-shadow:0 0 0 1px color-mix(in oklab, var(--color-ink-500) 58%, transparent);';
 ---
 <Base title="CV" description={t('cv.skillsCardDesc')} path="/cv">
-  <section class="mx-auto max-w-3xl px-5 pt-16 pb-16">
+  <section class="mx-auto max-w-3xl overflow-x-clip px-5 pt-16 pb-16">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <CmdPath cmd="cat" arg="resume.md" />
