@@ -149,35 +149,28 @@ class Resume:
         with self.tags.text("H3"):
             return self.write(value, size=10, font=BOLD)
 
-    def paragraph(self, value, limit=RIGHT, color=MUTED):
+    def paragraph(self, value, limit=RIGHT, color=MUTED, x=M):
         with self.tags.text():
-            for line in simpleSplit(value, REGULAR, BODY, limit - M):
+            for line in simpleSplit(value, REGULAR, BODY, limit - x):
                 self.y += LEADING
                 # Preserve word boundaries when a reader joins marked text runs.
-                self.write(line + " ", color=color, limit=limit + stringWidth(" ", REGULAR, BODY))
-
-    def dated_entry(self, title, org, period, description=None):
-        with self.tags.group("Div"):
-            end = self.subject(title)
-            # Roles share a line with their employer. Longer degrees get a full line.
-            if not description:
-                self.y += LEADING
-                end = M
-            with self.tags.text():
-                x = self.write(("   " if description else "") + org, end)
-                self.write("  ·  " + period, x, color=BLUE)
-            if description:
-                self.paragraph(description)
+                self.write(line + " ", x, color=color, limit=limit + stringWidth(" ", REGULAR, BODY))
 
     def experience(self):
         self.heading("Esperienza professionale", "Professional experience")
-        for i, job in enumerate(DATA["experience"]):
+        jobs = DATA["experience"]
+        # A hanging indent keeps each description aligned beneath its role.
+        role_x = M + max(stringWidth(self.local(job["period"]), REGULAR, BODY) for job in jobs) + 12
+        for i, job in enumerate(jobs):
             if i:
                 self.y += 18
-            self.dated_entry(
-                self.local(job["role"]), self.local(job.get("pdfOrg", job["org"])),
-                self.local(job["period"]), self.local(job["description"]),
-            )
+            with self.tags.group("Div"):
+                with self.tags.text("H3"):
+                    self.write(self.local(job["period"]) + "  ", color=BLUE)
+                    end = self.write(self.local(job["role"]), role_x, size=10, font=BOLD)
+                with self.tags.text():
+                    self.write(" · " + self.local(job.get("pdfOrg", job["org"])), end)
+                self.paragraph(self.local(job["description"]), x=role_x)
 
     def skills(self):
         self.heading("Competenze tecniche", "Technical skills", skills_link=True)
@@ -198,7 +191,12 @@ class Resume:
                 label = f"{title} {kind}" if kind == "Course" else f"{kind} in {title}"
             else:
                 label = f"{kind} di {title}" if kind == "Corso" else f"{kind} in {title}"
-            self.dated_entry(label, self.local(item["org"]), item["period"])
+            with self.tags.group("Div"):
+                self.subject(label)
+                self.y += LEADING
+                with self.tags.text():
+                    end = self.write(self.local(item["org"]))
+                    self.write("  ·  " + item["period"], end, color=BLUE)
 
     def languages(self):
         x = self.heading("Lingue", "Languages", inline=True)

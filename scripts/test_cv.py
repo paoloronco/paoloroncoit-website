@@ -61,7 +61,7 @@ class TestCV(unittest.TestCase):
                 for job in DATA["experience"]:
                     org = local(job.get("pdfOrg", job["org"]))
                     date = local(job["period"])
-                    self.assertIn(f"{local(job['role'])} {org} · {date} {local(job['description'])}", text)
+                    self.assertIn(f"{date} {local(job['role'])} · {org} {local(job['description'])}", text)
                 for skill in DATA["skills"]:
                     self.assertIn(f"{local(skill['title'])} {local(skill['description'])}", text)
                 for course in DATA["education"]:
