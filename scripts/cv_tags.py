@@ -1,4 +1,4 @@
-"""Logical structure for the one-page ReportLab CV, in drawing order."""
+"""Logical structure for the ReportLab CV, in drawing order across pages."""
 
 from contextlib import contextmanager
 
@@ -12,8 +12,9 @@ class CVTags:
         self.page = self.doc.thisPageRef()
         self.root = PDFDictionary({"Type": PDFName("StructTreeRoot"), "K": PDFArray([])})
         self.parent = self.root
-        self.content = []
-        self.links = []
+        # Pages and annotations share the same parent-tree key space.
+        self.content = PDFArray([])
+        self.parents = [self.content]
         self.doc.Catalog.StructTreeRoot = self.root
         self.doc.Catalog.MarkInfo = PDFDictionary({"Marked": PDFtrue})
 
@@ -21,9 +22,11 @@ class CVTags:
     def group(self, role):
         parent = self.parent
         node = PDFDictionary({
-            "Type": PDFName("StructElem"), "S": PDFName(role), "Pg": self.page,
+            "Type": PDFName("StructElem"), "S": PDFName(role),
             "P": self.doc.Reference(parent), "K": PDFArray([]),
         })
+        if role != "Document":
+            node["Pg"] = self.page
         parent["K"].sequence.append(self.doc.Reference(node))
         self.parent = node
         try:
@@ -34,8 +37,8 @@ class CVTags:
     @contextmanager
     def text(self, role="P"):
         with self.group(role) as node:
-            mcid = len(self.content)
-            self.content.append(self.doc.Reference(node))
+            mcid = len(self.content.sequence)
+            self.content.sequence.append(self.doc.Reference(node))
             node["K"].sequence.append(mcid)
             self.canvas.addLiteral(f"/{role} <</MCID {mcid}>> BDC")
             yield
@@ -52,22 +55,28 @@ class CVTags:
         with self.text("Link"):
             yield
             # A Link owns both its visible text and the clickable annotation.
-            self.links.append(self.doc.Reference(self.parent))
-            self.canvas.linkURL(url, rect, StructParent=len(self.links), Contents=PDFString(label))
+            self.canvas.linkURL(url, rect, StructParent=len(self.parents), Contents=PDFString(label))
+            self.parents.append(self.doc.Reference(self.parent))
             self.parent["K"].sequence.append(PDFDictionary({
                 "Type": PDFName("OBJR"), "Obj": self.canvas._annotationrefs[-1], "Pg": self.page,
             }))
 
-    def finish(self):
-        # Parent tree key 0 maps page MCIDs. Keys 1..n map link annotations.
-        nums = [0, PDFArray(self.content)]
-        for key, link in enumerate(self.links, 1):
-            nums.extend([key, link])
-        self.root["ParentTree"] = self.doc.Reference(PDFDictionary({"Nums": PDFArray(nums)}))
-        self.root["ParentTreeNextKey"] = len(self.links) + 1
+    def _end_page(self):
         self.canvas.showPage()
-        page = self.doc.Pages.pages[0]
+        page = self.doc.Pages.pages[-1]
         # ReportLab only serializes fields listed on the page object.
         page.__NoDefault__ = [*page.__NoDefault__, "StructParents", "Tabs"]
-        page.StructParents = 0
+        page.StructParents = self.parents.index(self.content)
         page.Tabs = PDFName("S")
+
+    def next_page(self):
+        self._end_page()
+        self.page = self.doc.thisPageRef()
+        self.content = PDFArray([])
+        self.parents.append(self.content)
+
+    def finish(self):
+        self._end_page()
+        nums = [item for pair in enumerate(self.parents) for item in pair]
+        self.root["ParentTree"] = self.doc.Reference(PDFDictionary({"Nums": PDFArray(nums)}))
+        self.root["ParentTreeNextKey"] = len(self.parents)

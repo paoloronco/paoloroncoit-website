@@ -94,7 +94,7 @@ const cvMarkdown = [
   `## ${t('cv.experience')}`,
   ...cvContent.experience.flatMap((item) => [
     '',
-    `### ${pick(item.role)} — ${pick(item.org)}`,
+    `### ${pick(item.role)} · ${pick(item.org)}`,
     `${pick(item.period)}${pick(item.sub) ? ` · ${pick(item.sub)}` : ''}`,
     pick(item.description),
   ]),
@@ -102,11 +102,11 @@ const cvMarkdown = [
   `## ${t('cv.education')}`,
   ...cvContent.education.flatMap((item) => [
     '',
-    `- ${pick(item.title)} — ${pick(item.org)} (${item.period})`,
+    `- ${pick(item.title)} · ${pick(item.org)} (${item.period})`,
   ]),
   '',
   `## ${t('cv.certs')}`,
-  ...cvContent.certifications.map((cert) => `- ${pick(cert.siteName ?? cert.name)} — ${cert.provider}`),
+  ...cvContent.certifications.map((cert) => `- ${pick(cert.siteName ?? cert.name)} · ${cert.provider}`),
   '',
   `## ${t('cv.languages')}`,
   ...cvContent.languages.map((item) => `- ${pick(item.name)}: ${pick(item.level)}`),

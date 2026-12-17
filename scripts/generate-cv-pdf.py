@@ -20,21 +20,20 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 TMP = ROOT / "tmp" / "pdfs"
 PHOTO = PUBLIC / "paolo.png"
-LOGOS = PUBLIC / "logos"
 DATA = json.loads((ROOT / "content" / "site" / "cv.json").read_text(encoding="utf-8"))
 PROFILE = DATA["profile"]
 SITE = PROFILE["siteUrl"].rstrip("/")
 LINKEDIN = PROFILE["linkedinUrl"]
 
 W, H = A4
-M = 30
+M = 38
 RIGHT = W - M
 NAVY = colors.HexColor("#11151f")
 SKY = colors.HexColor("#b7d6ff")
 BLUE = colors.HexColor("#215bb4")
 TEXT = colors.HexColor("#182335")
 MUTED = colors.HexColor("#415069")
-BODY = 9.5
+BODY = 10.5
 REGULAR, BOLD = "Vera", "VeraBold"
 # Both fonts ship with ReportLab. Embedded subsets include Unicode mappings.
 registerFont(TTFont(REGULAR, "Vera.ttf"))
@@ -72,79 +71,12 @@ def make_photo() -> Path:
     return target
 
 
-def muted_logo(path: Path) -> Path:
-    TMP.mkdir(parents=True, exist_ok=True)
-    target = TMP / f"muted-{path.stem}.png"
-    if target.exists() and target.stat().st_mtime >= path.stat().st_mtime:
-        return target
-
-    img = Image.open(path).convert("RGBA")
-    alpha = img.getchannel("A")
-    rgb = img.convert("RGB")
-    src = rgb.load()
-    if alpha.getextrema() == (255, 255):
-        alpha = Image.new("L", img.size, 0)
-        dst = alpha.load()
-        for yy in range(img.height):
-            for xx in range(img.width):
-                r, g, b = src[xx, yy]
-                distance_from_white = max(0, 255 - min(r, g, b))
-                dst[xx, yy] = 0 if distance_from_white < 18 else min(150, int(distance_from_white * 0.62))
-    else:
-        src_alpha = alpha.load()
-        alpha = Image.new("L", img.size, 0)
-        dst = alpha.load()
-        for yy in range(img.height):
-            for xx in range(img.width):
-                r, g, b = src[xx, yy]
-                if r > 238 and g > 238 and b > 238:
-                    dst[xx, yy] = 0
-                else:
-                    dst[xx, yy] = int(src_alpha[xx, yy] * 0.5)
-
-    out = Image.new("RGBA", img.size, (74, 84, 104, 0))
-    out.putalpha(alpha)
-    out.save(target)
-    return target
-
-
-def logo_path(provider: str) -> Path | None:
-    key = {
-        "CompTIA": "comptia",
-        "Google Cloud": "googlecloud",
-        "Google": "google",
-        "AWS": "aws",
-        "Splunk": "splunk",
-        "Cisco": "cisco",
-        "IBM": "ibm",
-        "Intel": "intel",
-        "EC-Council": "ec-council",
-    }.get(provider)
-    if not key:
-        return None
-    path = LOGOS / f"{key}.png"
-    return path if path.exists() else None
-
-
-def draw_logo(c: canvas.Canvas, provider: str, x: float, y: float, max_w: float, max_h: float) -> None:
-    path = logo_path(provider)
-    if not path:
-        return
-    logo = muted_logo(path)
-    with Image.open(logo) as img:
-        iw, ih = img.size
-    scale = min(max_w / iw, max_h / ih)
-    w = iw * scale
-    h = ih * scale
-    c.drawImage(ImageReader(str(logo)), x + (max_w - w) / 2, y + (max_h - h) / 2, width=w, height=h, mask="auto")
-
-
 def cert_pdf_url(file_name: str) -> str:
     return f"{SITE}/certificati/{quote(file_name)}"
 
 
 class Resume:
-    """One linear flow. Baselines are measured from the top of the A4 page."""
+    """Baselines are measured from the top of each A4 page."""
 
     def __init__(self, c: canvas.Canvas, lang: str):
         self.c = c
@@ -173,92 +105,90 @@ class Resume:
         c = self.c
         with self.tags.decoration():
             c.setFillColor(NAVY)
-            c.rect(0, H - 132, W, 132, stroke=0, fill=1)
-            c.setFillColor(colors.HexColor("#619eff"))
-            c.rect(M, H - 4, 105, 4, stroke=0, fill=1)
-            c.drawImage(ImageReader(str(make_photo())), RIGHT - 100, H - 108,
-                        width=100, height=100, mask="auto")
-        self.y = 34
+            c.rect(0, H - 177, W, 177, stroke=0, fill=1)
+            c.drawImage(ImageReader(str(make_photo())), RIGHT - 114, H - 136,
+                        width=114, height=114, mask="auto")
+        self.y = 44
         with self.tags.text("H1"):
-            self.write(PROFILE["name"], size=25, color=colors.white, font=BOLD)
-        self.y = 51
+            self.write(PROFILE["name"], size=26, color=colors.white, font=BOLD)
+        self.y = 66
         with self.tags.text():
-            self.write(self.local(PROFILE["role"]), size=11, color=SKY, font=BOLD)
-        self.y = 57
-        with self.tags.text():
-            lines = simpleSplit(self.local(PROFILE["summary"]), REGULAR, BODY, RIGHT - M - 110)
-            for line in lines:
-                self.y += 12
-                # Preserve word boundaries when a reader joins marked text runs.
-                self.write(line + " ", color=colors.white, limit=RIGHT - 106)
-        if self.y > 99:
+            self.write(self.local(PROFILE["role"]), size=12, color=SKY, font=BOLD)
+        self.y = 73
+        self.paragraph(self.local(PROFILE["summary"]), RIGHT - 128, 14.5, colors.white)
+        if self.y > 136:
             raise ValueError("CV summary too long for the header")
 
-        self.y = 117
+        self.y = 156
         with self.tags.group("P"):
             x = M
             for key, url in [("email", "mailto:" + PROFILE["email"]),
                              ("siteLabel", SITE), ("linkedinLabel", LINKEDIN)]:
-                x = self.linked(PROFILE[key], url, x, SKY) + 12
+                x = self.linked(PROFILE[key], url, x, SKY) + 15
             with self.tags.text("Span"):
                 self.write(self.local(PROFILE["location"]), x, color=colors.white)
-        self.y = 132
+        self.y = 177
 
     def heading(self, it, en, skills_link=False):
-        self.y += 21
+        self.y += 33
         with self.tags.text("H2"):
-            end = self.write(tr(self.lang, it, en).upper(), size=11, font=BOLD, color=BLUE)
+            end = self.write(tr(self.lang, it, en), size=15, font=BOLD, color=BLUE)
         if skills_link:
-            label = PROFILE["siteLabel"] + "/skills"
             with self.tags.group("P"):
-                end = self.linked(label, SITE + "/skills/", end + 10)
-        with self.tags.decoration():
-            self.c.setLineWidth(0.65)
-            self.c.setStrokeColor(colors.HexColor("#cfdbee"))
-            self.c.line(end + 12, H - self.y + 4, RIGHT, H - self.y + 4)
-        self.y += 17
+                self.linked(PROFILE["siteLabel"] + "/skills", SITE + "/skills/", end + 14)
+        self.y += 25
 
-    def dated_entry(self, title, detail, period, description):
+    def subject(self, value):
+        with self.tags.text("H3"):
+            self.write(value, size=11.5, font=BOLD)
+
+    def paragraph(self, value, limit=RIGHT, leading=16, color=MUTED):
+        with self.tags.text():
+            for line in simpleSplit(value, REGULAR, BODY, limit - M):
+                self.y += leading
+                # Preserve word boundaries when a reader joins marked text runs.
+                self.write(line + " ", color=color, limit=limit + stringWidth(" ", REGULAR, BODY))
+
+    def dated_entry(self, title, org, period, description=None):
         with self.tags.group("Div"):
-            with self.tags.text("H3"):
-                x = self.write(title, size=10, font=BOLD)
-                x = self.write("  —  " + detail, x)
+            self.subject(title)
+            self.y += 16
             with self.tags.text():
+                x = self.write(org)
                 self.write("  ·  " + period, x, color=BLUE)
-            self.y += 12
-            with self.tags.text():
-                self.write(description, color=MUTED)
+            if description:
+                self.paragraph(description)
 
     def experience(self):
         self.heading("Esperienza professionale", "Professional experience")
         for i, job in enumerate(DATA["experience"]):
             if i:
-                self.y += 18
+                self.y += 27
             self.dated_entry(
                 self.local(job["role"]), self.local(job.get("pdfOrg", job["org"])),
-                self.local(job.get("pdfPeriod", job["period"])), self.local(job["description"]),
+                self.local(job["period"]), self.local(job["description"]),
             )
 
     def skills(self):
         self.heading("Competenze tecniche", "Technical skills", skills_link=True)
-        rows = [(item["title"], self.local(item["description"])) for item in DATA["focus"]]
-        for group in DATA["skills"]:
-            tools = [tool for row in group["rows"] for tool in row]
-            rows.append((group["name"], ", ".join(tools)))
-        for i, (label, detail) in enumerate(rows):
+        for i, skill in enumerate(DATA["skills"]):
             if i:
-                self.y += 12.5
-            with self.tags.text():
-                x = self.write(label, font=BOLD)
-                self.write("  —  " + detail, x, color=MUTED)
+                self.y += 24
+            with self.tags.group("Div"):
+                self.subject(self.local(skill["title"]))
+                self.paragraph(self.local(skill["description"]))
 
     def education(self):
         self.heading("Formazione", "Education")
         for i, item in enumerate(DATA["education"]):
             if i:
-                self.y += 15
-            self.dated_entry(self.local(item["type"]), self.local(item["title"]),
-                             item["period"], self.local(item["org"]))
+                self.y += 28
+            kind, title = self.local(item["type"]), self.local(item["title"])
+            if self.lang == "en":
+                label = f"{title} {kind}" if kind == "Course" else f"{kind} in {title}"
+            else:
+                label = f"{kind} di {title}" if kind == "Corso" else f"{kind} in {title}"
+            self.dated_entry(label, self.local(item["org"]), item["period"])
 
     def languages(self):
         self.heading("Lingue", "Languages")
@@ -266,31 +196,34 @@ class Resume:
             x = M
             for item in DATA["languages"]:
                 x = self.write(self.local(item["name"]), x, font=BOLD)
-                x = self.write("  —  " + self.local(item["level"]) + " ", x, color=MUTED) + 10
+                x = self.write("  " + self.local(item["level"]) + " ", x, color=MUTED) + 18
 
     def certifications(self):
-        self.heading("Certificazioni e formazione", "Certifications and training")
-        with self.tags.group("L"):
-            for i, item in enumerate(DATA["certifications"]):
-                if i:
-                    self.y += 12
-                provider = item["provider"]
-                title = self.local(item["name"])
-                with self.tags.decoration():
-                    if i % 2 == 0:
-                        self.c.setFillColor(colors.HexColor("#f3f6fb"))
-                        self.c.rect(M - 5, H - self.y - 2.5, RIGHT - M + 10, 12, stroke=0, fill=1)
-                    draw_logo(self.c, provider, RIGHT - 44, H - self.y - 1, 44, 9)
-                rect = (M, H - self.y - 2.5, RIGHT, H - self.y + 9.5)
-                with self.tags.group("LI"), self.tags.group("LBody"):
-                    with self.tags.link(cert_pdf_url(item["file"]), rect, f"{provider} — {title}"):
-                        x = self.write(provider, font=BOLD)
-                        self.write("  —  " + title, x, limit=RIGHT - 50)
+        self.heading("Certificazioni e corsi", "Certifications and training")
+        by_provider = {}
+        for cert in DATA["certifications"]:
+            by_provider.setdefault(cert["provider"], []).append(cert)
+        for i, (provider, items) in enumerate(by_provider.items()):
+            if i:
+                self.y += 25
+            with self.tags.group("Div"):
+                self.subject(provider)
+                with self.tags.group("L"):
+                    for cert in items:
+                        self.y += 17
+                        title = self.local(cert["name"])
+                        with self.tags.group("LI"), self.tags.group("LBody"):
+                            self.linked(title, cert_pdf_url(cert["file"]), M)
 
     def render(self):
         with self.tags.group("Document"):
             self.header()
-            for section in (self.experience, self.skills, self.education, self.languages, self.certifications):
+            for section in (self.experience, self.skills, self.languages):
+                with self.tags.group("Sect"):
+                    section()
+            self.tags.next_page()
+            self.y = 13
+            for section in (self.education, self.certifications):
                 with self.tags.group("Sect"):
                     section()
         self.tags.finish()

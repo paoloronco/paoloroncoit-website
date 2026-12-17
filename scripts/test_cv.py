@@ -25,41 +25,49 @@ class TestCV(unittest.TestCase):
             with self.subTest(lang=lang):
                 path = PUBLIC / f"cv-{lang}.pdf"
                 pdf = PdfReader(path, strict=True)
-                self.assertEqual(len(pdf.pages), 1)
-                page = pdf.pages[0]
+                self.assertEqual(len(pdf.pages), 2)
                 root = pdf.root_object
                 self.assertEqual(root["/Lang"], lang)
                 self.assertTrue(root["/MarkInfo"]["/Marked"])
-                self.assertEqual(page["/Tabs"], "/S")
-                for font in page["/Resources"]["/Font"].values():
-                    self.assertIn("/ToUnicode", font.get_object())
-                    self.assertIn("/FontFile2", font.get_object()["/FontDescriptor"])
+                nums = root["/StructTreeRoot"]["/ParentTree"]["/Nums"]
+                parents = dict(zip(nums[::2], nums[1::2]))
+                for page in pdf.pages:
+                    self.assertEqual(page["/Tabs"], "/S")
+                    for font in page["/Resources"]["/Font"].values():
+                        self.assertIn("/ToUnicode", font.get_object())
+                        self.assertIn("/FontFile2", font.get_object()["/FontDescriptor"])
+                    for ref in parents[page["/StructParents"]]:
+                        self.assertEqual(ref.get_object()["/Pg"].indirect_reference, page.indirect_reference)
 
                 # Compare the tagged tree, the content stream and geometric extraction.
                 tree = subprocess.check_output(
                     ["pdfinfo", "-struct-text", "-enc", "UTF-8", str(path)], encoding="utf-8"
                 )
                 tagged = " ".join(re.findall(r'^\s*"(.*)"$', tree, re.MULTILINE)).split()
-                words = page.extract_text().split()
+                words = " ".join(page.extract_text() for page in pdf.pages).split()
                 self.assertEqual(words, tagged)
                 self.assertEqual(words, extract_text(path).split())
                 text = " ".join(words)
                 self.assertTrue(text.startswith(DATA["profile"]["name"]))
                 self.assertIn(DATA["profile"]["email"], text)
+                self.assertNotRegex(text, "[–—]")
+
                 def local(value):
                     return value[lang] if isinstance(value, dict) else value
 
                 for job in DATA["experience"]:
                     org = local(job.get("pdfOrg", job["org"]))
-                    date = local(job.get("pdfPeriod", job["period"]))
-                    self.assertIn(f"{local(job['role'])} — {org} · {date} {local(job['description'])}", text)
+                    date = local(job["period"])
+                    self.assertIn(f"{local(job['role'])} {org} · {date} {local(job['description'])}", text)
+                for skill in DATA["skills"]:
+                    self.assertIn(f"{local(skill['title'])} {local(skill['description'])}", text)
+                for course in DATA["education"]:
+                    self.assertIn(f"{local(course['org'])} · {course['period']}", text)
 
-                nums = root["/StructTreeRoot"]["/ParentTree"]["/Nums"]
-                parents = dict(zip(nums[::2], nums[1::2]))
-                self.assertIn(page["/StructParents"], parents)
-                self.assertEqual(len(page["/Annots"]), 4 + len(DATA["certifications"]))
-                certificates = []
-                for ref in page["/Annots"]:
+                links = [ref for page in pdf.pages for ref in page["/Annots"]]
+                self.assertEqual(len(links), 4 + len(DATA["certifications"]))
+                certificates = {}
+                for ref in links:
                     link = ref.get_object()
                     tag = parents[link["/StructParent"]].get_object()
                     self.assertEqual(tag["/S"], "/Link")
@@ -67,8 +75,8 @@ class TestCV(unittest.TestCase):
                     url = urlsplit(link["/A"]["/URI"])
                     self.assertIn(url.scheme, ("http", "https", "mailto"))
                     if url.path.startswith("/certificati/"):
-                        certificates.append(unquote(url.path.split("/")[-1]))
-                self.assertEqual(certificates, [item["file"] for item in DATA["certifications"]])
+                        certificates[unquote(url.path.split("/")[-1])] = link["/Contents"]
+                self.assertEqual(certificates, {item["file"]: local(item["name"]) for item in DATA["certifications"]})
 
 
 if __name__ == "__main__":

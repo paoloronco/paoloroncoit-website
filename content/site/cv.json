@@ -2,8 +2,8 @@
   "profile": {
     "name": "Paolo Ronco",
     "role": {
-      "it": "Cybersecurity Analyst - Deloitte",
-      "en": "Cybersecurity Analyst - Deloitte"
+      "it": "Cybersecurity Analyst  ·  Deloitte",
+      "en": "Cybersecurity Analyst  ·  Deloitte"
     },
     "summary": {
       "it": "Cybersecurity Analyst in Deloitte, nell'Enterprise Cloud & AI Security Team. Mi occupo di sicurezza cloud, infrastrutture e AI. Nel mio homelab progetto, sperimento e documento soluzioni di automazione, LLM e infrastrutture self-hosted.",
@@ -19,50 +19,16 @@
       "en": "Turin, Italy"
     }
   },
-  "focus": [
-    {
-      "title": "Cyber Security",
-      "description": {
-        "it": "Zero Trust, IAM, detection, vulnerability management.",
-        "en": "Zero Trust, IAM, detection, vulnerability management."
-      }
-    },
-    {
-      "title": "AI / LLM",
-      "description": {
-        "it": "RAG, agenti, LLM self-hosted e AI red teaming.",
-        "en": "RAG, agents, self-hosted LLMs and AI red teaming."
-      }
-    },
-    {
-      "title": "Automation",
-      "description": {
-        "it": "n8n, Make, GitHub Actions, workflow e API.",
-        "en": "n8n, Make, GitHub Actions, workflows and APIs."
-      }
-    },
-    {
-      "title": "Cloud & DevSecOps",
-      "description": {
-        "it": "GCP, AWS, Azure, OCI, container e CI/CD.",
-        "en": "GCP, AWS, Azure, OCI, containers and CI/CD."
-      }
-    }
-  ],
   "experience": [
     {
       "period": {
-        "it": "Nov 2024 — presente",
-        "en": "Nov 2024 — present"
-      },
-      "pdfPeriod": {
         "it": "Nov 2024 - presente",
         "en": "Nov 2024 - present"
       },
       "role": "Cybersecurity Analyst",
       "sub": "Enterprise Cloud & AI Security Team",
       "org": "Deloitte Consulting",
-      "pdfOrg": "Deloitte Consulting - Enterprise Cloud & AI Security Team",
+      "pdfOrg": "Deloitte Consulting, Enterprise Cloud & AI Security Team",
       "description": {
         "it": "Cloud security, threat management, hardening e supporto su GCP, AWS e Azure.",
         "en": "Cloud security, threat management, hardening and support on GCP, AWS and Azure."
@@ -70,21 +36,17 @@
     },
     {
       "period": {
-        "it": "Lug 2024 — Ott 2024",
-        "en": "Jul 2024 — Oct 2024"
-      },
-      "pdfPeriod": {
         "it": "Lug 2024 - Ott 2024",
         "en": "Jul 2024 - Oct 2024"
       },
       "role": "Junior System Administrator",
       "org": {
-        "it": "Dylog s.p.a. — Torino",
-        "en": "Dylog s.p.a. — Turin"
+        "it": "Dylog s.p.a., Torino",
+        "en": "Dylog s.p.a., Turin"
       },
       "pdfOrg": {
-        "it": "Dylog Italia S.p.A. - Torino",
-        "en": "Dylog Italia S.p.A. - Turin"
+        "it": "Dylog Italia S.p.A., Torino",
+        "en": "Dylog Italia S.p.A., Turin"
       },
       "description": {
         "it": "Migrazioni, configurazioni, supporto software, Windows Server e Active Directory.",
@@ -93,10 +55,6 @@
     },
     {
       "period": {
-        "it": "Gen 2018 — Feb 2018",
-        "en": "Jan 2018 — Feb 2018"
-      },
-      "pdfPeriod": {
         "it": "Gen 2018 - Feb 2018",
         "en": "Jan 2018 - Feb 2018"
       },
@@ -106,16 +64,12 @@
       },
       "org": "Comune di Grugliasco",
       "description": {
-        "it": "Supporto CED, assistenza utenti e attivita operative IT.",
+        "it": "Supporto CED, assistenza utenti e attività operative IT.",
         "en": "CED support, user assistance and IT operations."
       }
     },
     {
       "period": {
-        "it": "Gen 2018 — Feb 2018",
-        "en": "Jan 2018 — Feb 2018"
-      },
-      "pdfPeriod": {
         "it": "Gen 2018 - Feb 2018",
         "en": "Jan 2018 - Feb 2018"
       },
@@ -130,11 +84,10 @@
       }
     },
     {
-      "period": "Mar 2017 — Apr 2017",
-      "pdfPeriod": "Mar 2017 - Apr 2017",
+      "period": "Mar 2017 - Apr 2017",
       "role": "IT Services",
-      "org": "PerMicro s.p.a. — Gruppo BNP Paribas",
-      "pdfOrg": "PerMicro S.p.A. - Gruppo BNP Paribas",
+      "org": "PerMicro s.p.a., Gruppo BNP Paribas",
+      "pdfOrg": "PerMicro S.p.A., Gruppo BNP Paribas",
       "description": {
         "it": "Tirocinio curriculare, reti e supporto infrastrutturale.",
         "en": "Curricular internship, networking and infrastructure support."
@@ -143,20 +96,48 @@
   ],
   "skills": [
     {
-      "name": "Security",
-      "rows": [["CSPM", "CNAPP", "SIEM"], ["SOAR", "EDR/XDR", "GRC"]]
+      "title": "Cybersecurity",
+      "description": {
+        "it": "Zero Trust, detection e vulnerability management. CSPM, CNAPP, SIEM, SOAR, EDR/XDR e GRC.",
+        "en": "Zero Trust, detection, vulnerability management. CSPM, CNAPP, SIEM, SOAR, EDR/XDR, GRC."
+      }
     },
     {
-      "name": "Cloud",
-      "rows": [["GCP", "AWS", "Azure"], ["OCI", "IAM", "Storage"]]
+      "title": "Cloud",
+      "description": {
+        "it": "GCP, AWS, Azure e OCI. Gestione delle identità e degli accessi (IAM) e storage.",
+        "en": "GCP, AWS, Azure and OCI. Identity and access management (IAM) and storage."
+      }
     },
     {
-      "name": "Platform",
-      "rows": [["Docker", "Linux", "Proxmox"], ["GitHub", "CI/CD"]]
+      "title": {
+        "it": "Infrastrutture e DevSecOps",
+        "en": "Infrastructure and DevSecOps"
+      },
+      "description": {
+        "it": "Linux, Proxmox, container Docker, GitHub e pipeline CI/CD.",
+        "en": "Linux, Proxmox, Docker containers, GitHub and CI/CD pipelines."
+      }
     },
     {
-      "name": "AI Ops",
-      "rows": [["OpenAI API", "RAG"], ["Ollama", "MCP", "PromptFoo"]]
+      "title": {
+        "it": "Automazione",
+        "en": "Automation"
+      },
+      "description": {
+        "it": "Workflow e integrazioni API con n8n, Make e GitHub Actions.",
+        "en": "Workflows and API integrations with n8n, Make and GitHub Actions."
+      }
+    },
+    {
+      "title": {
+        "it": "AI e modelli linguistici",
+        "en": "AI and language models"
+      },
+      "description": {
+        "it": "AI Ops, agenti, RAG, LLM self-hosted e AI red teaming. OpenAI API, Ollama, MCP e PromptFoo.",
+        "en": "AI Ops, agents, RAG, self-hosted LLMs, AI red teaming. OpenAI API, Ollama, MCP, PromptFoo."
+      }
     }
   ],
   "languages": [
@@ -197,11 +178,11 @@
         "it": "Corso",
         "en": "Course"
       },
-      "period": "2022–2023",
+      "period": "2022 - 2023",
       "title": "CyberSecurity",
       "org": {
-        "it": "Istituto Volta — Milano",
-        "en": "Istituto Volta — Milan"
+        "it": "Istituto Volta, Milano",
+        "en": "Istituto Volta, Milan"
       }
     },
     {
@@ -209,21 +190,21 @@
         "it": "Laurea",
         "en": "Degree"
       },
-      "period": "2019–2022",
+      "period": "2019 - 2022",
       "title": "Scienze della Comunicazione, Digital Entertainment and Marketing",
-      "org": "Università eCampus — Novedrate (CO)"
+      "org": "Università eCampus, Novedrate (CO)"
     },
     {
       "type": {
         "it": "Diploma",
         "en": "Diploma"
       },
-      "period": "2014–2018",
+      "period": "2014 - 2018",
       "title": {
         "it": "Amministrazione, Finanza e Marketing",
         "en": "Administration, Finance and Marketing"
       },
-      "org": "IIS Gobetti Marchesini Casale Arduino — Torino"
+      "org": "IIS Gobetti Marchesini Casale Arduino, Torino"
     }
   ],
   "certifications": [
@@ -284,14 +265,14 @@
     {
       "provider": "Cisco",
       "name": "NetAcad - Get Connected",
-      "siteName": "Cisco NetAcad — Get Connected",
+      "siteName": "Cisco NetAcad · Get Connected",
       "file": "3 Cisco NetCAD - Get Connected 2022.pdf",
       "cvPageOrder": 10
     },
     {
       "provider": "Cisco",
       "name": "NetAcad - Introduction to CyberSecurity",
-      "siteName": "Cisco NetAcad — Introduction to CyberSecurity",
+      "siteName": "Cisco NetAcad · Introduction to CyberSecurity",
       "file": "4 Cisco NetCAD - Introduction to CyberSecurity 2022.pdf",
       "cvPageOrder": 11
     },
