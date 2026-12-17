@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from pdfminer.high_level import extract_text
+from pdfminer.high_level import extract_pages, extract_text
+from pdfminer.layout import LTFigure, LTTextBox
 from pypdf import PdfReader
 
 
@@ -19,6 +20,21 @@ DATA = json.loads((ROOT / "content/site/cv.json").read_text(encoding="utf-8"))
 class TestCV(unittest.TestCase):
     def test_default_language(self):
         self.assertEqual((PUBLIC / "cv.pdf").read_bytes(), (PUBLIC / "cv-it.pdf").read_bytes())
+
+    def test_profile_and_google_layout(self):
+        for lang in ("it", "en"):
+            with self.subTest(lang=lang):
+                page = next(extract_pages(PUBLIC / f"cv-{lang}.pdf"))
+                portrait = next(part for part in page if isinstance(part, LTFigure))
+                lines = [line for box in page if isinstance(box, LTTextBox) for line in box]
+                prototype = next(line for line in lines if "Amazon Bedrock" in line.get_text())
+                self.assertIn("n8n", prototype.get_text())
+                self.assertLess(prototype.x1, portrait.x0)
+
+                google = next(line for line in lines if "Technical Support Fundamentals" in line.get_text())
+                titles = [item["name"] for item in DATA["certifications"] if item["provider"] == "Google"]
+                for title in titles:
+                    self.assertIn(title[lang] if isinstance(title, dict) else title, google.get_text())
 
     def test_reading_order(self):
         for lang in ("it", "en"):

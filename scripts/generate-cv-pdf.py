@@ -104,11 +104,14 @@ class Resume:
 
     def header(self):
         c = self.c
+        height = 153 + LEADING
+        portrait = 96
+        text_right = RIGHT - portrait - 12
         with self.tags.decoration():
             c.setFillColor(NAVY)
-            c.rect(0, H - 153, W, 153, stroke=0, fill=1)
-            c.drawImage(ImageReader(str(make_photo())), RIGHT - 90, H - 97,
-                        width=90, height=90, mask="auto")
+            c.rect(0, H - height, W, height, stroke=0, fill=1)
+            c.drawImage(ImageReader(str(make_photo())), RIGHT - portrait, H - (height + portrait) / 2,
+                        width=portrait, height=portrait, mask="auto")
         self.y = 31
         with self.tags.text("H1"):
             self.write(PROFILE["name"], size=23, color=colors.white, font=BOLD)
@@ -117,14 +120,14 @@ class Resume:
             self.write(self.local(PROFILE["role"]), size=11, color=SKY, font=BOLD)
         self.y = 54
         professional, personal = self.local(PROFILE["summary"]).split("\n\n")
-        self.paragraph(professional, RIGHT - 108, colors.white)
-        # The second paragraph spans the full width below the portrait.
-        self.y = max(self.y + 6, 97)
-        self.paragraph(personal, RIGHT, colors.white)
-        if self.y > 123:
+        self.paragraph(professional, text_right, colors.white)
+        self.y += 6
+        # Start the prototype sentence on a fresh line in both languages.
+        self.paragraph(personal.replace(". ", ".\n", 1), text_right, colors.white)
+        if self.y > height - 30:
             raise ValueError("CV summary too long for the header")
 
-        self.y = 140
+        self.y = height - 13
         with self.tags.group("P"):
             x = M
             for key, url in [("email", "mailto:" + PROFILE["email"]),
@@ -132,7 +135,7 @@ class Resume:
                 x = self.linked(PROFILE[key], url, x, SKY) + 15
             with self.tags.text("Span"):
                 self.write(self.local(PROFILE["location"]), x, color=colors.white)
-        self.y = 153
+        self.y = height
 
     def heading(self, it, en, skills_link=False, inline=False):
         self.y += 24 if inline else 22
