@@ -28,11 +28,8 @@ LINKEDIN = PROFILE["linkedinUrl"]
 W, H = A4
 M = 32
 RIGHT = W - M
-NAVY = colors.HexColor("#11151f")
-SKY = colors.HexColor("#b7d6ff")
-BLUE = colors.HexColor("#215bb4")
-TEXT = colors.HexColor("#182335")
-MUTED = colors.HexColor("#415069")
+BLUE = colors.HexColor("#002451")
+TEXT = colors.black
 BODY = 9.75
 LEADING = 12.5
 REGULAR, BOLD = "Vera", "VeraBold"
@@ -60,15 +57,15 @@ def make_photo() -> Path:
     top = (src.height - side) // 2
     src = src.crop((left, top, left + side, top + side)).resize((520, 520), Image.LANCZOS)
 
-    mask = Image.new("L", src.size, 0)
+    mask = Image.new("L", src.size, 255)
     draw = ImageDraw.Draw(mask)
-    draw.ellipse((0, 0, src.width, src.height), fill=255)
+    draw.ellipse((0, 0, src.width, src.height), fill=0)
 
-    bg = Image.new("RGBA", src.size, (17, 21, 31, 255))
-    bg.alpha_composite(src)
-    bg.putalpha(mask)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    bg.save(target)
+    # Flatten the cutout on paper white before it reaches a printer driver.
+    photo = Image.new("RGB", src.size, "white")
+    photo.paste(src, mask=src.getchannel("A"))
+    photo.paste("white", mask=mask)
+    photo.save(target)
     return target
 
 
@@ -90,55 +87,49 @@ class Resume:
 
     def write(self, value, x=M, size=BODY, color=TEXT, font=REGULAR, limit=RIGHT):
         end = x + stringWidth(value, font, size)
-        if end > limit + 0.1 or self.y > H - 15:
+        if end > limit + 0.1 or self.y > H - M:
             raise ValueError(f"CV {self.lang}: text outside available space: {value}")
         self.c.setFont(font, size)
         self.c.setFillColor(color)
         self.c.drawString(x, H - self.y, value)
         return end
 
-    def linked(self, label, url, x, color=BLUE):
+    def linked(self, label, url, x):
         end = x + stringWidth(label, REGULAR, BODY)
         with self.tags.link(url, (x, H - self.y - 2, end, H - self.y + BODY), label):
-            return self.write(label, x, color=color)
+            return self.write(label, x, color=BLUE)
 
     def header(self):
         c = self.c
-        height = 153 + LEADING
         portrait = 96
         text_right = RIGHT - portrait - 12
         with self.tags.decoration():
-            c.setFillColor(NAVY)
-            c.rect(0, H - height, W, height, stroke=0, fill=1)
-            c.drawImage(ImageReader(str(make_photo())), RIGHT - portrait, H - (height + portrait) / 2,
-                        width=portrait, height=portrait, mask="auto")
-        self.y = 31
+            c.drawImage(ImageReader(str(make_photo())), RIGHT - portrait, H - 148,
+                        width=portrait, height=portrait)
+        self.y = 50
         with self.tags.text("H1"):
-            self.write(PROFILE["name"], size=23, color=colors.white, font=BOLD)
-        self.y = 48
+            self.write(PROFILE["name"], size=23, font=BOLD)
+        self.y += 17
         with self.tags.text():
-            self.write(self.local(PROFILE["role"]), size=11, color=SKY, font=BOLD)
-        self.y = 54
+            self.write(self.local(PROFILE["role"]), size=11, color=BLUE, font=BOLD)
+        self.y += 6
         professional, personal = self.local(PROFILE["summary"]).split("\n\n")
-        self.paragraph(professional, text_right, colors.white)
+        self.paragraph(professional, text_right)
         self.y += 6
         # Start the prototype sentence on a fresh line in both languages.
-        self.paragraph(personal.replace(". ", ".\n", 1), text_right, colors.white)
-        if self.y > height - 30:
-            raise ValueError("CV summary too long for the header")
+        self.paragraph(personal.replace(". ", ".\n", 1), text_right)
 
-        self.y = height - 13
+        self.y += 17
         with self.tags.group("P"):
             x = M
             for key, url in [("email", "mailto:" + PROFILE["email"]),
                              ("siteLabel", SITE), ("linkedinLabel", LINKEDIN)]:
-                x = self.linked(PROFILE[key], url, x, SKY) + 15
+                x = self.linked(PROFILE[key], url, x) + 15
             with self.tags.text("Span"):
-                self.write(self.local(PROFILE["location"]), x, color=colors.white)
-        self.y = height
+                self.write(self.local(PROFILE["location"]), x)
 
     def heading(self, it, en, skills_link=False, inline=False):
-        self.y += 24 if inline else 22
+        self.y += 23 if inline else 21
         with self.tags.text("H2"):
             end = self.write(tr(self.lang, it, en), size=12.5, font=BOLD, color=BLUE)
         if inline:
@@ -146,18 +137,18 @@ class Resume:
         if skills_link:
             with self.tags.group("P"):
                 self.linked(PROFILE["siteLabel"] + "/skills", SITE + "/skills/", end + 14)
-        self.y += 17
+        self.y += 16
 
     def subject(self, value):
         with self.tags.text("H3"):
             return self.write(value, size=10, font=BOLD)
 
-    def paragraph(self, value, limit=RIGHT, color=MUTED, x=M):
+    def paragraph(self, value, limit=RIGHT, x=M):
         with self.tags.text():
             for line in simpleSplit(value, REGULAR, BODY, limit - x):
                 self.y += LEADING
                 # Preserve word boundaries when a reader joins marked text runs.
-                self.write(line + " ", x, color=color, limit=limit + stringWidth(" ", REGULAR, BODY))
+                self.write(line + " ", x, limit=limit + stringWidth(" ", REGULAR, BODY))
 
     def experience(self):
         self.heading("Esperienza professionale", "Professional experience")
@@ -169,7 +160,7 @@ class Resume:
                 self.y += 18
             with self.tags.group("Div"):
                 with self.tags.text("H3"):
-                    self.write(self.local(job["period"]) + "  ", color=BLUE)
+                    self.write(self.local(job["period"]) + "  ")
                     end = self.write(self.local(job["role"]), role_x, size=10, font=BOLD)
                 with self.tags.text():
                     self.write(" · " + self.local(job.get("pdfOrg", job["org"])), end)
@@ -199,14 +190,14 @@ class Resume:
                 self.y += LEADING
                 with self.tags.text():
                     end = self.write(self.local(item["org"]))
-                    self.write("  ·  " + item["period"], end, color=BLUE)
+                    self.write("  ·  " + item["period"], end)
 
     def languages(self):
         x = self.heading("Lingue", "Languages", inline=True)
         with self.tags.text():
             for item in DATA["languages"]:
                 x = self.write(self.local(item["name"]), x, font=BOLD)
-                x = self.write("  " + self.local(item["level"]) + " ", x, color=MUTED) + 18
+                x = self.write("  " + self.local(item["level"]) + " ", x) + 18
 
     def certifications(self):
         self.heading("Certificazioni e corsi", "Certifications and training")
@@ -229,7 +220,7 @@ class Resume:
                                 x = first_title
                             else:
                                 with self.tags.text("Span"):
-                                    x = self.write(separator, x, color=MUTED)
+                                    x = self.write(separator, x)
                         x = self.linked(title, cert_pdf_url(cert["file"]), x)
 
     def render(self):

@@ -1,5 +1,6 @@
-"""Run python scripts/test_cv.py with pypdf, pdfminer.six and Poppler's pdfinfo."""
+"""Run python scripts/test_cv.py with pypdf, pdfminer.six, Pillow and Poppler."""
 
+import io
 import json
 import re
 import subprocess
@@ -9,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 from pdfminer.high_level import extract_pages, extract_text
 from pdfminer.layout import LTFigure, LTTextBox
+from PIL import Image, ImageChops
 from pypdf import PdfReader
 
 
@@ -20,6 +22,22 @@ DATA = json.loads((ROOT / "content/site/cv.json").read_text(encoding="utf-8"))
 class TestCV(unittest.TestCase):
     def test_default_language(self):
         self.assertEqual((PUBLIC / "cv.pdf").read_bytes(), (PUBLIC / "cv-it.pdf").read_bytes())
+
+    def test_print_margins(self):
+        dpi = 300
+        margin = round(10 * dpi / 25.4)  # Keep 10 mm of paper clear on every side.
+        for lang in ("it", "en"):
+            for mode in ("-gray", "-mono"):
+                with self.subTest(lang=lang, mode=mode):
+                    raster = subprocess.check_output([
+                        "pdftoppm", "-singlefile", "-r", str(dpi), mode,
+                        str(PUBLIC / f"cv-{lang}.pdf"),
+                    ])
+                    with Image.open(io.BytesIO(raster)) as page:
+                        bounds = ImageChops.invert(page.convert("L")).getbbox()
+                        self.assertIsNotNone(bounds)
+                        left, top, right, bottom = bounds
+                        self.assertGreaterEqual(min(left, top, page.width - right, page.height - bottom), margin)
 
     def test_profile_and_google_layout(self):
         for lang in ("it", "en"):
