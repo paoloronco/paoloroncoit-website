@@ -28,6 +28,7 @@ LINKEDIN = PROFILE["linkedinUrl"]
 W, H = A4
 M = 32
 RIGHT = W - M
+BACKGROUND = "#F9FAFB"
 BLUE = colors.HexColor("#002451")
 TEXT = colors.black
 BODY = 9.75
@@ -61,10 +62,10 @@ def make_photo() -> Path:
     draw = ImageDraw.Draw(mask)
     draw.ellipse((0, 0, src.width, src.height), fill=0)
 
-    # Flatten the cutout on paper white before it reaches a printer driver.
-    photo = Image.new("RGB", src.size, "white")
+    # Match the page behind the portrait, including in print.
+    photo = Image.new("RGB", src.size, BACKGROUND)
     photo.paste(src, mask=src.getchannel("A"))
-    photo.paste("white", mask=mask)
+    photo.paste(BACKGROUND, mask=mask)
     photo.save(target)
     return target
 
@@ -104,6 +105,8 @@ class Resume:
         portrait = 96
         text_right = RIGHT - portrait - 12
         with self.tags.decoration():
+            c.setFillColor(colors.HexColor(BACKGROUND))
+            c.rect(0, 0, W, H, stroke=0, fill=1)
             c.drawImage(ImageReader(str(make_photo())), RIGHT - portrait, H - 148,
                         width=portrait, height=portrait)
         self.y = 50
@@ -129,7 +132,7 @@ class Resume:
                 self.write(self.local(PROFILE["location"]), x)
 
     def heading(self, it, en, skills_link=False, inline=False):
-        self.y += 23 if inline else 21
+        self.y += 26 if inline else 25
         with self.tags.text("H2"):
             end = self.write(tr(self.lang, it, en), size=12.5, font=BOLD, color=BLUE)
         if inline:
@@ -137,23 +140,23 @@ class Resume:
         if skills_link:
             with self.tags.group("P"):
                 self.linked(PROFILE["siteLabel"] + "/skills", SITE + "/skills/", end + 14)
-        self.y += 16
+        self.y += 18
 
     def subject(self, value):
         with self.tags.text("H3"):
             return self.write(value, size=10, font=BOLD)
 
-    def paragraph(self, value, limit=RIGHT, x=M):
+    def paragraph(self, value, limit=RIGHT):
         with self.tags.text():
-            for line in simpleSplit(value, REGULAR, BODY, limit - x):
+            for line in simpleSplit(value, REGULAR, BODY, limit - M):
                 self.y += LEADING
                 # Preserve word boundaries when a reader joins marked text runs.
-                self.write(line + " ", x, limit=limit + stringWidth(" ", REGULAR, BODY))
+                self.write(line + " ", limit=limit + stringWidth(" ", REGULAR, BODY))
 
     def experience(self):
         self.heading("Esperienza professionale", "Professional experience")
         jobs = DATA["experience"]
-        # A hanging indent keeps each description aligned beneath its role.
+        # Align all roles after the widest date range.
         role_x = M + max(stringWidth(self.local(job["period"]), REGULAR, BODY) for job in jobs) + 12
         for i, job in enumerate(jobs):
             if i:
@@ -164,13 +167,12 @@ class Resume:
                     end = self.write(self.local(job["role"]), role_x, size=10, font=BOLD)
                 with self.tags.text():
                     self.write(" · " + self.local(job.get("pdfOrg", job["org"])), end)
-                self.paragraph(self.local(job["description"]), x=role_x)
 
     def skills(self):
         self.heading("Competenze tecniche", "Technical skills", skills_link=True)
         for i, skill in enumerate(DATA["skills"]):
             if i:
-                self.y += 16
+                self.y += 18
             with self.tags.group("Div"):
                 self.subject(self.local(skill["title"]))
                 self.paragraph(self.local(skill["description"]))
@@ -179,7 +181,7 @@ class Resume:
         self.heading("Formazione", "Education")
         for i, item in enumerate(DATA["education"]):
             if i:
-                self.y += 16
+                self.y += 18
             kind, title = self.local(item["type"]), self.local(item["title"])
             if self.lang == "en":
                 label = f"{title} {kind}" if kind == "Course" else f"{kind} in {title}"
@@ -206,7 +208,7 @@ class Resume:
             by_provider.setdefault(cert["provider"], []).append(cert)
         for i, (provider, items) in enumerate(by_provider.items()):
             if i:
-                self.y += 13.5
+                self.y += 15.5
             with self.tags.group("Div"):
                 first_title = self.subject(provider) + 8
                 x = first_title

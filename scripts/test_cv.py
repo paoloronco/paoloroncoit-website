@@ -5,12 +5,13 @@ import json
 import re
 import subprocess
 import unittest
+from math import ceil
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from pdfminer.high_level import extract_pages, extract_text
 from pdfminer.layout import LTFigure, LTTextBox
-from PIL import Image, ImageChops
+from PIL import Image
 from pypdf import PdfReader
 
 
@@ -25,19 +26,28 @@ class TestCV(unittest.TestCase):
 
     def test_print_margins(self):
         dpi = 300
-        margin = round(10 * dpi / 25.4)  # Keep 10 mm of paper clear on every side.
+        block = 16
+        margin = ceil(10 * dpi / 25.4 / block)  # Keep content 10 mm from the edges.
         for lang in ("it", "en"):
+            path = PUBLIC / f"cv-{lang}.pdf"
+            color = subprocess.check_output(["pdftoppm", "-singlefile", "-r", "72", str(path)])
+            with Image.open(io.BytesIO(color)) as page:
+                self.assertEqual(page.getpixel((10, 10)), (249, 250, 251))
             for mode in ("-gray", "-mono"):
                 with self.subTest(lang=lang, mode=mode):
                     raster = subprocess.check_output([
                         "pdftoppm", "-singlefile", "-r", str(dpi), mode,
-                        str(PUBLIC / f"cv-{lang}.pdf"),
+                        str(path),
                     ])
                     with Image.open(io.BytesIO(raster)) as page:
-                        bounds = ImageChops.invert(page.convert("L")).getbbox()
+                        # Average out monochrome dithering of the light page background.
+                        size = (page.width // block, page.height // block)
+                        gray = page.convert("L").resize(size, Image.Resampling.BOX)
+                        ink = gray.point(lambda level: 255 if level < 220 else 0)
+                        bounds = ink.getbbox()
                         self.assertIsNotNone(bounds)
                         left, top, right, bottom = bounds
-                        self.assertGreaterEqual(min(left, top, page.width - right, page.height - bottom), margin)
+                        self.assertGreaterEqual(min(left, top, ink.width - right, ink.height - bottom), margin)
 
     def test_profile_and_google_layout(self):
         for lang in ("it", "en"):
@@ -95,7 +105,8 @@ class TestCV(unittest.TestCase):
                 for job in DATA["experience"]:
                     org = local(job.get("pdfOrg", job["org"]))
                     date = local(job["period"])
-                    self.assertIn(f"{date} {local(job['role'])} · {org} {local(job['description'])}", text)
+                    self.assertIn(f"{date} {local(job['role'])} · {org}", text)
+                    self.assertNotIn(local(job["description"]), text)
                 for skill in DATA["skills"]:
                     self.assertIn(f"{local(skill['title'])} {local(skill['description'])}", text)
                 for course in DATA["education"]:
