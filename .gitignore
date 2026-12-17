@@ -5,6 +5,7 @@ tmp/
 
 # deps
 node_modules/
+__pycache__/
 
 # env / secrets
 .env
