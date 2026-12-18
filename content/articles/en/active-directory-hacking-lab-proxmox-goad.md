@@ -44,8 +44,6 @@ Deployment involved troubleshooting Python dependencies, WinRM configuration, Pa
 
 | Operation | Result |
 | --- | --- |
-| Windows Server template creation | 14 minutes and 38 seconds |
-| GOAD-Light provisioning | 1 hour, 2 minutes and 36 seconds |
 | Windows servers deployed | 3 |
 | Active Directory domains | 2 |
 | Ansible errors in the final deployment | 0 |
