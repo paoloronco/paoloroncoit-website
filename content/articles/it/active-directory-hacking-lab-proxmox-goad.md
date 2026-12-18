@@ -44,8 +44,6 @@ Il deployment ha richiesto diverse attività di troubleshooting, principalmente 
 
 | Operazione | Risultato |
 | --- | --- |
-| Creazione template Windows Server | 14 minuti e 38 secondi |
-| Provisioning GOAD-Light | 1 ora, 2 minuti e 36 secondi |
 | Windows Server distribuiti | 3 |
 | Domini Active Directory | 2 |
 | Errori Ansible nel deployment finale | 0 |
