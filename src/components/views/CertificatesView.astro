@@ -2,24 +2,14 @@
 import Base from '@/layouts/Base.astro';
 import CmdPath from '@/components/CmdPath.astro';
 import { certificateEntries, type CertificateAsset } from '@content/site/certificate-assets';
-import { resolveCert, type ResolvedCert } from '@content/site/certifications';
+import { resolveCert } from '@content/site/certifications';
 import { getLangFromUrl, useTranslations, localizePath } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
-const en = lang === 'en';
 const t = useTranslations(lang);
+const pagePath = lang === 'en' ? '/certifications' : '/certificati';
 
-const pageTitle = t('cert.title');
-const pagePath = en ? '/certifications' : '/certificati';
-const subtitle = t('cert.subtitle');
-const searchLabel = t('cert.searchLabel');
-const searchPlaceholder = t('cert.searchPlaceholder');
-const allLabel = t('cert.all');
-const emptyTitle = t('cert.emptyTitle');
-const emptyText = t('cert.emptyText');
-
-const fileUrl = (file: string) => `/certificati/${encodeURIComponent(file)}`;
-const assetHref = (asset: CertificateAsset) => asset.url ?? (asset.file ? fileUrl(asset.file) : '#');
+const assetHref = (asset: CertificateAsset) => asset.url ?? (asset.file ? `/certificati/${encodeURIComponent(asset.file)}` : '#');
 const assetVerb = (asset: CertificateAsset) => {
   if (asset.type === 'pdf') return t('cert.viewPdf');
   if (asset.type === 'web') return t('cert.openBadge');
@@ -31,281 +21,285 @@ const assetTypeLabel = (type: CertificateAsset['type']) => {
   return t('cert.text');
 };
 
-type ResolvedEntry = {
-  title: string;
-  cert: ResolvedCert;
-  assets: CertificateAsset[];
-  credlyUrl?: string;
-  search: string;
-  assetTypes: CertificateAsset['type'][];
-};
-
-const entries: ResolvedEntry[] = certificateEntries.map((entry) => {
+const entries = certificateEntries.map((entry) => {
   const cert = resolveCert(entry.title, entry.issuer);
-  const assets = entry.assets.filter((asset) => asset.type !== 'image');
-  const assetTypes = [
-    ...new Set([
-      ...assets.map((asset) => asset.type),
-      ...(entry.credlyUrl ? (['web'] satisfies CertificateAsset['type'][]) : []),
-    ]),
-  ];
+  const assets = entry.assets.filter(asset => asset.type !== 'image');
+  const types = new Set(assets.map(asset => asset.type));
+  if (entry.credlyUrl) types.add('web');
   const search = [
-    entry.title,
-    entry.issuer,
-    cert.name,
-    cert.issuer,
-    cert.initials,
-    entry.credlyUrl ? 'credly badge verified' : '',
-    entry.credlyUrl,
-    ...assets.flatMap((asset) => [asset.label, asset.type, asset.file, asset.url]),
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase();
-
-  return {
-    title: entry.title,
-    cert,
-    assets,
-    credlyUrl: entry.credlyUrl,
-    search,
-    assetTypes,
-  };
+    entry.title, cert.name, cert.issuer, cert.initials,
+    entry.credlyUrl && 'credly badge verified', entry.credlyUrl,
+    ...assets.flatMap(asset => [asset.label, asset.type, asset.file, asset.url]),
+  ].filter(Boolean).join(' ');
+  return { ...entry, cert, assets, types: [...types], search };
 });
-
-const issuerFilters = [...new Set(entries.map((entry) => entry.cert.issuer).filter((issuer) => issuer !== '—'))].sort((a, b) =>
-  a.localeCompare(b)
-);
-const typeFilters = [...new Set(entries.flatMap((entry) => entry.assetTypes))].sort();
-const issuerBadgeStyle = (_color: string) =>
-  'border-color:color-mix(in oklab, var(--color-ink-500) 68%, transparent);background:color-mix(in oklab, var(--color-ink-700) 58%, transparent);color:var(--color-text-dim);';
-const logoFrameStyle = (_color: string) =>
-  'box-shadow:0 0 0 1px color-mix(in oklab, var(--color-ink-500) 58%, transparent);';
+const issuers = [...new Set(entries.map(entry => entry.cert.issuer))].sort((a, b) => a.localeCompare(b));
+const formats = [...new Set(entries.flatMap(entry => entry.types))].sort();
 ---
 
-<Base title={pageTitle} description={subtitle} path={pagePath} alternatePathIt="/certificati" alternatePathEn="/certifications">
-  <section class="mx-auto max-w-6xl px-5 py-16">
-    <div class="max-w-3xl">
-      <CmdPath cmd="find" arg={t('cert.cmdPath')} />
-      <p class="kicker mt-5 text-accent">{t('cert.kicker')}</p>
-      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-text sm:text-6xl">{pageTitle}</h1>
-      <p class="mt-5 text-base leading-relaxed text-text-dim">{subtitle}</p>
-    </div>
+<Base title={t('cert.title')} description={t('cert.description')} path={pagePath} alternatePathIt="/certificati" alternatePathEn="/certifications">
+  <section class="catalog mx-auto max-w-6xl px-5 pt-10 pb-16 sm:pt-14 sm:pb-24" data-catalog data-view="gallery">
+    <CmdPath cmd="find" arg={t('cert.cmdPath')} />
+    <header class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{t('cert.title')}</h1>
+      <a href={localizePath('/cv', lang)} class="inline-flex items-center gap-2 py-2 text-sm text-text-dim hover:text-accent">
+        <span aria-hidden="true" class="text-accent">←</span> {t('cert.backCv')}
+      </a>
+    </header>
 
-    <div class="mt-10 rounded-xl border border-ink-600 bg-ink-800/55 p-4 shadow-2xl shadow-black/20 sm:p-5">
-      <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-        <label class="block">
-          <span class="sr-only">{searchLabel}</span>
-          <span class="relative block">
-            <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-mono text-xs text-accent">/</span>
-            <input
-              data-cert-search
-              type="search"
-              autocomplete="off"
-              placeholder={searchPlaceholder}
-              class="h-12 w-full rounded-lg border border-ink-500 bg-ink-900/70 pl-9 pr-4 text-base text-text outline-none transition-colors placeholder:text-muted focus:border-accent"
-            />
-          </span>
-        </label>
+    <form class="filters" role="search" aria-label={t('cert.filters')}>
+      <label class="relative">
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+        </svg>
+        <input data-cert-search type="search" autocomplete="off" aria-label={t('cert.searchLabel')}
+          placeholder={t('cert.searchPlaceholder')} />
+      </label>
+      <select data-issuer-filter aria-label={t('cert.issuers')}>
+        <option value="">{t('cert.issuers')}</option>
+        {issuers.map(issuer => <option value={issuer}>{issuer}</option>)}
+      </select>
+      <select data-format-filter aria-label={t('cert.formats')}>
+        <option value="">{t('cert.formats')}</option>
+        {formats.map(type => <option value={type}>{assetTypeLabel(type)}</option>)}
+      </select>
+    </form>
 
-        <div class="flex justify-end">
-          <button
-            type="button"
-            data-clear-search
-            class="rounded-md border border-ink-600 px-3 py-2 text-xs font-medium text-text-dim transition-colors hover:border-accent hover:text-text"
-          >
-            {t('cert.reset')}
-          </button>
-        </div>
-      </div>
-
-      <div class="mt-4 flex flex-wrap gap-2" aria-label={t('cert.filters')}>
-        <button
-          type="button"
-          data-cert-filter="all"
-          aria-pressed="true"
-          class="cert-filter rounded-md border border-accent/60 bg-accent/15 px-3 py-2 text-xs font-medium text-text transition-colors"
-        >
-          {allLabel}
+    <div class="toolbar">
+      <p class="text-sm text-muted" role="status" aria-atomic="true">
+        {t('cert.results')} <span class="ml-1 font-mono text-text-dim" data-count>{entries.length}</span>
+      </p>
+      <button type="button" class="text-sm text-accent hover:underline" data-clear-search hidden>{t('cert.reset')}</button>
+      <div class="views">
+        <button type="button" data-layout="gallery" aria-pressed="true" aria-label={t('cert.gallery')} title={t('cert.gallery')}>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
         </button>
-        {issuerFilters.map((issuer) => (
-          <button
-            type="button"
-            data-cert-filter={issuer.toLowerCase()}
-            aria-pressed="false"
-            class="cert-filter rounded-md border border-ink-600 bg-ink-900/35 px-3 py-2 text-xs font-medium text-text-dim transition-colors hover:border-accent hover:text-text"
-          >
-            {issuer}
-          </button>
-        ))}
-        {typeFilters.map((type) => (
-          <button
-            type="button"
-            data-cert-filter={type}
-            aria-pressed="false"
-            class="cert-filter rounded-md border border-ink-600 bg-ink-900/35 px-3 py-2 text-xs font-medium text-text-dim transition-colors hover:border-accent hover:text-text"
-          >
-            {assetTypeLabel(type)}
-          </button>
-        ))}
+        <button type="button" data-layout="list" aria-pressed="false" aria-label={t('cert.list')} title={t('cert.list')}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" /></svg>
+        </button>
       </div>
     </div>
 
-    <div data-cert-grid class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-      {entries.map((entry, i) => (
-        <article
-          data-cert-card
-          data-search={entry.search}
-          data-issuer={entry.cert.issuer.toLowerCase()}
-          data-types={entry.assetTypes.join(' ')}
-          style={`--c:${entry.cert.color};--i:${Math.min(i, 8)}`}
-          class="cert-card group flex min-h-[18rem] flex-col overflow-hidden rounded-xl border border-ink-600 bg-ink-800/65 shadow-lg shadow-black/10 transition-all hover:-translate-y-1 hover:border-[var(--c)] hover:bg-ink-800 hover:shadow-2xl hover:shadow-black/25"
-        >
-          <div class="flex min-h-[12.5rem] flex-col p-5">
-            <div class="flex items-start justify-between gap-4">
-              <div class="min-w-0">
-                <p class="inline-flex max-w-full rounded-md border px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-wide" style={issuerBadgeStyle(entry.cert.color)}>{entry.cert.issuer}</p>
-                <h2 class="mt-2 font-display text-2xl font-semibold leading-tight text-text">{entry.cert.name}</h2>
-              </div>
-
-              {entry.cert.logo ? (
-                <span class="flex h-12 w-20 shrink-0 items-center justify-center rounded-lg bg-paper/90 px-1.5 py-2 opacity-60 ring-1 ring-black/5 transition-opacity group-hover:opacity-75" style={logoFrameStyle(entry.cert.color)}>
-                  <img
-                    src={entry.cert.logo}
-                    alt={entry.cert.issuer}
-                    width="96"
-                    height="48"
-                    loading="lazy"
-                    class:list={[
-                      'max-h-9 max-w-full object-contain',
-                      entry.cert.issuer === 'CompTIA' && 'scale-105',
-                    ]}
-                  />
-                </span>
-              ) : (
-                <span class="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-paper/90 text-sm font-bold opacity-60 transition-opacity group-hover:opacity-75" style={`color:${entry.cert.color};${logoFrameStyle(entry.cert.color)}`}>
-                  {entry.cert.initials}
-                </span>
-              )}
-            </div>
-
-            <div class="mt-auto flex h-9 items-end">
-              {entry.credlyUrl ? (
-                <a
-                  href={entry.credlyUrl}
-                  target="_blank"
-                  rel="noopener"
-                  data-credly-link
-                  class="inline-flex h-8 items-center gap-2 rounded-md border border-[#f36f21]/55 bg-[#f36f21]/12 px-2.5 text-xs font-semibold text-text transition-colors hover:border-[#f36f21] hover:bg-[#f36f21]/18"
-                >
-                  <span class="flex h-5 w-5 items-center justify-center rounded-sm bg-[#f36f21] font-display text-[11px] font-bold leading-none text-ink-900">C</span>
-                  <span>Credly</span>
-                  <span class="font-mono text-[10px] text-[#f36f21]">↗</span>
-                </a>
-              ) : (
-                <span class="h-8" aria-hidden="true"></span>
-              )}
-            </div>
+    <div class="certificates" data-cert-grid>
+      {entries.map(({ cert, assets, types, search, preview, credlyUrl }) => (
+        <article class="certificate" data-cert-card data-search={search} data-issuer={cert.issuer} data-types={types.join(' ')}>
+          <div class="visual" aria-hidden="true">
+            {preview && <img class="preview" src={`/certificati/preview/${preview}`} alt="" loading="lazy" width="340" height="263" />}
+            <span class="logo">
+              {cert.logo ? <img src={cert.logo} alt="" width="96" height="48" loading="lazy" /> : cert.initials}
+            </span>
           </div>
-
-          <div class="mt-auto border-t border-ink-600 bg-ink-900/25 p-4">
-            <div class="grid gap-2">
-              {entry.assets.map((asset) => (
-                <a
-                  href={assetHref(asset)}
-                  target="_blank"
-                  rel="noopener"
-                  class="group/link flex items-center justify-between gap-3 rounded-lg border border-ink-600 bg-ink-900/40 px-3 py-3 text-sm text-text-dim transition-colors hover:border-[var(--c)] hover:text-text"
-                >
-                  <span class="min-w-0 font-medium">{assetVerb(asset)}</span>
-                  <span class="shrink-0 font-mono text-xs text-accent transition-transform group-hover/link:translate-x-0.5">↗</span>
-                </a>
-              ))}
-            </div>
+          <div class="details">
+            <p class="issuer">{cert.issuer}</p>
+            <h2>
+              <a class="document" href={assetHref(assets[0])} target="_blank" rel="noopener"
+                title={assetVerb(assets[0])} aria-label={`${cert.issuer} ${cert.name} (${assetTypeLabel(assets[0].type)})`}>
+                {cert.name}
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+              </a>
+            </h2>
+            {assets.slice(1).map(asset => (
+              <a class="extra" href={assetHref(asset)} target="_blank" rel="noopener">{assetVerb(asset)} ↗</a>
+            ))}
           </div>
+          {credlyUrl && (
+            <a class="credly" href={credlyUrl} target="_blank" rel="noopener" data-credly-link
+              aria-label={`Credly · ${cert.issuer} ${cert.name}`} title={t('cert.openBadge')}>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="12" cy="9" r="6.5" /><path d="m9 9 2 2 4-4M7.5 14 6 22l6-3 6 3-1.5-8" />
+              </svg>
+              Credly
+            </a>
+          )}
         </article>
       ))}
     </div>
 
-    <div data-empty-state hidden class="mt-8 rounded-xl border border-ink-600 bg-ink-800/45 p-8 text-center">
-      <p class="font-display text-2xl font-semibold text-text">{emptyTitle}</p>
-      <p class="mt-2 text-sm text-muted">{emptyText}</p>
-    </div>
-
-    <div class="mt-10">
-      <a href={localizePath('/cv', lang)} class="inline-flex rounded-md border border-ink-600 px-3 py-2 text-sm text-text-dim transition-colors hover:border-accent hover:text-text">
-        {t('cert.backCv')}
-      </a>
+    <div data-empty-state hidden class="border-t border-ink-600 py-12 text-center">
+      <p class="font-display text-xl font-semibold">{t('cert.emptyTitle')}</p>
+      <p class="mt-2 text-text-dim">{t('cert.emptyText')}</p>
     </div>
   </section>
-
-  <script>
-    const searchInput = document.querySelector<HTMLInputElement>('[data-cert-search]');
-    const clearButton = document.querySelector<HTMLButtonElement>('[data-clear-search]');
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-cert-card]'));
-    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cert-filter]'));
-    const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
-    let activeFilter = 'all';
-
-    const normalize = (value: string) =>
-      value
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
-
-    const matchesFilter = (card: HTMLElement) => {
-      if (activeFilter === 'all') return true;
-      const issuer = card.dataset.issuer || '';
-      const types = card.dataset.types || '';
-      return issuer === activeFilter || types.split(' ').includes(activeFilter);
-    };
-
-    const setFilterState = () => {
-      filters.forEach((filter) => {
-        const selected = filter.dataset.certFilter === activeFilter;
-        filter.setAttribute('aria-pressed', String(selected));
-        filter.classList.toggle('border-accent/60', selected);
-        filter.classList.toggle('bg-accent/15', selected);
-        filter.classList.toggle('text-text', selected);
-        filter.classList.toggle('border-ink-600', !selected);
-        filter.classList.toggle('bg-ink-900/35', !selected);
-        filter.classList.toggle('text-text-dim', !selected);
-      });
-    };
-
-    const applyFilters = () => {
-      const query = normalize(searchInput?.value || '');
-      let visible = 0;
-
-      cards.forEach((card) => {
-        const searchable = normalize(card.dataset.search || '');
-        const show = matchesFilter(card) && (!query || searchable.includes(query));
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-
-      if (emptyState) emptyState.hidden = visible !== 0;
-    };
-
-    searchInput?.addEventListener('input', applyFilters);
-    clearButton?.addEventListener('click', () => {
-      if (searchInput) searchInput.value = '';
-      activeFilter = 'all';
-      setFilterState();
-      applyFilters();
-      searchInput?.focus();
-    });
-
-    filters.forEach((filter) => {
-      filter.addEventListener('click', () => {
-        activeFilter = filter.dataset.certFilter || 'all';
-        setFilterState();
-        applyFilters();
-      });
-    });
-
-    setFilterState();
-    applyFilters();
-  </script>
 </Base>
+
+<style>
+  .catalog [hidden] { display: none; }
+  .catalog svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem 11rem;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .filters input, .filters select {
+    width: 100%;
+    min-width: 0;
+    height: 3rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-ink-500);
+    padding-inline: 0.9rem;
+    background: var(--color-ink-800);
+    color: var(--color-text-dim);
+  }
+  .filters input { padding-left: 2.8rem; color: var(--color-text); }
+  .filters input::placeholder { color: var(--color-muted); }
+  .search-icon { position: absolute; top: 50%; left: 1rem; transform: translateY(-50%); color: var(--color-muted); }
+  .filters select, button { cursor: pointer; }
+  .filters select:has(option:checked:not([value=""])) { border-color: var(--color-accent); color: var(--color-text); }
+  .toolbar { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; }
+  .views { display: flex; margin-left: auto; gap: 0.15rem; }
+  .views button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-card);
+    color: var(--color-muted);
+  }
+  .views button:hover { color: var(--color-text); }
+  .views button[aria-pressed="true"] { color: var(--color-accent); background: var(--color-ink-700); }
+
+  .certificates { display: grid; gap: 1rem; }
+  .certificate {
+    --pad: 1.25rem;
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: var(--pad);
+    position: relative;
+    align-items: center;
+    padding: var(--pad);
+    border: 1px solid var(--color-ink-600);
+    border-radius: 0.65rem;
+    background: var(--color-ink-800);
+    transition: border-color 160ms;
+  }
+  .certificate:has(.document:hover, .document:focus-visible) { border-color: var(--color-accent); }
+  .visual { grid-row: 1 / 3; }
+  .preview { width: 100%; height: auto; aspect-ratio: 340 / 263; object-fit: contain; border-radius: 3px; }
+  .logo {
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    background: var(--color-paper-dim);
+    padding: 0.55rem;
+    height: 2.75rem;
+    font: 600 0.9rem var(--font-display);
+    color: var(--color-ink-900);
+  }
+  .logo img { width: 100%; height: 1.7rem; object-fit: contain; }
+  [data-view="gallery"] .preview + .logo, [data-view="list"] .preview { display: none; }
+  .details { padding-right: 1.5rem; }
+  .issuer { color: var(--color-accent); font: 600 0.875rem/1.5 var(--font-mono); }
+  h2 { margin-top: 0.3rem; font-size: 1.25rem; font-weight: 600; line-height: 1.28; text-wrap: pretty; }
+  .document::after { content: ''; position: absolute; inset: 0; border-radius: 0.65rem; }
+  .document svg { position: absolute; right: var(--pad); top: var(--pad); color: var(--color-muted); }
+  .document:is(:hover, :focus-visible) svg { color: var(--color-accent); }
+  .credly, .extra {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-text-dim);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding-block: 0.5rem;
+    margin-bottom: -0.5rem;
+  }
+  .credly svg { color: #ff904d; }
+  .credly:hover, .extra:hover { text-decoration: underline; text-underline-offset: 3px; }
+  [data-view="list"] .certificates { gap: 0; border-top: 1px solid var(--color-ink-600); }
+  [data-view="list"] .certificate {
+    --pad: 1rem;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    padding: 1rem 2.5rem 1rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-ink-600);
+    border-radius: 0;
+    background: transparent;
+  }
+  [data-view="list"] h2 { margin-top: 0.1rem; font-size: 1.1rem; }
+  [data-view="list"] .credly { margin-bottom: 0; }
+  [data-view="list"] .document svg { top: 50%; transform: translateY(-50%); right: 0.25rem; }
+  [data-view="list"] .document:hover { color: var(--color-accent); }
+  @media (min-width: 56rem) {
+    [data-view="gallery"] .certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 55.99rem) {
+    .certificate { grid-template-columns: min(30%, 9rem) minmax(0, 1fr); }
+  }
+  @media (max-width: 45rem) {
+    .filters { grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.4rem; }
+    .filters label { grid-column: 1 / -1; }
+    .filters select { padding-inline: 0.45rem; height: 2.75rem; }
+    .toolbar { padding-block: 0.75rem; gap: 0.65rem; }
+    .certificates { gap: 0.7rem; }
+    .certificate { --pad: 0.9rem; }
+    .issuer { font-size: 0.8rem; padding-right: 1.2rem; }
+    h2 { font-size: 1.05rem; overflow-wrap: anywhere; }
+    .details { padding-right: 0; }
+    .document svg { width: 0.95rem; height: 0.95rem; }
+    [data-view="list"] .certificate { grid-template-columns: 4.5rem minmax(0, 1fr); padding-right: 1.5rem; }
+    [data-view="list"] h2 { font-size: 1rem; }
+    [data-view="list"] .credly { margin-bottom: -0.5rem; }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-catalog]');
+    if (!root) return;
+
+    const form = root.querySelector('form')!;
+    const search = form.querySelector('input')!;
+    const issuer = form.querySelector<HTMLSelectElement>('[data-issuer-filter]')!;
+    const format = form.querySelector<HTMLSelectElement>('[data-format-filter]')!;
+    const reset = root.querySelector<HTMLButtonElement>('[data-clear-search]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty-state]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const views = root.querySelectorAll<HTMLButtonElement>('[data-layout]');
+    const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-cert-card]'), el => ({
+      el, words: normalize(el.dataset.search ?? ''), types: el.dataset.types?.split(' ') ?? [],
+    }));
+
+    function filter() {
+      const terms = normalize(search.value).split(/\s+/);
+      let visible = 0;
+      for (const { el, words, types } of cards) {
+        el.hidden = (!!issuer.value && el.dataset.issuer !== issuer.value)
+          || (!!format.value && !types.includes(format.value))
+          || !terms.every(term => words.includes(term));
+        if (!el.hidden) visible++;
+      }
+      count.textContent = String(visible);
+      empty.hidden = visible !== 0;
+      reset.hidden = !search.value && !issuer.value && !format.value;
+    }
+
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', filter);
+    reset.addEventListener('click', () => {
+      form.reset();
+      filter();
+      search.focus();
+    });
+    views.forEach(button => button.addEventListener('click', () => {
+      root.dataset.view = button.dataset.layout;
+      views.forEach(view => view.setAttribute('aria-pressed', String(view === button)));
+    }));
+    filter();
+  });
+</script>
