@@ -82,7 +82,10 @@ const links = [
   }
 
   .social-link--github { --brand: #f3f6fc; }
-  .social-link--linkedin { --brand: #0a66c2; }
+  .social-link--linkedin {
+    --brand: #58aaff;
+    color: color-mix(in oklab, var(--brand) 55%, var(--color-muted));
+  }
   .social-link--hf { --brand: #ffd21e; }
   .social-link--n8n {
     --brand: #ea4b71;
