@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import CmdPath from '@/components/CmdPath.astro';
+import PageHeading from '@/components/PageHeading.astro';
 import { skillAreas } from '@content/site/skill-areas';
 import { skillCategories } from '@content/site/skills';
 import { writingCategories } from '@content/site/writing-categories';
@@ -50,13 +50,9 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
 ---
 
 <Base title={copy.title} description={copy.intro} path="/skills">
-  <div class="skills-page" data-skills-page>
+  <div class="page-shell" data-skills-page>
     <header class="skills-header">
-      <div>
-        <CmdPath cmd="cat" arg="skills.json" />
-        <h1>{copy.title}</h1>
-        <p class="skills-intro">{copy.intro}</p>
-      </div>
+      <PageHeading cmd="cat" arg="skills.json" intro={copy.intro}>{copy.title}</PageHeading>
       <nav class="skills-evidence-nav" aria-label={copy.explore}>
         <p class="skills-kicker">{copy.explore}</p>
         <a href={localizePath('/projects', lang)}>{copy.projects}<span aria-hidden="true">↗</span></a>
@@ -65,7 +61,7 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
       </nav>
     </header>
 
-    <nav class="skills-area-nav" aria-label={copy.areas}>
+    <nav class="page-filters my-8" aria-label={copy.areas}>
       {areas.map((area) => <a href={`#area-${area.id}`} style={`--area-color:${area.color}`}>{area.shortTitle[lang]}</a>)}
     </nav>
 
@@ -137,20 +133,14 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
 </Base>
 
 <style>
-  .skills-page { max-width: 72rem; margin-inline: auto; padding: 4.25rem 1.25rem 6rem; }
-  .skills-header { display: grid; gap: 2rem; align-items: end; }
+  .skills-header { display: grid; gap: 2rem; align-items: start; }
   .skills-kicker { color: var(--color-muted); font: 0.67rem var(--font-mono); letter-spacing: 0.13em; text-transform: uppercase; }
-  h1 { margin-top: 0.9rem; font-size: clamp(2.5rem, 5vw, 3.8rem); line-height: 1.08; font-weight: 600; }
-  .skills-intro { max-width: 42rem; margin-top: 1.25rem; font-size: 1.1rem; line-height: 1.75; color: var(--color-text-dim); }
   .skills-evidence-nav { display: grid; gap: 0.65rem; border-left: 1px solid var(--color-ink-600); padding-left: 1.25rem; }
   .skills-evidence-nav > p { margin-bottom: 0.3rem; }
   .skills-evidence-nav > a { display: flex; justify-content: space-between; gap: 1.5rem; color: var(--color-text-dim); font-size: 0.9rem; transition: color 0.2s; }
   .skills-evidence-nav a:hover { color: var(--color-accent); }
   .skills-evidence-nav a span { color: var(--color-muted); }
-  .skills-area-nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block: 2.25rem 1.5rem; }
-  .skills-area-nav a { border: 1px solid var(--color-ink-600); border-radius: 999px; padding: 0.45rem 0.85rem; color: var(--color-text-dim); font-size: 0.8rem; transition: color 0.2s, border-color 0.2s; }
-  .skills-area-nav a:hover { border-color: var(--area-color); color: var(--area-color); }
-  .skills-areas { display: grid; gap: 1.1rem; }
+  .skills-areas { display: grid; gap: 1rem; }
   .area-card { position: relative; display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 6rem; border: 1px solid var(--color-ink-600); border-radius: 10px; padding: 1.65rem; background: var(--color-ink-800); transition: border-color 0.2s; }
   .area-card:hover { border-color: color-mix(in oklab, var(--area-color) 60%, var(--color-ink-600)); }
   .area-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-ink-600); }
@@ -196,14 +186,12 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
   }
   @media (min-width: 960px) {
     .skills-header { grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 3rem; }
+    .skills-evidence-nav { align-self: end; }
   }
   @media (max-width: 719px) {
-    .skills-page { padding-top: 2.5rem; padding-bottom: 4rem; }
     .skills-evidence-nav { display: flex; flex-wrap: wrap; gap: 0.65rem 1.2rem; border-left: 0; padding-left: 0; }
     .skills-evidence-nav > p { width: 100%; margin-bottom: 0; }
     .skills-evidence-nav > a { justify-content: flex-start; gap: 0.4rem; font-size: 0.82rem; }
-    .skills-area-nav { margin-top: 1.75rem; gap: 0.45rem; }
-    .skills-area-nav a { padding: 0.4rem 0.7rem; font-size: 0.76rem; }
     .area-card { padding: 1.3rem; }
     .area-heading h2 { font-size: 1.1rem; }
     .skill-dialog { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); border-radius: 10px; }

@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import CmdPath from '@/components/CmdPath.astro';
+import PageHeading from '@/components/PageHeading.astro';
 import { getLangFromUrl, useTranslations, localizePath } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -21,14 +21,11 @@ const links = [
   robots="noindex, nofollow"
   includeAlternates={false}
 >
-  <section class="mx-auto max-w-5xl px-5 pt-16 pb-32">
-    <CmdPath cmd="cd" arg="~" note={t('notFound.path')} />
+  <section class="page-shell">
+    <PageHeading cmd="cd" arg="~" note={t('notFound.path')}>{t('notFound.title')}</PageHeading>
 
-    <div class="mt-10 border-y border-ink-600/70 py-12">
-      <p class="anim-rise font-mono text-2xl font-semibold tracking-widest" style="animation-delay:.1s; color: var(--color-danger)">ERROR:404</p>
-      <h1 class="anim-rise mt-3 text-5xl font-semibold tracking-tight text-text sm:text-7xl" style="animation-delay:.18s">
-        {t('notFound.title')}
-      </h1>
+    <div class="mt-8 border-y border-ink-600/70 py-8">
+      <p class="font-mono text-xl font-semibold tracking-widest text-danger">ERROR:404</p>
       <p class="anim-rise mt-5 max-w-md text-base leading-relaxed text-text-dim" style="animation-delay:.28s">
         {t('notFound.text')}
       </p>

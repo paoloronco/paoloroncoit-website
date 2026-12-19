@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import CaseFileCard from '@/components/CaseFileCard.astro';
-import CmdPath from '@/components/CmdPath.astro';
+import PageHeading from '@/components/PageHeading.astro';
 import { getLangFromUrl, useTranslations, localizePath, entryLang, entrySlug } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -25,30 +25,18 @@ const groups = [
 ---
 
 <Base title="Projects" description={t('work.subtitle')} path="/projects">
-  <section class="readable-shell mx-auto max-w-5xl px-5 pt-16 pb-10">
-    <CmdPath cmd="cd" arg="~/projects" />
-    <h1 class="anim-rise mt-3 text-4xl font-semibold tracking-tight text-text" style="animation-delay:.12s">Projects</h1>
-    <p class="anim-rise mt-3 max-w-2xl text-text-dim" style="animation-delay:.2s">{t('work.subtitle')}</p>
+  <div class="page-shell">
+    <PageHeading cmd="cd" arg="~/projects" intro={t('work.subtitle')}>Projects</PageHeading>
 
     {projects.length > 0 && (
-    <div class="readable-filters mt-8 flex flex-wrap gap-2" data-filter-bar data-all={allLabel}>
-      {categories.map((c, i) => (
-        <button
-          data-filter={c.value}
-          aria-pressed={i === 0}
-          class:list={[
-            'readable-chip rounded-full border bg-ink-900/45 px-3 py-1 font-mono text-xs backdrop-blur-sm transition-colors',
-            i === 0 ? 'border-accent text-accent' : 'border-ink-600 text-muted hover:text-text',
-          ]}
-        >{c.label}</button>
-      ))}
-    </div>
+      <div class="page-filters my-8" data-filter-bar data-all={allLabel}>
+        {categories.map((c, i) => (
+          <button type="button" data-filter={c.value} aria-pressed={i === 0}>{c.label}</button>
+        ))}
+      </div>
     )}
-  </section>
-
-  <div class="readable-shell mx-auto max-w-5xl px-5 pb-16">
     {projects.length === 0 ? (
-      <p class="rounded-card border border-dashed border-ink-600 p-8 text-center text-muted">{t('work.empty')}</p>
+      <p class="mt-8 rounded-card border border-dashed border-ink-600 p-8 text-center text-muted">{t('work.empty')}</p>
     ) : (
       groups.map((group) => (
         <section class="mb-12 last:mb-0" data-project-group aria-labelledby={`projects-${group.key}`}>
@@ -106,10 +94,6 @@ const groups = [
       bar.querySelectorAll('[data-filter]').forEach((b) => {
         const on = b === btn;
         b.setAttribute('aria-pressed', String(on));
-        b.classList.toggle('border-accent', on);
-        b.classList.toggle('text-accent', on);
-        b.classList.toggle('border-ink-600', !on);
-        b.classList.toggle('text-muted', !on);
       });
       cards.forEach((c) => {
         c.style.display = f === '__all__' || c.dataset.category === f ? '' : 'none';

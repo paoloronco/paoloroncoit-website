@@ -61,6 +61,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-y: scroll;
 }
 
 /* Nota: per scelta di design le animazioni girano per tutti
@@ -112,6 +113,8 @@ h1, h2, h3, .font-display {
 /* Prosa articoli */
 .prose {
   max-width: 68ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
   line-height: 1.7;
   color: var(--color-text-dim);
 }
@@ -146,6 +149,10 @@ h1, h2, h3, .font-display {
 .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
 .prose th, .prose td { border: 1px solid var(--color-ink-600); padding: 0.5rem 0.75rem; text-align: left; }
 .prose th { background: var(--color-ink-700); color: var(--color-text); font-family: var(--font-display); }
+@media (max-width: 40rem) {
+  .prose table { display: block; overflow-x: auto; overflow-wrap: normal; }
+  .prose th, .prose td { padding-inline: 0.45rem; }
+}
 .prose ul, .prose ol { margin: 1rem 0 1.25rem 1.25rem; }
 .prose li { margin-bottom: 0.4rem; }
 .prose code {
@@ -186,8 +193,8 @@ h1, h2, h3, .font-display {
   transition-delay: calc(var(--i, 0) * 70ms);
   will-change: opacity, transform;
 }
-.motion [data-reveal='left'] { transform: translateX(-24px); }
-.motion [data-reveal='right'] { transform: translateX(24px); }
+.motion [data-reveal='left'] { transform: translateX(-1rem); }
+.motion [data-reveal='right'] { transform: translateX(1rem); }
 .motion [data-reveal='scale'] { transform: scale(0.96); }
 .motion [data-reveal].is-visible { opacity: 1; transform: none; }
 
@@ -523,16 +530,39 @@ a.chat-card:hover { border-color: color-mix(in oklab, var(--color-accent) 55%, t
 }
 @keyframes term-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 
-/* --- Command path: motivo di coerenza in cima alle pagine --- */
-.cmd-path {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.02em;
-  color: var(--color-muted);
+/* Stessa larghezza per navigazione, pagine e footer. */
+.site-width, .page-shell {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
-.cmd-path .sep { color: var(--color-accent); margin: 0 0.15rem; }
-.cmd-path .dir { color: var(--color-accent-2); }
-.cmd-path .cur { color: var(--color-text-dim); }
+.page-shell {
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+.page-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.page-filters :is(button, a) {
+  cursor: pointer;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--color-ink-600);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-dim);
+  transition: color 0.2s, border-color 0.2s;
+}
+.page-filters :is(button, a):hover, .page-filters [aria-pressed="true"] {
+  color: var(--area-color, var(--color-accent));
+  border-color: currentColor;
+}
+@media (min-width: 40rem) {
+  .page-shell { padding-top: 3.5rem; padding-bottom: 6rem; }
+}
 
 /* --- Card con superficie uniforme e bordo colorato al passaggio --- */
 .glow-card {
@@ -569,58 +599,6 @@ a.chat-card:hover { border-color: color-mix(in oklab, var(--color-accent) 55%, t
 
 /* --- Contenitori di sezione e foto hero --- */
 .section-glow { position: relative; isolation: isolate; }
-.photo-frame { position: relative; }
-.hero-portrait { position: relative; isolation: isolate; }
-@media (max-width: 639px) {
-  .home-hero-shell {
-    padding-top: 0.75rem;
-  }
-  .home-hero-grid {
-    position: relative;
-    display: block;
-    min-height: clamp(42rem, 178vw, 48rem);
-  }
-  .home-hero-copy {
-    margin-top: 0;
-    padding-top: clamp(13.75rem, 59vw, 17rem);
-    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.58);
-  }
-  .home-hero-copy .kicker {
-    max-width: 16rem;
-  }
-  .home-hero-copy p:not(.kicker) {
-    max-width: 22rem;
-    color: color-mix(in oklab, var(--color-text-dim) 94%, var(--color-text));
-  }
-  .home-hero-portrait {
-    position: absolute;
-    inset: -0.8rem auto auto 80%;
-    translate: -50% 0;
-    z-index: 1;
-    width: 100vw;
-    height: clamp(24rem, 96vw, 30rem);
-    justify-content: center;
-    align-items: flex-start;
-    pointer-events: none;
-  }
-  .hero-portrait::before,
-  .hero-portrait::after {
-    content: none;
-  }
-  .hero-portrait .photo-frame {
-    transform: translateY(-0.15rem);
-  }
-  .hero-portrait img {
-    width: min(24.25rem, 103vw) !important;
-    transform: translateX(0) !important;
-  }
-  .home-hero-terminal {
-    position: relative;
-    z-index: 3;
-    margin-top: clamp(1.25rem, 6vw, 2.25rem);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav,
   .mobile-nav__inner {

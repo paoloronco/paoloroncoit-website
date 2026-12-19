@@ -12,7 +12,7 @@ const navLabel = (href: string) => t(`nav.${href.replace(/\//g, '')}` as any);
 ---
 
 <header class="sticky top-0 z-30 border-b border-ink-600/70 bg-ink-900/80 backdrop-blur-md">
-  <div class="mx-auto flex h-14 max-w-5xl items-center gap-5 px-5">
+  <div class="site-width flex h-14 items-center gap-5">
     <a href={localizePath('/', lang)} class="site-logo" aria-label={`${site.name} home`}>
       {site.name}
     </a>

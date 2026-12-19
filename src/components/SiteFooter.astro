@@ -17,8 +17,8 @@ const networkLinks = [
 ] as const;
 ---
 
-<footer id="site-footer" class="mt-24 border-t border-ink-600/70">
-  <div class="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+<footer id="site-footer" class="border-t border-ink-600/70">
+  <div class="site-width flex flex-col gap-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
     <div>
       <p class="font-mono text-text">{site.name}</p>
       <p class="mt-1">{site.role}</p>
@@ -58,7 +58,7 @@ const networkLinks = [
   </div>
 
   <!-- Open source repo box -->
-  <div class="mx-auto max-w-5xl px-5 pb-6">
+  <div class="site-width pb-6">
     <a
       href={site.socials.repo}
       target="_blank"
@@ -83,7 +83,7 @@ const networkLinks = [
     </a>
   </div>
 
-  <div class="mx-auto flex max-w-5xl flex-col gap-3 px-5 pb-28 sm:flex-row sm:items-center sm:justify-between sm:pb-8">
+  <div class="site-width flex flex-col gap-3 pb-28 sm:flex-row sm:items-center sm:justify-between sm:pb-8">
     <p class="font-mono text-xs text-muted/70">© {year} {site.name}</p>
     <nav class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-label={t('footer.legal')}>
       <a class="hover:text-accent" href={localizePath('/privacy', lang)}>{t('footer.privacy')}</a>

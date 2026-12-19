@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import CmdPath from '@/components/CmdPath.astro';
+import PageHeading from '@/components/PageHeading.astro';
 import { resolveCert } from '@content/site/certifications';
 import { skillAreas } from '@content/site/skill-areas';
 import cvContent from '@content/site/cv.json';
@@ -38,13 +38,12 @@ const certificatesPath = en ? '/en/certifications' : '/certificati';
 const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
 ---
 <Base title="CV" description={t('cv.description')} path="/cv">
-  <article class="cv mx-auto max-w-5xl px-5 pt-10 pb-16 sm:pt-14 sm:pb-24">
+  <article class="cv page-shell">
     <header class="flex flex-wrap items-end justify-between gap-6 pb-8 sm:pb-10">
       <div>
-        <CmdPath cmd="cat" arg="cv.md" />
-        <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+        <PageHeading cmd="cat" arg="cv.md">
           <span class="sr-only">CV · </span>{cvContent.profile.name}
-        </h1>
+        </PageHeading>
         <p class="mt-2 text-lg font-medium text-text-dim">{pick(cvContent.profile.role)}</p>
         <p class="mt-1 text-sm text-muted">{pick(cvContent.profile.location)}</p>
       </div>

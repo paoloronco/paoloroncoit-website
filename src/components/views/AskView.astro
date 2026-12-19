@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import CmdPath from '@/components/CmdPath.astro';
+import PageHeading from '@/components/PageHeading.astro';
 import { getLangFromUrl, useTranslations } from '@/i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -12,10 +12,8 @@ const i18n = {
 };
 ---
 <Base title={t('ask.title')} description={t('ask.subtitle')} path="/ask">
-  <section class="mx-auto max-w-2xl px-5 pt-16 pb-24">
-    <CmdPath cmd="./ask.sh" />
-    <h1 class="anim-rise mt-3 text-4xl font-semibold tracking-tight text-text sm:text-5xl" style="animation-delay:.12s">{t('ask.title')}</h1>
-    <p class="anim-rise mt-3 text-text-dim" style="animation-delay:.2s">{t('ask.subtitle')}</p>
+  <section class="page-shell">
+    <PageHeading cmd="./ask.sh" intro={t('ask.subtitle')}>{t('ask.title')}</PageHeading>
 
     <div class="anim-rise mt-8 overflow-hidden rounded-2xl border border-ink-600 bg-ink-800/40" style="animation-delay:.28s">
       <div data-ask-log class="min-h-[220px] max-h-[50vh] space-y-3 overflow-y-auto p-4 text-sm">

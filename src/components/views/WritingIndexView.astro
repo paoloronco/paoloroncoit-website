@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import CmdPath from '@/components/CmdPath.astro';
+import PageHeading from '@/components/PageHeading.astro';
 import { writingCategories, writingCategoryIds } from '@content/site/writing-categories';
 import { getLangFromUrl, useTranslations, localizePath, entryLang, entrySlug } from '@/i18n/utils';
 
@@ -19,13 +19,11 @@ const categories = writingCategoryIds.filter((id) => posts.some((post) => post.d
 ---
 
 <Base title="Writing" description={t('writing.subtitle')} path="/writing">
-  <section class="readable-shell mx-auto max-w-3xl px-5 pt-16 pb-8">
-    <CmdPath cmd="ls" arg="~/writing" note={`${posts.length}`} />
-    <h1 class="anim-rise mt-3 text-4xl font-semibold tracking-tight text-text sm:text-5xl" style="animation-delay:.12s">Writing</h1>
-    <p class="anim-rise mt-3 text-text-dim" style="animation-delay:.2s">{t('writing.subtitle')}</p>
+  <section class="page-shell">
+    <PageHeading cmd="ls" arg="~/writing" note={`${posts.length}`} intro={t('writing.subtitle')}>Writing</PageHeading>
 
     <!-- Ricerca -->
-    <div class="anim-rise mt-8" style="animation-delay:.26s">
+    <div class="anim-rise my-8" style="animation-delay:.26s">
       <div class="relative">
         <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path>
@@ -36,23 +34,20 @@ const categories = writingCategoryIds.filter((id) => posts.some((post) => post.d
           placeholder={t('writing.search')}
           aria-label={t('writing.search')}
           autocomplete="off"
-          class="readable-input w-full rounded-lg border border-ink-600 bg-ink-800/75 py-2.5 pl-10 pr-4 text-sm text-text backdrop-blur-md placeholder:text-muted transition-colors focus:border-accent focus:outline-none"
+          class="h-12 w-full rounded-md border border-ink-500 bg-ink-800 pl-10 pr-4 text-base text-text placeholder:text-muted focus:border-accent"
         />
       </div>
 
-      <div class="readable-filters mt-4 flex flex-wrap gap-2" data-category-bar role="group" aria-label={t('writing.categories')}>
-        <button type="button" data-category="__all__" aria-pressed="true" class="readable-chip rounded-full border border-accent bg-ink-900/45 px-2.5 py-2 text-[13px] text-accent backdrop-blur-sm transition-colors">{t('writing.allCategories')}</button>
+      <div class="page-filters mt-4" data-category-bar role="group" aria-label={t('writing.categories')}>
+        <button type="button" data-category="__all__" aria-pressed="true">{t('writing.allCategories')}</button>
         {categories.map((id) => (
-          <button type="button" data-category={id} aria-pressed="false" class="readable-chip rounded-full border border-ink-600 bg-ink-900/45 px-2.5 py-2 text-[13px] text-muted backdrop-blur-sm transition-colors hover:text-text">{writingCategories[id][lang]}</button>
+          <button type="button" data-category={id} aria-pressed="false">{writingCategories[id][lang]}</button>
         ))}
       </div>
       <p class="mt-4 text-sm text-muted" data-result-count data-singular={t('writing.countOne')} data-plural={t('writing.count')} role="status" aria-live="polite" aria-atomic="true">
         {posts.length} {posts.length === 1 ? t('writing.countOne') : t('writing.count')}
       </p>
     </div>
-  </section>
-
-  <section class="readable-shell mx-auto max-w-3xl px-5 pb-20">
     {posts.length === 0 && (
       <p class="rounded-card border border-dashed border-ink-600 p-8 text-center text-muted">{t('writing.empty')}</p>
     )}
@@ -85,6 +80,7 @@ const categories = writingCategoryIds.filter((id) => posts.some((post) => post.d
 
 <style>
   .article-card {
+    overflow-wrap: anywhere;
     background: color-mix(in oklab, var(--color-ink-800) 80%, transparent);
     border: 1px solid color-mix(in oklab, var(--color-ink-600) 80%, transparent);
     border-radius: 1rem;
@@ -141,10 +137,6 @@ const categories = writingCategoryIds.filter((id) => posts.some((post) => post.d
       buttons.forEach((button) => {
         const on = button.dataset.category === category;
         button.setAttribute('aria-pressed', String(on));
-        button.classList.toggle('border-accent', on);
-        button.classList.toggle('text-accent', on);
-        button.classList.toggle('border-ink-600', !on);
-        button.classList.toggle('text-muted', !on);
       });
       let shown = 0;
       items.forEach((li) => {
