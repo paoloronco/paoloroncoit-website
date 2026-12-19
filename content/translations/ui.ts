@@ -201,6 +201,7 @@ export const ui = {
     'ask.subtitle':
       'Un assistente che consulta i miei contenuti: articoli, progetti e competenze.',
     'ask.placeholder': 'Es. che esperienza hai con il cloud?',
+    'ask.question': 'Domanda per l’assistente AI',
     'ask.send': 'Invia',
     'ask.note':
       'ⓘ Le richieste passano dal proxy del sito a un workflow n8n self-hosted. I messaggi possono essere elaborati da fornitori esterni, in base ai modelli, alle API e ai servizi utilizzati dal workflow.',
@@ -445,6 +446,7 @@ I'm particularly interested in the evolution of cybersecurity, DevSecOps practic
     'ask.subtitle':
       'An assistant that consults my content: articles, projects, and skills.',
     'ask.placeholder': 'E.g. what is your experience with cloud?',
+    'ask.question': 'Question for the AI assistant',
     'ask.send': 'Send',
     'ask.note':
       'ⓘ Requests pass through the site\'s proxy to a self-hosted n8n workflow. Messages may be processed by external providers, depending on the models, APIs, and services used by the workflow.',

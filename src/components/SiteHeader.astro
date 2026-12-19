@@ -39,6 +39,9 @@ const navLabel = (href: string) => t(`nav.${href.replace(/\//g, '')}` as any);
       <button
         type="button"
         data-cmdk-open
+        aria-haspopup="dialog"
+        aria-controls="site-search"
+        aria-keyshortcuts="Control+k Meta+k"
         class="group flex items-center gap-1.5 rounded-full border border-ink-500 bg-ink-800/60 py-1 pl-2.5 pr-1.5 text-xs text-muted transition-all hover:border-accent/70 hover:text-text hover:shadow-md hover:shadow-accent/10"
         aria-label={t('header.openPalette')}
         title={t('header.openPalette')}
@@ -114,7 +117,8 @@ const navLabel = (href: string) => t(`nav.${href.replace(/\//g, '')}` as any);
     const setOpen = (v) => {
       panel.dataset.state = v ? 'open' : 'closed';
       panel.setAttribute('aria-hidden', v ? 'false' : 'true');
-      if ('inert' in panel) panel.inert = !v;
+      panel.inert = !v;
+      if (v) panel.querySelector('.mobile-nav__inner').scrollTop = 0;
       btn.setAttribute('aria-expanded', v ? 'true' : 'false');
       open && open.classList.toggle('hidden', v);
       close && close.classList.toggle('hidden', !v);
@@ -123,9 +127,22 @@ const navLabel = (href: string) => t(`nav.${href.replace(/\//g, '')}` as any);
     btn.addEventListener('click', () => setOpen(panel.dataset.state !== 'open'));
     // chiude toccando un link (la navigazione avviene comunque)
     panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && panel.dataset.state === 'open') setOpen(false);
+    const header = btn.closest('header');
+    header.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || panel.inert) return;
+      event.stopPropagation();
+      btn.focus({ preventScroll: true });
+      setOpen(false);
     });
+    header.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      // Ctrl+K deve poter restituire il focus alla voce del menu di partenza.
+      if (!panel.inert && next && !header.contains(next) && !next.closest('[data-cmdk-root]')) setOpen(false);
+    });
+    const desktop = matchMedia('(min-width: 48rem)');
+    const reset = () => setOpen(false);
+    desktop.addEventListener('change', reset);
+    document.addEventListener('astro:before-swap', () => desktop.removeEventListener('change', reset), { once: true });
   })();
 </script>
 

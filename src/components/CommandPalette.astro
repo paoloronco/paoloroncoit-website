@@ -46,33 +46,41 @@ const i18nStrings = {
 };
 ---
 
-<div data-cmdk-root class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label={t('header.openPalette')}>
-  <div data-cmdk-overlay class="absolute inset-0 bg-ink-900/70 backdrop-blur-sm"></div>
-
-  <div class="absolute left-1/2 top-[15vh] w-[92vw] max-w-xl -translate-x-1/2 overflow-hidden rounded-lg border border-ink-500 bg-ink-800 shadow-2xl">
-    <div class="flex items-center gap-3 border-b border-ink-600 px-4">
+<dialog id="site-search" data-cmdk-root closedby="any" aria-label={t('header.openPalette')}
+  class="mx-auto mt-[15vh] w-[92vw] max-w-xl overflow-hidden rounded-lg border border-ink-500 bg-ink-800 p-0 text-text shadow-2xl backdrop:bg-ink-900/70 backdrop:backdrop-blur-sm">
+    <div class="flex items-center gap-2 border-b border-ink-600 py-1 pl-4 pr-2">
       <svg class="h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path>
       </svg>
       <input
         data-cmdk-input
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="search-results"
+        aria-expanded="true"
         type="text"
         placeholder={i18nStrings.placeholder}
-        class="w-full bg-transparent py-3.5 text-sm text-text placeholder:text-muted focus:outline-none"
+        class="min-w-0 flex-1 bg-transparent px-1 py-2 text-base text-text placeholder:text-muted sm:text-sm"
         autocomplete="off"
         spellcheck="false"
         aria-label={i18nStrings.placeholder}
       />
-      <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/15 px-1.5 py-0.5 text-accent" title={t('ask.title')}>
+      <span class="hidden shrink-0 items-center gap-1 rounded-full bg-accent/15 px-1.5 py-0.5 text-accent min-[24rem]:inline-flex" title={t('ask.title')}>
         <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.7 5.6L19 9l-5.3 1.4L12 16l-1.7-5.6L5 9l5.3-1.4L12 2z"></path></svg>
         <span class="font-mono text-[10px] font-semibold tracking-wide">AI</span>
       </span>
-      <kbd class="hidden font-mono text-[10px] text-muted sm:block">ESC</kbd>
+      <kbd class="hidden font-mono text-[10px] text-text-dim sm:block" aria-hidden="true">ESC</kbd>
+      <form method="dialog">
+        <button type="submit" data-cmdk-close class="grid h-11 w-11 cursor-pointer place-items-center rounded-md text-text-dim hover:text-text"
+          aria-keyshortcuts="Escape" aria-label={en ? 'Close search' : 'Chiudi ricerca'}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </form>
     </div>
 
-    <ul data-cmdk-list class="max-h-[50vh] overflow-y-auto p-2" role="listbox"></ul>
-  </div>
-</div>
+    <ul data-cmdk-list id="search-results" class="max-h-[50vh] overflow-y-auto overscroll-contain p-2" role="listbox"
+      aria-label={en ? 'Search results' : 'Risultati di ricerca'} tabindex="-1"></ul>
+</dialog>
 
 <script is:inline data-astro-rerun define:vars={{ commands, i18nStrings }}>
   (() => {
@@ -80,36 +88,21 @@ const i18nStrings = {
     if (!root) return;
     const input = root.querySelector('[data-cmdk-input]');
     const list = root.querySelector('[data-cmdk-list]');
-    const overlay = root.querySelector('[data-cmdk-overlay]');
+    const trigger = document.querySelector('[data-cmdk-open]');
+    const closeButton = root.querySelector('[data-cmdk-close]');
     let items = [];
     let active = 0;
 
-    const hasTouchInput = () =>
-      (navigator.maxTouchPoints || 0) > 0 ||
-      (navigator.msMaxTouchPoints || 0) > 0 ||
-      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    const canAutoFocusInput = () =>
-      !hasTouchInput() &&
-      window.matchMedia &&
-      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const focusInput = () => {
-      if (canAutoFocusInput()) {
-        try { input.focus({ preventScroll: true }); } catch (_) {}
-      }
-    };
-    const blurInput = () => { try { input.blur(); } catch (_) {} };
-
-    const open = () => {
-      root.classList.remove('hidden');
+    function open(fromKeyboard) {
+      if (document.querySelector('dialog[open]')) return;
+      if (document.activeElement === document.body) trigger.focus({ preventScroll: true });
+      // Evita di aprire la tastiera virtuale quando si tocca il pulsante.
+      closeButton.autofocus = !fromKeyboard && matchMedia('(pointer: coarse)').matches;
       input.value = '';
       render('');
-      requestAnimationFrame(focusInput);
-    };
-    const close = () => {
-      root.classList.add('hidden');
-      blurInput();
-    };
-    const isOpen = () => !root.classList.contains('hidden');
+      root.showModal();
+      list.scrollTop = 0;
+    }
 
     function render(q) {
       const query = q.trim().toLowerCase();
@@ -135,7 +128,7 @@ const i18nStrings = {
         }
         const idx = items.length;
         items.push({ type: 'nav', href: c.href, newTab: c.newTab });
-        html += `<li role="option" data-idx="${idx}" class="cmdk-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm text-text-dim"><span class="min-w-0 truncate">${escapeHtml(c.name)}</span><span class="ml-3 font-mono text-[10px] text-muted">↵</span></li>`;
+        html += `<li role="option" id="search-option-${idx}" data-idx="${idx}" class="cmdk-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm text-text-dim"><span class="min-w-0 truncate">${escapeHtml(c.name)}</span><span aria-hidden="true" class="ml-3 font-mono text-[10px] text-muted">↵</span></li>`;
       });
 
       // Sezione "Chiedi all'AI" se c'è una query libera
@@ -143,7 +136,7 @@ const i18nStrings = {
         const idx = items.length;
         items.push({ type: 'ask', q: q.trim() });
         html += `<li class="px-2 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-muted" aria-hidden="true">${i18nStrings.askGroup}</li>`;
-        html += `<li role="option" data-idx="${idx}" class="cmdk-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm text-text-dim"><span>💬 "${escapeHtml(q.trim())}"</span><span class="font-mono text-[10px] text-muted">↵</span></li>`;
+        html += `<li role="option" id="search-option-${idx}" data-idx="${idx}" class="cmdk-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm text-text-dim"><span class="min-w-0 truncate">💬 "${escapeHtml(q.trim())}"</span><span aria-hidden="true" class="font-mono text-[10px] text-muted">↵</span></li>`;
       }
 
       if (items.length === 0) {
@@ -155,7 +148,10 @@ const i18nStrings = {
       highlight();
 
       list.querySelectorAll('.cmdk-item').forEach((el) => {
-        el.addEventListener('mouseenter', () => { active = Number(el.dataset.idx); highlight(); });
+        el.addEventListener('mousemove', () => {
+          const index = Number(el.dataset.idx);
+          if (index !== active) { active = index; highlight(); }
+        });
         el.addEventListener('click', () => exec(Number(el.dataset.idx)));
       });
     }
@@ -165,7 +161,11 @@ const i18nStrings = {
         const on = Number(el.dataset.idx) === active;
         el.classList.toggle('bg-ink-600', on);
         el.classList.toggle('text-text', on);
-        if (on) el.scrollIntoView({ block: 'nearest' });
+        el.setAttribute('aria-selected', String(on));
+        if (on) {
+          input.setAttribute('aria-activedescendant', el.id);
+          if (root.open) el.scrollIntoView({ block: 'nearest' });
+        }
       });
     }
 
@@ -175,7 +175,7 @@ const i18nStrings = {
       if (it.type === 'ask') {
         window.location.href = i18nStrings.askRoute + '?q=' + encodeURIComponent(it.q);
       } else if (it.newTab) {
-        close();
+        root.close();
         window.open(it.href, '_blank', 'noopener');
       } else {
         window.location.href = it.href;
@@ -187,25 +187,30 @@ const i18nStrings = {
     }
 
     input.addEventListener('input', (e) => render(e.target.value));
-    overlay.addEventListener('click', close);
-
-    // Listener su document idempotenti: rimuovo i precedenti (utile con le View Transitions).
-    const onKey = (e) => {
-      const mod = e.metaKey || e.ctrlKey;
-      if (mod && e.key.toLowerCase() === 'k') { e.preventDefault(); isOpen() ? close() : open(); return; }
-      if (!isOpen()) return;
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); highlight(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); highlight(); }
-      else if (e.key === 'Enter') { e.preventDefault(); exec(active); }
+    input.addEventListener('keydown', (event) => {
+      if (event.isComposing || event.keyCode === 229) return;
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        exec(active);
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        active = Math.max(0, Math.min(active + step, items.length - 1));
+        highlight();
+      }
+    });
+    trigger.addEventListener('click', (event) => open(event.detail === 0));
+    const shortcut = (event) => {
+      if (event.defaultPrevented || event.isComposing || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      if (event.repeat) return;
+      if (root.open) root.close();
+      else open(true);
     };
-    const onClick = (e) => { if (e.target.closest('[data-cmdk-open]')) open(); };
-
-    if (window.__cmdkKey) document.removeEventListener('keydown', window.__cmdkKey);
-    if (window.__cmdkClick) document.removeEventListener('click', window.__cmdkClick);
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('click', onClick);
-    window.__cmdkKey = onKey;
-    window.__cmdkClick = onClick;
+    document.addEventListener('keydown', shortcut);
+    document.addEventListener('astro:before-swap', () => {
+      document.removeEventListener('keydown', shortcut);
+      if (root.open) root.close();
+    }, { once: true });
   })();
 </script>

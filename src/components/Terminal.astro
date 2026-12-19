@@ -192,9 +192,9 @@ const T = {
 <div class="term-shell" data-term-shell>
   <div class="term" data-term>
     <div class="term__bar">
-      <button class="term__dot term__dot--close" style="background:#fb7185" type="button" data-term-action="close" aria-label={T.s.close} title={T.s.close}></button>
-      <button class="term__dot term__dot--minimize" style="background:#fbbf24" type="button" data-term-action="minimize" aria-label={T.s.minimize} title={T.s.minimize}></button>
-      <button class="term__dot term__dot--maximize" style="background:#34d399" type="button" data-term-action="maximize" aria-label={T.s.maximize} title={T.s.maximize}></button>
+      <button class="term__dot term__dot--close" type="button" data-term-action="close" aria-label={T.s.close} title={T.s.close}></button>
+      <button class="term__dot term__dot--minimize" type="button" data-term-action="minimize" aria-label={T.s.minimize} title={T.s.minimize}></button>
+      <button class="term__dot term__dot--maximize" type="button" data-term-action="maximize" aria-label={T.s.maximize} title={T.s.maximize}></button>
       <span class="term__title">{user}@{host} — zsh</span>
     </div>
     <div class="term__body" data-term-body>
@@ -297,6 +297,7 @@ const T = {
         }
         shell.classList.toggle('is-minimized', on);
         reopen.hidden = !on;
+        if (on) reopen.focus({ preventScroll: true });
       };
 
       function addLine(html, cls) {
@@ -470,7 +471,7 @@ const T = {
         const sp = line.indexOf(' ');
         const name = (sp < 0 ? line : line.slice(0, sp)).toLowerCase();
         const arg = sp < 0 ? '' : line.slice(sp + 1).trim();
-        if (name === 'clear' || name === 'cls') { log.innerHTML = ''; return; }
+        if (name === 'clear' || name === 'cls') { log.replaceChildren(); return; }
         const fn = commands[name];
         let out;
         try {
@@ -501,7 +502,7 @@ const T = {
           e.preventDefault();
           if (history.length) { hi = Math.min(history.length, hi + 1); input.value = history[hi] || ''; caretEnd(); }
         } else if ((e.key === 'l' || e.key === 'L') && (e.ctrlKey || e.metaKey)) {
-          e.preventDefault(); log.innerHTML = '';
+          e.preventDefault(); log.replaceChildren();
         }
       });
       body.addEventListener('click', (e) => {
@@ -523,6 +524,7 @@ const T = {
             setMinimized(true);
           } else if (action === 'maximize' && shell) {
             setMaximized(!shell.classList.contains('is-maximized'));
+            if (document.activeElement === document.body) btn.focus({ preventScroll: true });
           }
         });
       });

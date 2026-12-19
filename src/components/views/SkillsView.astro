@@ -91,7 +91,7 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
     </section>
 
     {areas.map((area) => (
-      <dialog class="skill-dialog" id={`skills-dialog-${area.id}`} data-skill-dialog={area.id}
+      <dialog closedby="any" class="skill-dialog" id={`skills-dialog-${area.id}`} data-skill-dialog={area.id}
         style={`--area-color:${area.color}`} aria-labelledby={`dialog-title-${area.id}`} data-results-label={copy.results}>
         <header class="skill-dialog-header">
           <h2 id={`dialog-title-${area.id}`}>{area.title[lang]}</h2>
@@ -101,9 +101,11 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
               <input id={`skills-search-${area.id}`} data-skill-search type="search"
                 aria-label={`${copy.search}: ${area.title[lang]}`} placeholder={copy.placeholder} autocomplete="off" />
             </div>
-            <button type="button" class="skill-dialog-close" data-dialog-close aria-label={copy.close} autofocus>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
-            </button>
+            <form method="dialog">
+              <button type="submit" class="skill-dialog-close" data-dialog-close aria-label={copy.close} autofocus>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              </button>
+            </form>
           </div>
         </header>
         <div class="skill-dialog-body">
@@ -206,17 +208,6 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
     root.dataset.ready = 'true';
     const normalize = (value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
     const dialogs = Array.from(root.querySelectorAll('[data-skill-dialog]'));
-    let activeDialog = null;
-    let opener = null;
-    let lockedBody = null;
-    let previousOverflow = '';
-    let previousPadding = '';
-    const unlock = () => {
-      if (!lockedBody) return;
-      lockedBody.style.overflow = previousOverflow;
-      lockedBody.style.paddingRight = previousPadding;
-      lockedBody = null;
-    };
     dialogs.forEach((dialog) => {
       const input = dialog.querySelector('[data-skill-search]');
       const items = Array.from(dialog.querySelectorAll('[data-skill]'));
@@ -243,44 +234,16 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
         status.textContent = query ? `${dialog.dataset.resultsLabel}: ${total}` : '';
         empty.hidden = !query || total > 0;
       });
-      dialog.querySelector('[data-dialog-close]').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (event) => {
-        if (event.target !== dialog) return;
-        const bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        if (activeDialog !== dialog) return;
-        activeDialog = null;
-        unlock();
-        if (opener?.isConnected) opener.focus({ preventScroll: true });
-        opener = null;
-      });
     });
     root.querySelectorAll('[data-skill-open]').forEach((button) => {
       button.addEventListener('click', () => {
         const dialog = dialogs.find((item) => item.dataset.skillDialog === button.dataset.skillOpen);
-        if (!dialog || dialog.open || activeDialog) return;
+        if (!dialog || document.querySelector('dialog[open]')) return;
         const input = dialog.querySelector('[data-skill-search]');
         input.value = '';
         input.dispatchEvent(new Event('input'));
-        opener = button;
-        activeDialog = dialog;
-        lockedBody = document.body;
-        previousOverflow = lockedBody.style.overflow;
-        previousPadding = lockedBody.style.paddingRight;
-        const scrollbar = innerWidth - document.documentElement.clientWidth;
-        const padding = parseFloat(getComputedStyle(lockedBody).paddingRight) || 0;
-        lockedBody.style.overflow = 'hidden';
-        if (scrollbar) lockedBody.style.paddingRight = `${padding + scrollbar}px`;
         dialog.showModal();
       });
     });
-    document.addEventListener('astro:before-swap', () => {
-      if (activeDialog?.open) activeDialog.close();
-      activeDialog = null;
-      opener = null;
-      unlock();
-    }, { once: true });
   })();
 </script>
