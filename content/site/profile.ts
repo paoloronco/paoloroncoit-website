@@ -14,6 +14,9 @@ export const site = {
   url: 'https://paoloronco.it',
   socials: {
     github: 'https://github.com/paoloronco',
+    docker: 'https://hub.docker.com/u/paoloronco',
+    npm: 'https://www.npmjs.com/~paoloronco',
+    googlePlay: 'https://play.google.com/store/apps/dev?id=6613252133129725034',
     huggingface: 'https://huggingface.co/paoloronco',
     linkedin: 'https://linkedin.com/in/paolo-ronco',
     readytensor: 'https://app.readytensor.ai/users/paolo.ronco2000',

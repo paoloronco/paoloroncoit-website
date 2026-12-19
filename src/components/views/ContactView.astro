@@ -9,37 +9,69 @@ const t = useTranslations(lang);
 const metaDescription = t('contact.meta').replace('{email}', site.email);
 const mailto = `mailto:${site.email}`;
 
-const profiles = [
+const groups = [
   {
-    label: 'GitHub',
-    handle: '@paoloronco',
-    note: t('contact.githubNote'),
-    href: site.socials.github,
-    logo: 'github-mark.png',
-    markClass: 'invert',
+    title: t('contact.development'),
+    profiles: [
+      {
+        label: 'GitHub',
+        handle: '@paoloronco',
+        note: t('contact.githubNote'),
+        href: site.socials.github,
+        logo: 'github-mark.png',
+        markClass: 'invert scale-110',
+      },
+      {
+        label: 'Docker Hub',
+        handle: 'paoloronco',
+        note: t('contact.dockerNote'),
+        href: site.socials.docker,
+        logo: 'docker.svg',
+      },
+      {
+        label: 'npm',
+        handle: '~paoloronco',
+        note: t('contact.npmNote'),
+        href: site.socials.npm,
+        logo: 'npm.svg',
+        markClass: 'object-contain scale-90',
+      },
+      {
+        label: 'n8n Creator',
+        handle: '@paoloronco',
+        note: t('contact.n8nNote'),
+        href: site.socials.n8n,
+        logo: 'n8n.svg',
+      },
+      {
+        label: 'Google Play Developer',
+        handle: 'Paolo Ronco',
+        note: t('contact.googlePlayNote'),
+        href: site.socials.googlePlay,
+        logo: 'google-play.svg',
+        markClass: 'object-contain scale-90',
+      },
+    ],
   },
   {
-    label: 'LinkedIn',
-    handle: 'paolo-ronco',
-    note: t('contact.linkedinNote'),
-    href: site.socials.linkedin,
-    logo: 'linkedin.png',
-    markClass: 'object-right',
-  },
-  {
-    label: 'Hugging Face',
-    handle: '@paoloronco',
-    note: t('contact.hfNote'),
-    href: site.socials.huggingface,
-    logo: 'huggingface.png',
-    markClass: 'object-[4%_center] scale-125',
-  },
-  {
-    label: 'Ready Tensor',
-    handle: '@paolo.ronco2000',
-    note: t('contact.readyTensorNote'),
-    href: site.socials.readytensor,
-    logo: 'readytensor.svg',
+    title: t('contact.publications'),
+    profiles: [
+      {
+        label: 'Hugging Face',
+        handle: '@paoloronco',
+        note: t('contact.hfNote'),
+        href: site.socials.huggingface,
+        logo: 'huggingface.png',
+        markClass: 'object-cover object-[4%_center] scale-125',
+      },
+      {
+        label: 'Ready Tensor',
+        handle: '@paolo.ronco2000',
+        note: t('contact.readyTensorNote'),
+        href: site.socials.readytensor,
+        logo: 'readytensor.svg',
+      },
+    ],
   },
 ];
 ---
@@ -53,7 +85,7 @@ const profiles = [
       <svg class="flight pointer-events-none absolute top-10 -right-[1%] w-[49%] -translate-y-1/2 sm:top-1/2 sm:right-0 sm:h-full sm:w-[45%]"
         viewBox="0 0 450 180" fill="none" aria-hidden="true">
         <path d="M4 135C69 144 152 139 164 93C174 54 117 54 120 93C124 142 218 143 283 91"
-          stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 7" stroke-linecap="round" class="hidden text-accent/70 sm:block" />
+          stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 7" stroke-linecap="round" class="hidden text-accent/70 md:block" />
         <g stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4">
           <path d="M260 69 400 27 306 88Z" fill="#91bbff" stroke="#b3d2ff" />
           <path d="M306 88 400 27 304 124Z" fill="#2455b0" stroke="#6b9efb" />
@@ -82,32 +114,42 @@ const profiles = [
             </svg>
             <span aria-live="polite" data-copy-label>{t('contact.copy')}</span>
           </button>
+          <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer"
+            class="mail-action border border-ink-500 text-text-dim hover:border-accent hover:text-text"
+            aria-label="LinkedIn · paolo-ronco" title="LinkedIn · paolo-ronco">
+            <img src="/logos/social/linkedin.png" alt="" width="18" height="18" class="size-[1.125rem] object-cover object-right" />
+            <span class="hidden min-[460px]:inline">LinkedIn</span>
+          </a>
           <span role="status" data-copy-status class="basis-full text-sm text-text-dim empty:hidden"></span>
         </div>
       </div>
     </div>
 
-    <h2 class="mt-8 mb-3 text-2xl font-semibold tracking-tight">{t('contact.socialTitle')}</h2>
-    <ul class="divide-y divide-ink-600 border-y border-ink-600">
-      {profiles.map(({ href, label, handle, logo, markClass, note }) => (
-        <li>
-          <a href={href} target="_blank" rel="noopener noreferrer"
-            class="group grid grid-cols-[2rem_1fr_auto] items-center gap-x-4 gap-y-2 py-5 sm:grid-cols-[2rem_11rem_1fr_auto] sm:py-4 md:gap-x-6">
-            <img src={`/logos/social/${logo}`} alt="" width="32" height="32"
-              class:list={['size-8 object-cover', markClass]} />
-            <span>
-              <span class="block font-display text-lg font-semibold transition-colors group-hover:text-accent group-focus-visible:text-accent">{label}</span>
-              <span class="block font-mono text-xs leading-5 text-muted">{handle}</span>
-            </span>
-            <span class="col-span-2 col-start-2 row-start-2 text-[0.9375rem] leading-relaxed text-pretty text-text-dim sm:col-span-1 sm:col-start-auto sm:row-auto">{note}</span>
-            <svg aria-hidden="true" class="size-5 text-muted transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent group-focus-visible:text-accent"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 19 19 5M6 5h13v13" />
-            </svg>
-          </a>
-        </li>
-      ))}
-    </ul>
+    {groups.map(({ title, profiles }) => (
+      <section class="mt-10">
+        <h2 class="mb-3 text-2xl font-semibold tracking-tight">{title}</h2>
+        <ul class="divide-y divide-ink-600 border-y border-ink-600">
+          {profiles.map(({ href, label, handle, logo, markClass, note }) => (
+            <li>
+              <a href={href} target="_blank" rel="noopener noreferrer"
+                class="group grid grid-cols-[2rem_1fr_auto] items-center gap-x-4 gap-y-2 py-5 sm:grid-cols-[2rem_13rem_1fr_auto] sm:py-4 md:gap-x-6">
+                <img src={`/logos/social/${logo}`} alt="" width="32" height="32"
+                  class:list={['size-8', markClass ?? 'object-contain']} />
+                <span>
+                  <span class="block font-display text-lg font-semibold transition-colors group-hover:text-accent group-focus-visible:text-accent">{label}</span>
+                  <span class="block font-mono text-xs leading-5 text-muted">{handle}</span>
+                </span>
+                <span class="col-span-2 col-start-2 row-start-2 text-[0.9375rem] leading-relaxed text-pretty text-text-dim sm:col-span-1 sm:col-start-auto sm:row-auto">{note}</span>
+                <svg aria-hidden="true" class="size-5 text-muted transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent group-focus-visible:text-accent"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 19 19 5M6 5h13v13" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </section>
 </Base>
 
@@ -126,7 +168,11 @@ const profiles = [
     transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   }
   .flight { mask-image: linear-gradient(to right, transparent, black 24%); }
-  [data-copy-email] { min-width: 8rem; }
+  [data-copy-email] { min-width: 8.375rem; }
+  @media (max-width: 24rem) {
+    .mail-action svg { display: none; }
+    [data-copy-email] { min-width: 6rem; }
+  }
 </style>
 
 <script>
