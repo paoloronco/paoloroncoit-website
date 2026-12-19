@@ -35,7 +35,7 @@ export const legal: Record<LegalKey, LegalDoc> = {
   <li><strong>Conservazione del chatbot:</strong> domande, risposte, data e ora sono conservate senza una scadenza automatica nelle esecuzioni e in una data table n8n. Puoi chiedere accesso o cancellazione via email, fornendo il contesto necessario per individuare i messaggi.</li>
   <li><strong>Analytics:</strong> Google Analytics e Microsoft Clarity si attivano dopo il consenso. Puoi modificare o revocare le scelte dalle preferenze cookie nel footer.</li>
 </ul>
-<p>Questo riepilogo accompagna il <a href="/legal/privacy-policy.html">testo completo dell'informativa</a>, che descrive dati trattati, finalità, fornitori, trasferimenti e diritti. Consulta anche la <a href="/cookie">Cookie Policy</a> e l'inventario del CMP per le categorie di cookie rilevate.</p>
+<p>Questo riepilogo accompagna il <a href="/legal/privacy-policy.html">testo completo dell'informativa</a>, che descrive dati trattati, finalità, fornitori, trasferimenti e diritti. Consulta anche la <a href="/cookie">Cookie Policy</a> per le categorie di cookie.</p>
 `,
       en: `
 <p>The full Privacy Policy for <strong>Paolo Ronco</strong>, updated on October 21, 2026 and published in Termly, is available below:</p>
@@ -47,7 +47,7 @@ export const legal: Record<LegalKey, LegalDoc> = {
   <li><strong>Chatbot retention:</strong> queries, responses, dates and times are retained indefinitely in n8n executions and a data table, without an automatic deletion deadline. You can request access or erasure by email, providing enough context to locate your messages.</li>
   <li><strong>Analytics:</strong> Google Analytics and Microsoft Clarity load after consent. You can change or withdraw your choices through the cookie preferences link in the footer.</li>
 </ul>
-<p>This summary accompanies the <a href="/legal/privacy-policy.html">full Privacy Policy</a>, which describes the data processed, purposes, providers, transfers and your rights. See also the <a href="/en/cookie">Cookie Policy</a> and the CMP inventory for detected cookie categories.</p>
+<p>This summary accompanies the <a href="/legal/privacy-policy.html">full Privacy Policy</a>, which describes the data processed, purposes, providers, transfers and your rights. See also the <a href="/en/cookie">Cookie Policy</a> for cookie categories.</p>
 `,
     },
   },
@@ -66,31 +66,30 @@ export const legal: Record<LegalKey, LegalDoc> = {
 <p>I cookie sono piccoli file di testo che i siti visitati inviano al dispositivo dell'utente, dove vengono memorizzati per essere ritrasmessi agli stessi siti alla visita successiva. Tecnologie simili (es. local storage, pixel) possono svolgere funzioni analoghe. I cookie si distinguono in <strong>tecnici</strong> (necessari al funzionamento) e di <strong>analisi/profilazione</strong> (soggetti a consenso).</p>
 
 <h2>2. Gestione del consenso</h2>
-<p>Al primo accesso viene mostrato un banner tramite la piattaforma di gestione del consenso <strong>Termly</strong>, che consente di accettare, rifiutare o personalizzare l'uso dei cookie non necessari. I cookie diversi da quelli tecnici vengono installati solo previo consenso. È possibile modificare o revocare le scelte in qualsiasi momento riaprendo il pannello delle preferenze cookie dal link «Preferenze cookie» nel footer.</p>
+<p>Al primo accesso puoi accettare o rifiutare i cookie analitici. Fino alla tua accettazione Google Analytics e Microsoft Clarity restano disattivati. Puoi cambiare scelta o revocare il consenso in qualsiasi momento da «Preferenze cookie» in fondo alla pagina.</p>
 
 <h2>3. Tipologie di cookie utilizzati</h2>
 <h3>Cookie tecnici e necessari</h3>
-<p>Indispensabili al corretto funzionamento del Sito e alla memorizzazione delle preferenze (incluse quelle sui cookie e sulla lingua). Non richiedono consenso. Rientrano in questa categoria le preferenze del CMP Termly salvate nel local storage e le preferenze salvate localmente dal browser (es. lingua, vista delle competenze).</p>
+<p>Indispensabili al corretto funzionamento del Sito e alla memorizzazione delle preferenze (incluse quelle sui cookie e sulla lingua). Non richiedono consenso. Rientrano in questa categoria la scelta sui cookie salvata nella memoria locale del browser e la preferenza di lingua.</p>
 <h3>Cookie analitici e di statistica</h3>
-<p>Utilizzati, previo consenso, per raccogliere informazioni in forma aggregata sull'uso del Sito (pagine visitate, durata, provenienza) al fine di migliorarne i contenuti. Sono erogati da Google Analytics e Microsoft Clarity e attivati in base alle preferenze espresse tramite Termly.</p>
+<p>Utilizzati, previo consenso, per raccogliere informazioni in forma aggregata sull'uso del Sito (pagine visitate, durata, provenienza) al fine di migliorarne i contenuti. Sono erogati da Google Analytics e Microsoft Clarity.</p>
 
 <h2>4. Elenco dei principali cookie/servizi</h2>
 <table>
   <thead><tr><th>Servizio</th><th>Fornitore</th><th>Finalità</th></tr></thead>
   <tbody>
-    <tr><td>Termly</td><td>Termly</td><td>Memorizzazione delle preferenze sul consenso (tecnico)</td></tr>
+    <tr><td>paoloronco.analytics.v1</td><td>paoloronco.it</td><td>Memorizzazione delle preferenze sul consenso (tecnico)</td></tr>
     <tr><td>Google Analytics (es. _ga, _ga_*)</td><td>Google</td><td>Statistiche di utilizzo (analitico)</td></tr>
     <tr><td>Microsoft Clarity (es. _clck, _clsk)</td><td>Microsoft</td><td>Analisi di utilizzo e mappe di interazione (analitico), ove attivo</td></tr>
   </tbody>
 </table>
-<p>Durata e dettaglio dei singoli cookie sono indicati nel pannello delle preferenze del banner, che riflette lo stato effettivo del Sito al momento della visita.</p>
+<p>Il sito ricorda la scelta in questo browser per 180 giorni. Se cancelli i dati del sito, il banner ricompare alla visita successiva.</p>
 
 <h2>5. Come gestire o disattivare i cookie</h2>
 <p>Oltre al pannello delle preferenze del Sito, è possibile gestire o eliminare i cookie tramite le impostazioni del proprio browser. La disattivazione dei cookie tecnici può compromettere alcune funzionalità. Per approfondire:</p>
 <ul>
   <li><a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">Google — Tipi di cookie</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Google</a></li>
   <li><a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Informativa privacy Microsoft</a></li>
-  <li><a href="https://termly.io/our-privacy-policy/" target="_blank" rel="noopener">Privacy Termly</a></li>
 </ul>
 
 <h2>6. Modifiche</h2>
@@ -103,31 +102,30 @@ export const legal: Record<LegalKey, LegalDoc> = {
 <p>Cookies are small text files that visited websites send to the user's device, where they are stored and re-sent to the same sites on a later visit. Similar technologies (e.g. local storage, pixels) may perform analogous functions. Cookies are divided into <strong>technical</strong> (necessary for operation) and <strong>analytics/profiling</strong> (subject to consent).</p>
 
 <h2>2. Consent management</h2>
-<p>On first access, a banner is shown through the consent management platform <strong>Termly</strong>, which lets you accept, reject or customize the use of non-necessary cookies. Cookies other than technical ones are installed only after consent. You can change or withdraw your choices at any time by reopening the cookie preferences panel using the “Consent preferences” link in the footer.</p>
+<p>On your first visit you can accept or reject analytics cookies. Google Analytics and Microsoft Clarity remain off until you accept. You can change your choice or withdraw consent at any time using “Consent preferences” in the footer.</p>
 
 <h2>3. Types of cookies used</h2>
 <h3>Technical and necessary cookies</h3>
-<p>Essential for the proper functioning of the Site and for storing preferences (including cookie and language choices). They do not require consent. This category includes Termly CMP preferences saved in local storage and preferences stored locally by the browser (e.g. language, skills view).</p>
+<p>Essential for the proper functioning of the Site and for storing preferences (including cookie and language choices). They do not require consent. This category includes the cookie choice saved in local storage and your language preference.</p>
 <h3>Analytics and statistical cookies</h3>
-<p>Used, subject to consent, to collect aggregate information about the use of the Site (pages visited, duration, source) in order to improve its content. They are provided by Google Analytics and Microsoft Clarity and enabled according to the preferences expressed through Termly.</p>
+<p>Used, subject to consent, to collect aggregate information about the use of the Site (pages visited, duration, source) in order to improve its content. They are provided by Google Analytics and Microsoft Clarity.</p>
 
 <h2>4. Main cookies/services</h2>
 <table>
   <thead><tr><th>Service</th><th>Provider</th><th>Purpose</th></tr></thead>
   <tbody>
-    <tr><td>Termly</td><td>Termly</td><td>Stores consent preferences (technical)</td></tr>
+    <tr><td>paoloronco.analytics.v1</td><td>paoloronco.it</td><td>Stores consent preferences (technical)</td></tr>
     <tr><td>Google Analytics (e.g. _ga, _ga_*)</td><td>Google</td><td>Usage statistics (analytics)</td></tr>
     <tr><td>Microsoft Clarity (e.g. _clck, _clsk)</td><td>Microsoft</td><td>Usage analytics and interaction maps (analytics), where active</td></tr>
   </tbody>
 </table>
-<p>The duration and details of individual cookies are shown in the banner's preferences panel, which reflects the actual state of the Site at the time of the visit.</p>
+<p>The site remembers your choice in this browser for 180 days. If you clear site data, the banner reappears on your next visit.</p>
 
 <h2>5. How to manage or disable cookies</h2>
 <p>In addition to the Site's preferences panel, you can manage or delete cookies through your browser settings. Disabling technical cookies may impair some features. For more information:</p>
 <ul>
   <li><a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">Google — Types of cookies</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy</a></li>
   <li><a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a></li>
-  <li><a href="https://termly.io/our-privacy-policy/" target="_blank" rel="noopener">Termly Privacy</a></li>
 </ul>
 
 <h2>6. Changes</h2>

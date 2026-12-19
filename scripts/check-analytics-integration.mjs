@@ -1,101 +1,80 @@
-import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const mode = process.argv[2];
-assert.ok(mode === 'enabled' || mode === 'disabled', 'Usage: node scripts/check-analytics-integration.mjs <enabled|disabled>');
+assert.ok(['enabled', 'disabled'].includes(mode), 'Usage: node scripts/check-analytics-integration.mjs <enabled|disabled>');
+const policy = readFileSync('dist/_headers', 'utf8').match(/^\s*Content-Security-Policy: (.+)$/m)?.[1];
+assert.ok(policy?.startsWith("script-src 'self'") && !policy.includes("'unsafe-inline'"));
+assert.ok(!policy.includes('googletagmanager.com/gtm.js'));
 
-const html = fs.readFileSync('dist/index.html', 'utf8');
-const expected = [
-  'G-TEST123456',
-  'claritytestid',
-  'app.termly.io/resource-blocker/8c058474-ccc0-4a3d-8d39-5cdebac8b508?autoBlock=on',
-  'googletagmanager.com/gtag/js',
-  'clarity.ms/tag/',
-  "window.Termly.on('initialized'",
-  "window.Termly.on('consent'",
-];
-
-assert.ok(!/cookieyes|cky-consent/i.test(html), 'Old CMP references must be removed');
-assert.match(html.match(/<script\b[^>]*>/)?.[0] || '', /app\.termly\.io\/resource-blocker\//, 'Termly must be the first script');
-assert.ok(html.includes('window.displayPreferenceModal()'), 'Footer consent preferences link is missing');
-
-if (mode === 'enabled') {
-  for (const marker of expected) assert.ok(html.includes(marker), `Missing enabled analytics marker: ${marker}`);
-  assert.ok(html.includes('consentv2'), 'Microsoft Clarity ConsentV2 signal is missing');
-} else {
-  for (const marker of ['googletagmanager.com/gtag/js', 'clarity.ms/tag/', "window.Termly.on('consent'"]) {
-    assert.ok(!html.includes(marker), `Disabled build contains provider marker: ${marker}`);
+for (const path of ['index.html', 'en/index.html', '404.html', 'skills/index.html']) {
+  const html = readFileSync('dist/' + path, 'utf8');
+  assert.doesNotMatch(html, /termly.io\/resource-blocker|<script[^>]+src="https:\/\/(?:www\.)?(?:googletagmanager\.com|clarity\.ms)/i);
+  assert.match(html, /data-cookie-preferences/);
+  assert.equal(html.includes('data-google="G-TEST123456"'), mode === 'enabled');
+  assert.equal(html.includes('data-clarity="claritytestid"'), mode === 'enabled');
+  if (mode === 'disabled') assert.doesNotMatch(html, /data-(google|clarity)=".+?"/);
+  for (const [, attrs, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (!code.trim() || attrs.includes('application/ld+json')) continue;
+    const hash = createHash('sha256').update(code.replace(/\r\n?/g, '\n')).digest('base64');
+    assert.ok(policy.includes(`'sha256-${hash}'`), `Missing inline script hash in ${path}`);
   }
 }
 
-const source = fs.readFileSync('src/components/Analytics.astro', 'utf8');
-const script = [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
-  .find((match) => match[1].includes('document.currentScript'))[1];
-
-function simulate(initialState, available = true) {
-  let state = initialState;
-  let reloads = 0;
-  const listeners = {};
+const script = readFileSync('src/components/Analytics.astro', 'utf8').match(/<script is:inline>([\s\S]*?)<\/script>/)[1];
+function simulate(saved, blocked = false) {
+  const events = {};
   const scripts = [];
-  const insert = (element) => scripts.push(element);
-  const window = {
-    location: { reload: () => reloads++ },
-    ...(available && { Termly: {
-      on: (event, callback) => { listeners[event] = callback; },
-      getConsentState: () => state,
-    } }),
+  let reloads = 0;
+  let stored = JSON.stringify(saved);
+  const localStorage = {
+    getItem() { if (blocked) throw Error(); return stored; },
+    setItem(_, value) { if (blocked) throw Error(); stored = value; },
   };
+  const button = choice => ({ dataset: { choice }, addEventListener(_, fn) { this.click = fn; } });
+  const yes = button('yes'), no = button('no');
+  const banner = {
+    dataset: { google: 'G-TEST123456', clarity: 'claritytestid' },
+    querySelectorAll: () => [yes, no],
+  };
+  const addEventListener = (name, fn) => { events[name] = fn; };
+  const window = { addEventListener };
   const document = {
-    currentScript: { getAttribute: (name) => name === 'data-google-analytics-id' ? 'G-TEST123456' : 'claritytestid' },
-    createElement: () => ({ setAttribute(name, value) { this[name] = value; } }),
-    head: { appendChild: insert },
-    getElementsByTagName: () => [{ parentNode: { insertBefore: insert } }],
+    cookie: '', addEventListener, getElementById: () => banner, querySelector: () => ({ addEventListener }),
+    createElement: () => ({}), head: { appendChild: element => scripts.push(element.src) },
   };
-  vm.runInNewContext(script, { window, document });
-  return {
-    window, scripts,
-    get reloads() { return reloads; },
-    consent(nextState) { state = nextState; listeners.consent({ consentState: state }); },
-    initialize(nextState) { state = nextState; listeners.initialized({}); },
-  };
+  const location = { reload() { reloads++; } };
+  class ResizeObserver { disconnect() {} observe() {} }
+  vm.runInNewContext(script, { document, window, location, localStorage, ResizeObserver });
+  events['astro:page-load']();
+  return { window, scripts, yes, no, banner, events, get reloads() { return reloads; } };
 }
 
-for (const state of [undefined, {}, { analytics: false }, { analytics: 'true' }]) {
-  assert.equal(simulate(state).scripts.length, 0, 'No tracking without explicit analytics consent');
+const time = Date.now();
+for (const state of [undefined, {}, { allowed: false, time }, { allowed: 'true', time },
+  { allowed: true, time: 0 }, { allowed: true, time: time + 86400000 }]) {
+  assert.equal(simulate(state).scripts.length, 0);
 }
-assert.equal(simulate({ analytics: true }, false).scripts.length, 0, 'A failed CMP must fail closed');
-assert.equal(simulate({ analytics: true }).scripts.length, 2, 'Restore stored consent');
-const session = simulate(undefined);
-session.initialize({ analytics: false });
+const blocked = simulate(undefined, true);
+blocked.yes.click();
+assert.equal(blocked.scripts.length, 0);
+assert.equal(simulate({ allowed: true, time }).scripts.length, 2);
+const session = simulate();
+assert.equal(session.banner.hidden, false);
+session.no.click();
+session.events['astro:page-load']();
+assert.equal(session.banner.hidden, true);
 assert.equal(session.scripts.length, 0);
-session.consent({ analytics: true });
-session.consent({ analytics: true });
-assert.equal(session.scripts.length, 2, 'Do not duplicate trackers on repeated consent events');
-assert.ok(session.scripts.every((element) => element['data-categories'] === 'analytics'));
-assert.equal(session.window['ga-disable-G-TEST123456'], false);
+session.yes.click();
+session.events['astro:page-load']();
+session.yes.click();
+assert.deepEqual(session.scripts, ['https://www.googletagmanager.com/gtag/js?id=G-TEST123456', 'https://www.clarity.ms/tag/claritytestid']);
 assert.equal(session.window.clarity.q.at(-1)[1].analytics_Storage, 'granted');
-session.consent({ analytics: false });
+assert.equal(session.window.dataLayer[0][2].ad_storage, 'denied');
+session.no.click();
 assert.equal(session.window['ga-disable-G-TEST123456'], true);
-assert.equal(session.window.dataLayer.at(-1)[2].analytics_storage, 'denied');
 assert.equal(session.window.clarity.q.at(-1)[1].analytics_Storage, 'denied');
-assert.equal(session.reloads, 1, 'Withdrawal must stop already-running trackers');
-
-const navigationScript = [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
-  .find((match) => match[1].includes('astro:before-swap'))[1];
-let beforeSwap;
-let banner = {};
-const termlyStyle = { textContent: '.termly-styles-root{}' };
-const moved = [];
-vm.runInNewContext(navigationScript, { document: {
-  addEventListener: (event, callback) => { assert.equal(event, 'astro:before-swap'); beforeSwap = callback; },
-  getElementById: () => banner,
-  head: { querySelectorAll: () => [termlyStyle, { textContent: '.site{}' }] },
-} });
-const swap = { newDocument: { body: { prepend: (node) => moved.push(node) }, head: { appendChild: (node) => moved.push(node) } } };
-beforeSwap(swap);
-assert.deepEqual(moved, [banner, termlyStyle], 'Keep the CMP and its styles when Astro replaces the page');
-banner = null;
-assert.doesNotThrow(() => beforeSwap(swap), 'Navigation must work when the CMP is unavailable');
-
+assert.equal(session.reloads, 1);
 console.log(`Analytics integration check passed (${mode}).`);

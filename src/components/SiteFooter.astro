@@ -91,7 +91,7 @@ const networkLinks = [
       <span class="text-ink-600" aria-hidden="true">·</span>
       <a class="hover:text-accent" href={localizePath('/cookie', lang)}>{t('footer.cookie')}</a>
       <span class="text-ink-600" aria-hidden="true">·</span>
-      <a class="hover:text-accent" href={localizePath('/cookie', lang)} onclick="if (window.displayPreferenceModal) { window.displayPreferenceModal(); return false; }">{t('footer.consentPreferences')}</a>
+      <a class="hover:text-accent" href={localizePath('/cookie', lang)} data-cookie-preferences aria-controls="cookie-preferences">{t('footer.consentPreferences')}</a>
     </nav>
   </div>
 </footer>

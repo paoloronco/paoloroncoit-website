@@ -1,94 +1,158 @@
 ---
-const googleAnalyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID?.trim();
-const microsoftClarityId = import.meta.env.PUBLIC_MICROSOFT_CLARITY_ID?.trim();
-
-const googleAnalyticsEnabled = Boolean(googleAnalyticsId);
-const microsoftClarityEnabled = Boolean(microsoftClarityId);
-const analyticsEnabled = googleAnalyticsEnabled || microsoftClarityEnabled;
+import { getLangFromUrl, localizePath, useTranslations } from '@/i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const google = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID?.trim();
+const clarity = import.meta.env.PUBLIC_MICROSOFT_CLARITY_ID?.trim();
+const providers = [google && 'Google Analytics', clarity && 'Microsoft Clarity'].filter(Boolean).join(lang === 'it' ? ' e ' : ' and ');
+const it = lang === 'it';
 ---
 
-<script is:inline id="termly" src="https://app.termly.io/resource-blocker/8c058474-ccc0-4a3d-8d39-5cdebac8b508?autoBlock=on"></script>
+<aside id="cookie-preferences" hidden data-nosnippet aria-labelledby="cookie-title"
+  data-google={google} data-clarity={clarity}
+  class="fixed inset-x-0 bottom-0 z-40 overflow-auto border-t border-ink-500 bg-ink-800 text-sm text-text-dim shadow-2xl">
+  <div class="site-width flex flex-col gap-3 py-4 md:flex-row md:items-center md:gap-6">
+    <div class="flex-1">
+      <p class="mb-1 font-semibold text-text" id="cookie-title">{t('footer.consentPreferences')}</p>
+      <p>
+        {providers
+          ? (it ? `Con il tuo consenso usiamo ${providers} per capire come viene usato il sito. Puoi cambiare scelta in fondo alla pagina.`
+            : `With your consent we use ${providers} to understand how visitors use the site. You can change your choice in the footer.`)
+          : (it ? 'Le statistiche sono disattivate.' : 'Analytics are disabled.')}
+        <a class="whitespace-nowrap text-accent underline underline-offset-2" href={localizePath('/cookie', lang)}>{t('footer.cookie')}</a>
+      </p>
+      <p class="mt-1 font-medium text-text" data-current hidden>
+        <span data-enabled>{it ? 'Statistiche attive' : 'Analytics enabled'}</span>
+        <span data-disabled>{it ? 'Statistiche disattivate' : 'Analytics disabled'}</span>
+      </p>
+    </div>
+    <div class="flex shrink-0 gap-3">
+      <button class="min-h-11 flex-1 cursor-pointer rounded-md border border-ink-500 bg-ink-700 px-4 font-medium text-text hover:border-accent" type="button" data-choice="no">
+        {providers ? (it ? 'Rifiuta' : 'Reject') : (it ? 'Chiudi' : 'Close')}
+      </button>
+      {providers && <button class="min-h-11 flex-1 cursor-pointer rounded-md border border-ink-500 bg-ink-700 px-4 font-medium text-text hover:border-accent" type="button" data-choice="yes">
+        {it ? 'Accetta' : 'Accept'}
+      </button>}
+    </div>
+  </div>
+</aside>
 
-<script is:inline data-categories="essential">
-  // shortcut: preserve Termly's injected markup across Astro swaps; revisit if its root/style markers change.
-  document.addEventListener('astro:before-swap', (event) => {
-    const banner = document.getElementById('termly-code-snippet-support');
-    if (banner) event.newDocument.body.prepend(banner);
-    document.head.querySelectorAll('style').forEach((style) => {
-      if (style.textContent.includes('termly-')) event.newDocument.head.appendChild(style);
+<style>
+  #cookie-preferences {
+    max-height: 55vh;
+    max-height: 55dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  :global(html) { scroll-padding-bottom: var(--chat-cookie-offset, 0px); }
+  :global(body) { padding-bottom: var(--chat-cookie-offset, 0px); }
+</style>
+
+<script is:inline>
+  (() => {
+    const key = 'paoloronco.analytics.v1';
+    const lifetime = 180 * 86400000;
+    const { google, clarity } = document.getElementById('cookie-preferences').dataset;
+    let active = false;
+    let opener;
+    let banner;
+    const size = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--chat-cookie-offset', banner.offsetHeight + 'px');
     });
-  });
-</script>
 
-{analyticsEnabled && (
-  <script
-    is:inline
-    data-categories="essential"
-    data-google-analytics-id={googleAnalyticsId}
-    data-microsoft-clarity-id={microsoftClarityId}
-  >
-    (function () {
-      var currentScript = document.currentScript;
-      var googleAnalyticsId = currentScript ? currentScript.getAttribute('data-google-analytics-id') : '';
-      var microsoftClarityId = currentScript ? currentScript.getAttribute('data-microsoft-clarity-id') : '';
+    function consent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        const age = Date.now() - saved?.time;
+        if (typeof saved?.allowed === 'boolean' && Number.isFinite(saved.time) && age >= 0 && age < lifetime) return saved.allowed;
+      } catch { /* Missing or inaccessible storage never implies consent. */ }
+      return null;
+    }
 
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag || function gtag(){ window.dataLayer.push(arguments); };
+    function load(src) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = src;
+      document.head.appendChild(script);
+    }
 
-      function loadGoogleAnalytics() {
-        if (!googleAnalyticsId || window.__paoloGoogleAnalyticsLoaded) return;
-        window.__paoloGoogleAnalyticsLoaded = true;
-        window.gtag('js', new Date());
-        window.gtag('config', googleAnalyticsId);
-
-        var script = document.createElement('script');
-        script.setAttribute('data-categories', 'analytics');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleAnalyticsId);
-        document.head.appendChild(script);
+    function apply(allowed) {
+      if (!allowed) {
+        // Remove first-party identifiers left by the former gateway as well.
+        for (const pair of document.cookie.split(';')) {
+          const name = pair.split('=')[0].trim();
+          if (!/^(_ga(_[\w-]+)?|_gid|_gat(_[\w-]+)?|_clck|_clsk)$/.test(name)) continue;
+          for (const scope of ['', '; Domain=' + location.hostname]) {
+            document.cookie = name + '=; Max-Age=0; Path=/' + scope;
+          }
+        }
+        if (active) {
+          if (google) window['ga-disable-' + google] = true;
+          window.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+          location.reload();
+        }
+        return;
       }
-
-      function loadMicrosoftClarity() {
-        if (!microsoftClarityId || window.__paoloMicrosoftClarityLoaded) return;
-        window.__paoloMicrosoftClarityLoaded = true;
-        (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          t.setAttribute('data-categories', 'analytics');
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", microsoftClarityId);
-      }
-
-      function loadAnalytics() {
-        loadGoogleAnalytics();
-        loadMicrosoftClarity();
-      }
-
-      function handleConsent(data) {
-        var state = (data && data.consentState) || window.Termly.getConsentState();
-        var allowed = !!state && state.analytics === true;
-        if (googleAnalyticsId) window['ga-disable-' + googleAnalyticsId] = !allowed;
-        window.gtag('consent', 'update', {
-          analytics_storage: allowed ? 'granted' : 'denied',
-          ad_storage: 'denied',
-          ad_user_data: 'denied',
-          ad_personalization: 'denied'
+      if (active) return;
+      active = true;
+      if (google) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+          analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
         });
-        if (allowed) loadAnalytics();
-        if (window.clarity) {
-          window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: allowed ? 'granted' : 'denied' });
-        }
-        // Reload after withdrawal to stop already-running trackers as well as future loads.
-        if (!allowed && (window.__paoloGoogleAnalyticsLoaded || window.__paoloMicrosoftClarityLoaded)) {
-          window.location.reload();
-        }
+        window.gtag('js', new Date());
+        window.gtag('config', google);
+        load('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(google));
       }
+      if (clarity) {
+        window.clarity = function () { (window.clarity.q ||= []).push(arguments); };
+        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+        load('https://www.clarity.ms/tag/' + encodeURIComponent(clarity));
+      }
+    }
 
-      if (window.Termly) {
-        window.Termly.on('initialized', handleConsent);
-        window.Termly.on('consent', handleConsent);
-        handleConsent();
-      }
-    })();
-  </script>
-)}
+    function sync() {
+      const allowed = consent();
+      banner.hidden = allowed !== null || !(google || clarity);
+      apply(allowed === true);
+    }
+
+    function init() {
+      size.disconnect();
+      opener = null;
+      banner = document.getElementById('cookie-preferences');
+      size.observe(banner);
+      const link = document.querySelector('[data-cookie-preferences]');
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        opener = link;
+        const allowed = consent();
+        banner.querySelector('[data-current]').hidden = allowed === null || !(google || clarity);
+        banner.querySelector('[data-enabled]').hidden = !allowed;
+        banner.querySelector('[data-disabled]').hidden = allowed;
+        banner.hidden = false;
+        banner.querySelector('button').focus({ preventScroll: true });
+      });
+      banner.querySelectorAll('[data-choice]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const allowed = button.dataset.choice === 'yes';
+          try {
+            localStorage.setItem(key, JSON.stringify({ allowed, time: Date.now() }));
+          } catch {
+            // A full store may still allow us to delete an earlier opt-in.
+            try { localStorage.removeItem(key); } catch { /* Storage is disabled. */ }
+          }
+          banner.hidden = true;
+          opener?.focus({ preventScroll: true });
+          apply(allowed && consent() === true);
+        });
+      });
+      sync();
+    }
+    document.addEventListener('astro:page-load', init);
+    window.addEventListener('storage', (event) => {
+      if (banner && (event.key === key || event.key === null)) sync();
+    });
+    window.addEventListener('pageshow', (event) => { if (banner && event.persisted) sync(); });
+  })();
+</script>

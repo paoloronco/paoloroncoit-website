@@ -95,7 +95,6 @@ const personLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
-    <Analytics />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <meta name="author" content={site.name} />
@@ -226,6 +225,7 @@ const personLd = {
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-ink-900">
       {t('a11y.skip')}
     </a>
+    <Analytics />
     <SiteHeader />
     <main id="main">
       <slot />

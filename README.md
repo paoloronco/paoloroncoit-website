@@ -30,7 +30,7 @@ Ogni area contiene un README con i file da aprire, i campi disponibili e le istr
 | Content | Astro Content Collections (Markdown/MDX) — articles and projects in Git |
 | Deployment | [Cloudflare Workers](https://workers.cloudflare.com) — static pages with on-demand API routes |
 | i18n | Built-in Astro i18n — Italian (default) + English, explicit language selector + hreflang |
-| Analytics | Google Analytics + Microsoft Clarity (optional, loaded after analytics consent via Termly) |
+| Analytics | Google Analytics + Microsoft Clarity (optional, loaded after analytics consent) |
 
 ---
 
@@ -91,7 +91,7 @@ PUBLIC_MICROSOFT_CLARITY_ID=your-clarity-project-id
 N8N_WEBHOOK_URL=https://your-n8n-instance/webhook/ask
 ```
 
-Termly loads first in the page head from `src/components/Analytics.astro`, with Auto Blocker enabled. Google Analytics and Clarity load only after analytics consent; withdrawal disables them and reloads the page. The footer opens the consent preferences. Banner settings are managed in Termly (the current free plan supports English only).
+The bilingual consent panel in `src/components/Analytics.astro` keeps Google Analytics and Clarity off until the visitor accepts. The choice is stored locally for 180 days. The footer reopens preferences. Withdrawal clears first-party analytics cookies and reloads active pages. Cloudflare’s generated `_headers` permits inline scripts by build hash so that a gateway cannot prepend an unapproved inline tracker. Verify the public domain in a fresh browser after deployment, including refusal and withdrawal.
 
 The standalone full English policy at `/legal/privacy-policy.html` uses a self-canonical URL and `noindex, follow`; the `/privacy` and `/en/privacy` summary pages remain indexable. Preserve the export's metadata wrapper when refreshing the policy body from Termly.
 

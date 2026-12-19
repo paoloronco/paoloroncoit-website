@@ -1,4 +1,5 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import TurndownService from 'turndown';
@@ -37,6 +38,9 @@ function* htmlFiles(dir) {
 
 export default function agentContent() {
   const pages = [];
+  // Astro swaps pages within the original document, so its CSP must cover
+  // every route. Scripts inserted downstream of the build have no matching hash.
+  const hashes = new Set();
   let clientDirectory;
   return {
     name: 'agent-content',
@@ -55,8 +59,15 @@ export default function agentContent() {
       'astro:build:generated': ({ dir, logger }) => {
         clientDirectory = dir;
         pages.length = 0;
+        hashes.clear();
         for (const file of htmlFiles(fileURLToPath(dir))) {
-          const page = pageMarkdown(readFileSync(file, 'utf8'));
+          const html = readFileSync(file, 'utf8');
+          for (const [, attrs, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+            if (!code.trim() || attrs.includes('application/ld+json')) continue;
+            const hash = createHash('sha256').update(code.replace(/\r\n?/g, '\n')).digest('base64');
+            hashes.add(`'sha256-${hash}'`);
+          }
+          const page = pageMarkdown(html);
           if (!page) continue;
           const destination = new URL(page.filename, dir);
           mkdirSync(new URL('.', destination), { recursive: true });
@@ -67,6 +78,15 @@ export default function agentContent() {
       },
       'astro:build:done': () => {
         const routing = JSON.parse(readFileSync(new URL('../site-routing.json', import.meta.url), 'utf8'));
+        const policy = [
+          "script-src 'self'", ...hashes,
+          'https://www.googletagmanager.com/gtag/js', 'https://www.clarity.ms/tag/',
+          'https://scripts.clarity.ms', 'https://static.cloudflareinsights.com',
+        ].join(' ');
+        if (!hashes.size || policy.length > 1950) throw new Error('Invalid Cloudflare script policy size');
+        routing.headers.find(rule => rule.source === '/(.*)').headers.push({
+          key: 'Content-Security-Policy', value: policy,
+        });
         const headersFile = routing.headers.map(({ source, headers }) => [
           source.replaceAll('(.*)', '*'),
           ...headers.map(({ key, value }) => `  ${key}: ${value}`),
