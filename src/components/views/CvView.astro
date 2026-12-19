@@ -134,8 +134,8 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
         <a class="action" href={certificatesPath}>{t('cv.allDocuments')} <span aria-hidden="true">→</span></a>
       </div>
       <ul class="mt-4 gap-12 md:columns-2">
-        {Array.from(byIssuer, ([issuer, entries]) => (
-          <li class="issuer">
+        {Array.from(byIssuer, ([issuer, entries], index) => (
+          <li class:list={['issuer', index === Math.ceil(byIssuer.size / 2) && 'md:break-before-column']}>
             <h3>
               {entries[0].logo
                 ? <img src={entries[0].logo} alt={issuer} loading="lazy" width="92" height="44" />

@@ -240,20 +240,20 @@
       "name": "Generative AI Leader",
       "siteName": "Google Cloud Generative AI Leader",
       "file": "GenerativeAILeader20251024-30-a9cl88.pdf",
-      "cvPageOrder": 8
+      "cvPageOrder": 5
     },
     {
       "provider": "Google Cloud",
       "name": "Cloud Digital Leader",
       "file": "CloudDigitalLeader20260427-32-hy8vki.pdf",
-      "cvPageOrder": 7
+      "cvPageOrder": 4
     },
     {
       "provider": "Google Cloud",
       "name": "Associate Cloud Engineer",
       "siteName": "Google Cloud Associate Cloud Engineer",
       "file": "AssociateCloudEngineer20260708-7-owa87.pdf",
-      "cvPageOrder": 9
+      "cvPageOrder": 6
     },
     {
       "provider": "Splunk",
@@ -287,7 +287,7 @@
       "name": "Cybersecurity Certificate",
       "siteName": "Google Cybersecurity Professional Certificate",
       "file": "10 Coursea - Google Cyber Security Professional Certificate.pdf",
-      "cvPageOrder": 4
+      "cvPageOrder": 7
     },
     {
       "provider": "Intel",
@@ -301,7 +301,7 @@
       "name": "Technical Support Fundamentals",
       "siteName": "Google IT Support",
       "file": "7 Coursea - Google IT Support - Technical Support Fundamentals.pdf",
-      "cvPageOrder": 5
+      "cvPageOrder": 8
     },
     {
       "provider": "IBM",
@@ -323,7 +323,7 @@
       "name": "Knowledge: Cloud Essentials",
       "siteName": "AWS Cloud Essentials",
       "file": "15 AWS CAWS Knowledge Cloud Essentials.pdf",
-      "cvPageOrder": 6
+      "cvPageOrder": 9
     },
     {
       "provider": "ANPAL",
