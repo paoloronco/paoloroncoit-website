@@ -67,7 +67,6 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
               <h3 class="mt-1 text-xl">{pick(job.role)}</h3>
               <p class="mt-1 font-medium text-text-dim">{pick(job.org)}</p>
               {job.sub && <p class="text-sm text-text-dim">{pick(job.sub)}</p>}
-              <p class="mt-2 max-w-[55ch] text-[0.95rem] leading-relaxed text-muted">{pick(job.description)}</p>
             </li>
           ))}
         </ol>
@@ -79,7 +78,7 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
           <ul class="mt-3 divide-y divide-ink-600">
             {skillAreas.map((area) => (
               <li>
-                <a class="skill" href={`${skillsPath}#area-${area.id}`} style={`--area:${area.color}`}>
+                <a class="skill" href={`${skillsPath}#area-${area.id}`}>
                   <span>
                     <strong class="font-semibold">{area.title[lang]}</strong>
                     <span class="mt-0.5 block text-sm text-muted">{area.tools.slice(0, 3).join(' · ')}</span>
@@ -144,9 +143,13 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
             <ul>
               {entries.map((cert) => (
                 <li>
-                  <a class="certificate" href={cert.href} target="_blank" rel="noopener">
+                  <a class="certificate" href={cert.href} target="_blank" rel="noopener"
+                    title={t('cert.viewPdf')} aria-label={`${issuer} ${cert.name} (PDF)`}>
                     <span><span class="sr-only">{issuer} </span>{cert.name}</span>
-                    <span class="shrink-0 font-mono text-xs">PDF <span aria-hidden="true">↗</span></span>
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 12 12 4M4.5 4H12v7.5" />
+                    </svg>
                   </a>
                 </li>
               ))}
@@ -187,7 +190,7 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
     border-color: var(--color-accent);
     background: var(--color-ink-700);
   }
-  .action span, .certificate span[aria-hidden] { color: var(--color-accent); }
+  .action span { color: var(--color-accent); }
   .primary {
     background: var(--color-accent);
     border-color: transparent;
@@ -201,7 +204,7 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
     color: var(--color-muted);
   }
   .timeline li { position: relative; padding-left: 1.6rem; }
-  .timeline li:not(:last-child) { padding-bottom: 1.9rem; }
+  .timeline li:not(:last-child) { padding-bottom: clamp(1.9rem, 4vw, 2.6rem); }
   .timeline li:not(:last-child)::before {
     content: '';
     position: absolute;
@@ -228,20 +231,15 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-block: 0.75rem;
+    padding-block: 0.6rem;
   }
-  .skill strong::before {
-    content: '';
-    display: inline-block;
-    width: 0.45rem;
-    height: 0.45rem;
-    margin-right: 0.55rem;
-    vertical-align: 0.12em;
-    background: var(--area);
-    border-radius: 50%;
+  .skill > span:last-child, .certificate svg { color: var(--color-muted); }
+  .skill:is(:hover, :focus-visible), .certificate:is(:hover, :focus-visible) {
+    color: var(--color-accent);
   }
-  .skill > span:last-child, .certificate > span:last-child { color: var(--color-text-dim); }
-  .skill:hover, .skill:hover > span:last-child { color: var(--area); }
+  .skill:is(:hover, :focus-visible) > span:last-child, .certificate:is(:hover, :focus-visible) svg {
+    color: inherit;
+  }
   .issuer {
     display: grid;
     grid-template-columns: 5.75rem 1fr;
@@ -263,8 +261,8 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
   }
   .issuer img { width: 100%; height: 1.75rem; object-fit: contain; }
   .certificate { min-height: 2.75rem; padding-block: 0.5rem; font-weight: 500; }
-  .certificate:hover > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
-  .certificate:hover { color: var(--color-accent); }
+  .certificate svg { flex-shrink: 0; }
+  .certificate:is(:hover, :focus-visible) > span { text-decoration: underline; text-underline-offset: 4px; }
 
   @media (min-width: 48rem) {
     .education li + li { border-left: 1px solid var(--color-ink-600); padding-left: 1.75rem; }

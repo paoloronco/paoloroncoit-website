@@ -63,6 +63,10 @@
         "en": "IT Services / CED"
       },
       "org": "Comune di Grugliasco",
+      "sub": {
+        "it": "Tirocinio curricolare",
+        "en": "Curricular internship"
+      },
       "description": {
         "it": "Supporto CED, assistenza utenti e attività operative IT.",
         "en": "CED support, user assistance and IT operations."
@@ -78,6 +82,10 @@
         "en": "Accounting Services / IT Services"
       },
       "org": "FIM-CISL Torino e Canavese",
+      "sub": {
+        "it": "Tirocinio curricolare",
+        "en": "Curricular internship"
+      },
       "description": {
         "it": "Supporto amministrativo e servizi IT.",
         "en": "Administrative support and IT services."
@@ -87,6 +95,10 @@
       "period": "Mar 2017 - Apr 2017",
       "role": "IT Services",
       "org": "PerMicro s.p.a., Gruppo BNP Paribas",
+      "sub": {
+        "it": "Tirocinio curricolare",
+        "en": "Curricular internship"
+      },
       "pdfOrg": "PerMicro S.p.A., Gruppo BNP Paribas",
       "description": {
         "it": "Tirocinio curriculare, reti e supporto infrastrutturale.",
