@@ -86,6 +86,12 @@ const it = lang === 'it';
           }
         }
         if (active) {
+          // Stop queued unload beacons in this document before reloading
+          // without the providers. The next document gets its normal policy.
+          const stop = document.createElement('meta');
+          stop.httpEquiv = 'Content-Security-Policy';
+          stop.content = "connect-src 'self'; img-src 'self' data:";
+          document.head.appendChild(stop);
           if (google) window['ga-disable-' + google] = true;
           window.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
           location.reload();

@@ -27,6 +27,7 @@ const script = readFileSync('src/components/Analytics.astro', 'utf8').match(/<sc
 function simulate(saved, blocked = false) {
   const events = {};
   const scripts = [];
+  const policies = [];
   let reloads = 0;
   let stored = JSON.stringify(saved);
   const localStorage = {
@@ -43,13 +44,16 @@ function simulate(saved, blocked = false) {
   const window = { addEventListener };
   const document = {
     cookie: '', addEventListener, getElementById: () => banner, querySelector: () => ({ addEventListener }),
-    createElement: () => ({}), head: { appendChild: element => scripts.push(element.src) },
+    createElement: () => ({}), head: { appendChild: element => {
+      if (element.httpEquiv === 'Content-Security-Policy') policies.push(element.content);
+      else scripts.push(element.src);
+    } },
   };
   const location = { reload() { reloads++; } };
   class ResizeObserver { disconnect() {} observe() {} }
   vm.runInNewContext(script, { document, window, location, localStorage, ResizeObserver });
   events['astro:page-load']();
-  return { window, scripts, yes, no, banner, events, get reloads() { return reloads; } };
+  return { window, scripts, policies, yes, no, banner, events, get reloads() { return reloads; } };
 }
 
 const time = Date.now();
@@ -64,6 +68,7 @@ assert.equal(simulate({ allowed: true, time }).scripts.length, 2);
 const session = simulate();
 assert.equal(session.banner.hidden, false);
 session.no.click();
+assert.equal(session.policies.length, 0);
 session.events['astro:page-load']();
 assert.equal(session.banner.hidden, true);
 assert.equal(session.scripts.length, 0);
@@ -76,5 +81,6 @@ assert.equal(session.window.dataLayer[0][2].ad_storage, 'denied');
 session.no.click();
 assert.equal(session.window['ga-disable-G-TEST123456'], true);
 assert.equal(session.window.clarity.q.at(-1)[1].analytics_Storage, 'denied');
+assert.match(session.policies[0], /connect-src 'self'; img-src 'self' data:/);
 assert.equal(session.reloads, 1);
 console.log(`Analytics integration check passed (${mode}).`);
