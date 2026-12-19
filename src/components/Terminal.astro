@@ -552,7 +552,8 @@ const T = {
         inputline.hidden = false;
         hi = history.length;
         scroll();
-        focusInput();
+        // Rispetta il focus se nel frattempo si è già iniziato a navigare.
+        if (document.activeElement === document.body) focusInput();
       }
       // intro breve: digita whoami → output → hint → prompt vivo
       typeCmd('whoami', () => {
