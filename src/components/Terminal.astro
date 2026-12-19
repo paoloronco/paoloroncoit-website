@@ -127,7 +127,7 @@ const skillsJson = JSON.stringify({
 
 const focusText = focus.map(([key, description]) => `${key.padEnd(12)} ${description}`).join('\n');
 const contactMarkdown = [
-  '# Contact',
+  `# ${t('nav.contact')}`,
   '',
   `- Email: ${site.email}`,
   `- GitHub: ${site.socials.github}`,

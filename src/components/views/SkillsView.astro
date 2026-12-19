@@ -4,23 +4,22 @@ import PageHeading from '@/components/PageHeading.astro';
 import { skillAreas } from '@content/site/skill-areas';
 import { skillCategories } from '@content/site/skills';
 import { writingCategories } from '@content/site/writing-categories';
-import { getLangFromUrl, localizePath } from '@/i18n/utils';
+import { getLangFromUrl, localizePath, useTranslations } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const copy = {
   it: {
-    title: 'Skills',
     intro: 'Sicurezza, cloud, automazione e AI applicata. Le attività di cui mi occupo, gli strumenti che uso e i progetti in cui li metto in pratica.',
-    explore: 'Per approfondire', projects: 'Esplora i progetti', certificates: 'Certificazioni', cv: 'CV e percorso',
+    related: 'Pagine correlate',
     areas: 'Ambiti di lavoro', tools: 'Strumenti e tecnologie', articles: 'Articoli correlati', articlesAbout: 'Articoli su',
     openSkills: 'Vedi tutte le competenze', close: 'Chiudi il dettaglio delle competenze',
     search: 'Cerca nelle competenze', placeholder: 'Cerca…', results: 'Risultati',
     empty: 'Nessun argomento trovato. Prova un altro termine o il nome di uno strumento.',
   },
   en: {
-    title: 'Skills',
     intro: 'Security, cloud, automation and applied AI. The activities I work on, the tools I use and the projects where I put them into practice.',
-    explore: 'Explore further', projects: 'Explore my projects', certificates: 'Certifications', cv: 'CV & background',
+    related: 'Related pages',
     areas: 'Areas of work', tools: 'Tools & technologies', articles: 'Related articles', articlesAbout: 'Articles about',
     openSkills: 'View all skills', close: 'Close skill details',
     search: 'Search skills', placeholder: 'Search…', results: 'Results',
@@ -49,15 +48,14 @@ if (assignedCategories.size !== skillCategories.length) throw new Error('Every s
 const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
 ---
 
-<Base title={copy.title} description={copy.intro} path="/skills">
+<Base title={t('nav.skills')} description={copy.intro} path="/skills">
   <div class="page-shell" data-skills-page>
     <header class="skills-header">
-      <PageHeading cmd="cat" arg="skills.json" intro={copy.intro}>{copy.title}</PageHeading>
-      <nav class="skills-evidence-nav" aria-label={copy.explore}>
-        <p class="skills-kicker">{copy.explore}</p>
-        <a href={localizePath('/projects', lang)}>{copy.projects}<span aria-hidden="true">↗</span></a>
-        <a href={certificatesPath}>{copy.certificates}<span aria-hidden="true">↗</span></a>
-        <a href={localizePath('/cv', lang)}>{copy.cv}<span aria-hidden="true">↗</span></a>
+      <PageHeading cmd="cat" arg="skills.json" intro={copy.intro}>{t('nav.skills')}</PageHeading>
+      <nav class="skills-evidence-nav" aria-label={copy.related}>
+        <a href={localizePath('/projects', lang)}>{t('nav.projects')}<span aria-hidden="true">↗</span></a>
+        <a href={certificatesPath}>{t('cert.title')}<span aria-hidden="true">↗</span></a>
+        <a href={localizePath('/cv', lang)}>{t('nav.cv')}<span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -134,9 +132,7 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
 
 <style>
   .skills-header { display: grid; gap: 2rem; align-items: start; }
-  .skills-kicker { color: var(--color-muted); font: 0.67rem var(--font-mono); letter-spacing: 0.13em; text-transform: uppercase; }
   .skills-evidence-nav { display: grid; gap: 0.65rem; border-left: 1px solid var(--color-ink-600); padding-left: 1.25rem; }
-  .skills-evidence-nav > p { margin-bottom: 0.3rem; }
   .skills-evidence-nav > a { display: flex; justify-content: space-between; gap: 1.5rem; color: var(--color-text-dim); font-size: 0.9rem; transition: color 0.2s; }
   .skills-evidence-nav a:hover { color: var(--color-accent); }
   .skills-evidence-nav a span { color: var(--color-muted); }
@@ -190,7 +186,6 @@ const certificatesPath = lang === 'it' ? '/certificati' : '/en/certifications';
   }
   @media (max-width: 719px) {
     .skills-evidence-nav { display: flex; flex-wrap: wrap; gap: 0.65rem 1.2rem; border-left: 0; padding-left: 0; }
-    .skills-evidence-nav > p { width: 100%; margin-bottom: 0; }
     .skills-evidence-nav > a { justify-content: flex-start; gap: 0.4rem; font-size: 0.82rem; }
     .area-card { padding: 1.3rem; }
     .area-heading h2 { font-size: 1.1rem; }

@@ -48,11 +48,11 @@ const profiles = [
   },
 ];
 ---
-<Base title={t('contact.title')} description={metaDescription} path="/contact">
+<Base title={t('nav.contact')} description={metaDescription} path="/contact">
   <section class="page-shell">
     <div class="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-      <PageHeading cmd="cat" arg="contact.md" note={t('contact.kicker')} intro={t('contact.subtitle')}>
-        {t('contact.title')}
+      <PageHeading cmd="cat" arg="contact.md" intro={t('contact.subtitle')}>
+        {t('nav.contact')}
       </PageHeading>
 
       <a

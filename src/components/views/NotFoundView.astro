@@ -15,18 +15,17 @@ const links = [
 ---
 
 <Base
-  title="404"
+  title={`404 · ${t('notFound.title')}`}
   description={t('notFound.description')}
   path="/404"
   robots="noindex, nofollow"
   includeAlternates={false}
 >
   <section class="page-shell">
-    <PageHeading cmd="cd" arg="~" note={t('notFound.path')}>{t('notFound.title')}</PageHeading>
+    <PageHeading cmd="cd" arg="~" note="404">{t('notFound.title')}</PageHeading>
 
     <div class="mt-8 border-y border-ink-600/70 py-8">
-      <p class="font-mono text-xl font-semibold tracking-widest text-danger">ERROR:404</p>
-      <p class="anim-rise mt-5 max-w-md text-base leading-relaxed text-text-dim" style="animation-delay:.28s">
+      <p class="anim-rise max-w-md text-base leading-relaxed text-text-dim" style="animation-delay:.28s">
         {t('notFound.text')}
       </p>
 

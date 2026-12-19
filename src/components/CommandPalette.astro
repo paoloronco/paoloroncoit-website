@@ -14,14 +14,14 @@ const cvPdfPath = en ? '/cv-en.pdf' : '/cv-it.pdf';
 const navCommands = [
   { group: g.nav, name: 'Home', href: L('/'), keys: 'home start', kind: 'nav' },
   { group: g.nav, name: 'CV', href: L('/cv'), keys: 'curriculum cv esperienza experience', kind: 'nav' },
-  { group: g.nav, name: t('palette.certifications'), href: certificatesPath, keys: 'certificati certificazioni certificates certifications docs pdf badge', kind: 'nav' },
-  { group: g.nav, name: t('nav.projects'), sub: t('palette.projectsSub'), href: L('/projects'), keys: 'progetti portfolio case projects work', kind: 'nav' },
-  { group: g.nav, name: t('nav.writing'), sub: t('palette.writingSub'), href: L('/writing'), keys: 'articoli blog post articles', kind: 'nav' },
-  { group: g.nav, name: t('nav.skills'), sub: t('palette.skillsSub'), href: L('/skills'), keys: 'competenze skill tecnologie tool skills', kind: 'nav' },
-  { group: g.nav, name: 'About', href: L('/about'), keys: 'chi sono bio infra about', kind: 'nav' },
+  { group: g.nav, name: t('cert.title'), href: certificatesPath, keys: 'certificati certificazioni certificates certifications docs pdf badge', kind: 'nav' },
+  { group: g.nav, name: t('nav.projects'), href: L('/projects'), keys: 'progetti portfolio case files projects work', kind: 'nav' },
+  { group: g.nav, name: t('nav.writing'), href: L('/writing'), keys: 'articoli blog post articles writing', kind: 'nav' },
+  { group: g.nav, name: t('nav.skills'), href: L('/skills'), keys: 'competenze tecniche skill tecnologie tool technical skills', kind: 'nav' },
+  { group: g.nav, name: t('nav.about'), href: L('/about'), keys: 'chi sono bio infra about', kind: 'nav' },
   { group: g.act, name: t('cv.viewPdf'), href: cvPdfPath, keys: 'download pdf scarica', kind: 'act', newTab: true },
-  { group: g.act, name: t('palette.contact'), href: L('/contact'), keys: 'email scrivi contact contatti', kind: 'act' },
-  { group: g.act, name: 'AI Assistant', href: L('/ask'), keys: 'chatbot ai chiedi assistente ask', kind: 'act' },
+  { group: g.act, name: t('nav.contact'), href: L('/contact'), keys: 'email scrivi contact contatti', kind: 'act' },
+  { group: g.act, name: t('ask.title'), href: L('/ask'), keys: 'chatbot ai chiedi assistente ask', kind: 'act' },
 ];
 
 // Indicizza gli articoli (titolo + tag) → ricerca di post e argomenti, non solo pagine.
@@ -46,7 +46,7 @@ const i18nStrings = {
 };
 ---
 
-<div data-cmdk-root class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+<div data-cmdk-root class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label={t('header.openPalette')}>
   <div data-cmdk-overlay class="absolute inset-0 bg-ink-900/70 backdrop-blur-sm"></div>
 
   <div class="absolute left-1/2 top-[15vh] w-[92vw] max-w-xl -translate-x-1/2 overflow-hidden rounded-lg border border-ink-500 bg-ink-800 shadow-2xl">
@@ -63,7 +63,7 @@ const i18nStrings = {
         spellcheck="false"
         aria-label={i18nStrings.placeholder}
       />
-      <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/15 px-1.5 py-0.5 text-accent" title="AI-assisted">
+      <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/15 px-1.5 py-0.5 text-accent" title={t('ask.title')}>
         <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.7 5.6L19 9l-5.3 1.4L12 16l-1.7-5.6L5 9l5.3-1.4L12 2z"></path></svg>
         <span class="font-mono text-[10px] font-semibold tracking-wide">AI</span>
       </span>
@@ -118,7 +118,7 @@ const i18nStrings = {
         // A riposo: solo navigazione + azioni (niente muro di articoli).
         matches = commands.filter((c) => c.kind !== 'post');
       } else {
-        const hit = commands.filter((c) => (c.name + ' ' + (c.sub || '') + ' ' + c.keys + ' ' + c.group).toLowerCase().includes(query));
+        const hit = commands.filter((c) => (c.name + ' ' + c.keys + ' ' + c.group).toLowerCase().includes(query));
         const postHits = hit.filter((c) => c.kind === 'post').slice(0, 6);
         const others = hit.filter((c) => c.kind !== 'post');
         matches = [...others, ...postHits];
@@ -135,10 +135,7 @@ const i18nStrings = {
         }
         const idx = items.length;
         items.push({ type: 'nav', href: c.href, newTab: c.newTab });
-        const labelHtml = c.sub
-          ? `<span class="inline-block w-20 shrink-0">${escapeHtml(c.name)}</span><span class="text-muted">— ${escapeHtml(c.sub)}</span>`
-          : `<span>${escapeHtml(c.name)}</span>`;
-        html += `<li role="option" data-idx="${idx}" class="cmdk-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm text-text-dim"><span class="min-w-0 truncate">${labelHtml}</span><span class="ml-3 font-mono text-[10px] text-muted">↵</span></li>`;
+        html += `<li role="option" data-idx="${idx}" class="cmdk-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm text-text-dim"><span class="min-w-0 truncate">${escapeHtml(c.name)}</span><span class="ml-3 font-mono text-[10px] text-muted">↵</span></li>`;
       });
 
       // Sezione "Chiedi all'AI" se c'è una query libera

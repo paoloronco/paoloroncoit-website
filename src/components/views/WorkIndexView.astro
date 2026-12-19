@@ -24,9 +24,9 @@ const groups = [
 ].filter((group) => group.projects.length > 0);
 ---
 
-<Base title="Projects" description={t('work.subtitle')} path="/projects">
+<Base title={t('nav.projects')} description={t('work.subtitle')} path="/projects">
   <div class="page-shell">
-    <PageHeading cmd="cd" arg="~/projects" intro={t('work.subtitle')}>Projects</PageHeading>
+    <PageHeading cmd="cd" arg="~/projects" intro={t('work.subtitle')}>{t('nav.projects')}</PageHeading>
 
     {projects.length > 0 && (
       <div class="page-filters my-8" data-filter-bar data-all={allLabel}>

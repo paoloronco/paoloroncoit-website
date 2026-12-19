@@ -18,9 +18,9 @@ const readMin = (body?: string) => Math.max(1, Math.round((body?.trim().split(/\
 const categories = writingCategoryIds.filter((id) => posts.some((post) => post.data.category === id));
 ---
 
-<Base title="Writing" description={t('writing.subtitle')} path="/writing">
+<Base title={t('nav.writing')} description={t('writing.subtitle')} path="/writing">
   <section class="page-shell">
-    <PageHeading cmd="ls" arg="~/writing" note={`${posts.length}`} intro={t('writing.subtitle')}>Writing</PageHeading>
+    <PageHeading cmd="ls" arg="~/writing" intro={t('writing.subtitle')}>{t('nav.writing')}</PageHeading>
 
     <!-- Ricerca -->
     <div class="anim-rise my-8" style="animation-delay:.26s">

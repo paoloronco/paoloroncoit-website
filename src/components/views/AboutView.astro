@@ -22,7 +22,7 @@ const quickLinks = [
   { href: '/writing', label: t('nav.writing') },
 ];
 ---
-<Base title="About" description={t('about.p1')} path="/about">
+<Base title={t('nav.about')} description={t('about.p1')} path="/about">
   <section class="page-shell">
     <div class="overflow-hidden border-b border-ink-600/70 pb-10 sm:pb-12">
       <div class="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
@@ -56,7 +56,7 @@ const quickLinks = [
           </div>
 
           <a href={localizePath('/contact', lang)} class="btn-shine mt-7 inline-flex items-center justify-center rounded-md bg-accent px-5 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-ink-900 shadow-lg shadow-accent/20 transition-all hover:-translate-y-0.5 hover:shadow-accent/40">
-            Contact
+            {t('nav.contact')}
           </a>
 
           <div class="prose mt-7">
